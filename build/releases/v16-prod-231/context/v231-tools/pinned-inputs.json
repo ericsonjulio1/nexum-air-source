@@ -1,0 +1,307 @@
+{
+  "release": "v16-prod-231",
+  "platform": "linux/amd64",
+  "base": "ericsonjulio/erpnext@sha256:73e358c303b228451787785beab5d73b97940e6d936621e2718ba8ee5ee57be8",
+  "apps": {
+    "frappe": {
+      "url": "https://github.com/frappe/frappe.git",
+      "tag": "v16.60.2",
+      "sha": "2df0425571ebbaed878eabc3edc5b7e7c3327ae0",
+      "action": "replace",
+      "reason": "owner: all latest upstream, v231 intake 2026-11-23"
+    },
+    "erpnext": {
+      "url": "https://github.com/frappe/erpnext.git",
+      "tag": "v16.60.0",
+      "sha": "886ab6ae187244e7f1b852393384ab6019d56264",
+      "action": "replace",
+      "reason": "owner 2026-11-23 ~07:40 PNG 'include all these latest updates in v231' (v231 plan R1: pins frozen at P1 2026-11-23); latest version-16 tag (git ls-remote 2026-11-23: lightweight tag v16.60.0 -> 886ab6ae, newest after v16.55.0); was v16.55.0 8e10a348"
+    },
+    "hrms": {
+      "url": "https://github.com/frappe/hrms.git",
+      "tag": "v16.60.0",
+      "sha": "1b2d7e034e0de8e30a9e513541d7741710587ad5",
+      "action": "replace",
+      "reason": "owner 2026-11-23 ~07:40 PNG 'include all these latest updates in v231' (v231 plan R1: pins frozen at P1 2026-11-23); latest version-16 tag (annotated tag object 34fbb8a7 dereferenced ^{} to commit 1b2d7e03, git ls-remote 2026-11-23); was v16.53.2 ba5371c5"
+    },
+    "crm": {
+      "url": "https://github.com/frappe/crm.git",
+      "tag": "v16.3.0",
+      "sha": "f3022ee3616cfc15d99579d9e89fa17d9705146a",
+      "action": "replace",
+      "reason": "owner 2026-11-23 ~07:40 PNG 'include all these latest updates in v231' (v231 plan R1: pins frozen at P1 2026-11-23); latest tag (git ls-remote 2026-11-23: lightweight tag v16.3.0 -> f3022ee3); was v16.0.3 e113ab98"
+    },
+    "insights": {
+      "url": "https://github.com/frappe/insights.git",
+      "tag": "v3.50.3",
+      "sha": "d733108da600c42a01c174837c9694f956adea6c",
+      "action": "replace",
+      "reason": "owner v231 intake 2026-11-23 (plan R1/R5): retained v3.15.1 (c7dc954, also tagged v3.49.0) -> replaced v3.50.3 (lightweight tag = commit d733108d = version-3 head, 2026-11-20; 905 commits); frozen tree recipe/trees/insights.json; frappe-ui gitlink reviewed (reviewed_gitlinks)"
+    },
+    "drive": {
+      "url": "https://github.com/frappe/drive.git",
+      "tag": "v0.4.4",
+      "sha": "7ed084bc6f1a5abb1a99302e1f0def264dead719",
+      "action": "replace",
+      "reason": "unchanged from v227; re-confirmed 2026-11-23 for v231 (git ls-remote: annotated v0.4.4 ^{} -> 7ed084bc = main HEAD; no tag newer than v0.4.4, no v1.x); frozen tree byte-identical to recipe/trees/drive.json"
+    },
+    "telephony": {
+      "url": "https://github.com/frappe/telephony.git",
+      "tag": null,
+      "sha": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+      "action": "replace",
+      "reason": "v231 R1/R5 (w4 2026-11-23): head of develop, the only branch line of the retained pin 9447577 (6 commits, 2026-11-17; no tags, no version-16 branch). frappe-dependencies >=14.101.0,<=17.0.0-dev. Upstream now requires bleach~=6.4.0 (7c967ec 'require bleach 6.4 for its security fixes'), so the NexumAir pyproject overlay (bleach==6.4.0) is retired; the lock keeps bleach 6.4.0. Replaced: GitHub tarball + frozen tree recipe/trees/telephony.json"
+    },
+    "helpdesk": {
+      "url": "https://github.com/frappe/helpdesk.git",
+      "tag": "v16.2.1",
+      "sha": "5c1eb7c0cbd948fa6df9c55cc6ad390bce70161f",
+      "action": "replace",
+      "reason": "owner 2026-11-23 ~07:40 PNG 'include all these latest updates in v231' (v231 plan R1: pins frozen at P1 2026-11-23); latest tag (git ls-remote 2026-11-23: lightweight tag v16.2.1 -> 5c1eb7c0); was v16.1.0 e3269863"
+    },
+    "payments": {
+      "url": "https://github.com/frappe/payments.git",
+      "tag": "v16.0.1",
+      "sha": "1978965f38b8a1f0ea30c5f5dfd1c37d4888afe3",
+      "action": "replace",
+      "reason": "v231 R1/R5/R6 (w4 2026-11-23): head of version-16 (tag v16.0.1, 2026-11-17), the branch of the retained pin cca07d9 (22 commits ahead; develop targets Frappe >=17.0.0-dev and is not used). frappe-dependencies >=16.0.0,<17.0.0, requires-python >=3.14. Pins setuptools==84.2.1 (fixes GHSA-h35f-9h28-mq5c/PYSEC-2026-3447 at 83.0.0 and GHSA-xmj3-9gf7-h52w at 84.1.0); M-Pesa callback token authentication; Stripe/Razorpay redirect/order fixes. No patches, no schema change. Replaced: GitHub tarball + frozen tree recipe/trees/payments.json"
+    },
+    "print_designer": {
+      "url": "https://github.com/frappe/print_designer.git",
+      "tag": null,
+      "sha": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+      "action": "replace",
+      "reason": "v231 R1/R5 (w4 2026-11-23): head of develop, the default branch (no version-16 branch; 2026-11-16). The retained 7beaad2 was the 'Merging develop into main (#560)' commit of main; develop since adds the Frappe v16 print-page integration (frappe's own print sidebar/toolbar/page load, #571/#572), the chrome header-template default (#563) and the header/footer-template fix main also has (#568/#569). print_designer/pdf_generator/ unchanged, so the reviewed routing overlay applies byte for byte; no patches, no DocTypes, no Python dependency change. __version__ reads 1.6.5 on develop (main 1.6.7). Replaced: GitHub tarball + frozen tree recipe/trees/print_designer.json"
+    },
+    "gameplan": {
+      "url": "https://github.com/frappe/gameplan.git",
+      "tag": "v0.1.36",
+      "sha": "67c052a69edf380fdd5c632c875bf9869b96f4db",
+      "action": "replace",
+      "reason": "v231 R1/R5 (w4 2026-11-23): head of develop, the default branch and the Frappe v16 line (no version-16 branch; tag v0.1.36 = 67c052a, 2026-11-18). frappe-dependencies >=16.0.0-dev, install refuses Frappe < 16, CI server-tests-v16 (FRAPPE_BRANCH version-16). Supersedes the retained main 30d4f16 (a v15-line maintenance branch: 1,215 develop commits never merged into it; its can_access_gameplan imports frappe.config.get_modules_from_all_apps_for_user, absent from Frappe 16.56/16.60; affected by GHSA-q8xv-h24j-w4fr, fixed 0.1.7). Replaced: GitHub tarball + frozen tree recipe/trees/gameplan.json; reviewed gitlink frappe-ui 85874a4 (absent/empty)"
+    },
+    "eam": {
+      "url": "https://github.com/ericsonjulio1/eam.git",
+      "tag": null,
+      "sha": "63c51e3bc1cded08b4c403f5b20a43c6bf3d88e5",
+      "action": "replace",
+      "local_repository": "../worktrees/eam",
+      "reason": "v231: eam 339920c (the v230 pin) + 63c51e3 (v231 w7b, branch v231/charts-native, local): the maintenance_backlog and schedule_compliance report charts keep Frappe's own colours (no forced series colours, no regionFill/yRegions 'Below target' band; target and 100% markers kept; the 6 standard Number Card status colours kept), owner 'Yes to all' 2026-11-23; eam tests 2657 -> 2660 discovered, offline pytest 796 pass (w7b); bench suite to MEASURE on the v231 candidate"
+    },
+    "my_branding": {
+      "url": "https://github.com/ericsonjulio1/Nexum-Air.git",
+      "tag": null,
+      "sha": "5506837a84f504bdf1d5bdce582d0f9cc1a64e99",
+      "action": "replace",
+      "local_repository": "../worktrees/my_branding",
+      "reason": "v231: my_branding 9e8925c (the v230 pin) + bf7b2c6 (w7: charts follow Frappe 16.60 - chartPalette/chartSizing wraps and report-theme.js removed, cards stay branded; idle lock keys records by frappe.sessions.hash_sid) + 5506837 (w7b: post_model_sync patch use_frappe_ui_charts, every site on Frappe 16.60's frappe-ui charts, owner 'Yes to all' 2026-11-23), branch v231/frappe-1660 (local); ops/ unchanged, the operations bundle changes only its provenance; native counts to MEASURE on the v231 candidate"
+    }
+  },
+  "advisory_remediation": "v229 changes no Python dependency: the runtime lock equals v228's byte for byte (243 distributions, recipe/deps/v229/python-security-v229.lock) and the reviewed delta is empty (recipe/deps/v229); the v228 delta (filelock 4.2.4, fonttools 4.68.0, oauthlib 4.0.1, plutoprint 0.22.0 new) is inherited from the base image and re-proved by deps/verify-dependencies.py (before/after) against the v228 lock",
+  "reviewed_gitlinks": [
+    {
+      "app": "hrms",
+      "path": "frappe-ui",
+      "sha": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+      "reason": "Reviewed 2026-11-03 r3b2: frontend and roster production builds use registry frappe-ui 0.1.105; no app-root gitlink dependency in the reviewed package/Vite inputs. Keep the tarball gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "6477a5211711c5620029f9e23686d4adb8f730a1"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "e0ebd4c31b3b809a1ef4deb3121109e3efee1839"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "d3ddda43189a9985d33cbc5c4ac0bd6a6c74f5e1"
+        },
+        {
+          "path": "roster/package.json",
+          "blob": "8b7cbfe3ad8add0e21335cc9100d5632428a9ecd"
+        },
+        {
+          "path": "roster/vite.config.js",
+          "blob": "5f5625373ef826dd6833c6f41d6626faa8e49272"
+        }
+      ]
+    },
+    {
+      "app": "crm",
+      "path": "frappe-ui",
+      "sha": "e0c7d6f3a1d9a115f1f28fca0f128e006af88817",
+      "reason": "Reviewed 2026-11-03 r3b2: production frontend uses registry frappe-ui 1.0.0-rc.2; @framework/ui links to the separate frappe/ui app directory. Keep the app-root gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "505957ffb6f859fcb456e948e2e76cce7844a524"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "4c7f5b07fdd17e2be3eae4d3f135a246e545dac6"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "878e89f5b52bbd53818b1866dcfb20627e9e94c8"
+        }
+      ]
+    },
+    {
+      "app": "drive",
+      "path": "frappe-ui",
+      "sha": "4249f401c420b515ca88f91dbeed738a7b6c4151",
+      "reason": "Reviewed 2026-11-03 r3b2: production installs use frontend/pnpm-lock.yaml with registry frappe-ui 0.1.212. Root workspace links are inactive with pnpm-workspace.yaml absent; manage_workspaces.sh is not invoked by the release build; Vite local imports are development-only. Keep the gitlink absent or empty. Claude reports the identical gitlink and route in deployed v225/v226; v227 image validation remains with Claude.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "blob": "4349d0ffb9953a7d88b847d94b15ec07e9e24681"
+        },
+        {
+          "path": "scripts/manage_workspaces.sh",
+          "blob": "7995d9aade4afed76bcbaa214acb044a930fb6f5"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "9eb26801a6b4a305afbb594c5b00b06a2128ef93"
+        },
+        {
+          "path": "package.json",
+          "blob": "866b79b0ed0d1f98c3de9fe5e67418c65ecf227c"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "47198763f5d46274091920d17344b078995c90b7"
+        },
+        {
+          "path": "frontend/pnpm-lock.yaml",
+          "blob": "35caf3b58be3f2ff8d73556ef5ae3ee31c47a8d9"
+        },
+        {
+          "path": "frontend/pnpm-workspace.yaml",
+          "blob": "0be1f7053797531ad3ebff67078c73d369eeee9b"
+        },
+        {
+          "path": "pnpm-workspace.yaml.disabled",
+          "blob": "dceb4662cc1da1eff374f1e141e5ee01bc7d6faa"
+        }
+      ]
+    },
+    {
+      "app": "helpdesk",
+      "path": "frappe-ui",
+      "sha": "a3d141c63b098d7dfbeb7a511d98fc988a950048",
+      "reason": "Reviewed 2026-11-03 r3b2: production desk build uses registry frappe-ui 1.0.0-rc.1; local Vite selection requires development mode and gitlink/node_modules. @framework/ui links to the separate frappe/ui app directory. Keep the gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude. v228 re-review 2026-11-07: Helpdesk v16.1.0 desk/package.json blob 78849c6 -> 4de7df1; the only change is adding \"@frappe/cloud-sdk\": \"0.6.0\" to dependencies (diffed against v1.31.1); the frappe-ui registry dependency and local-Vite gating are unchanged, gitlink sha unchanged. Other three reviewed blobs and all other apps' gitlinks/blobs are byte-identical to v227. v231 re-review 2026-11-23 (w2): Helpdesk v16.2.1 desk/vite.config.js blob 47c03f1 -> 4c1e4e1 only adds resolve.dedupe entries (@framework/ui, @tiptap/extension-table/-text-align/-text-style/starter-kit, vuedraggable, for studio/ and shared/ sources outside desk/) and @helpdesk/shared to optimizeDeps.exclude; root package.json blob b85889e -> eb43a78 only adds dependencies @helpdesk/shared (link:./shared), @vueuse/core ^14.1.0, vuedraggable ^4.1.0. The frappe-ui registry dependency (desk/package.json 4de7df1, unchanged), the development-only local frappe-ui selection (desk/vite-helpers.ts 42de2b3, unchanged), .gitmodules (463ca24) and the gitlink sha a3d141c6 are unchanged. hrms, crm and drive gitlinks and every reviewed blob are byte-identical at hrms v16.60.0, crm v16.3.0 and drive v0.4.4.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "463ca2436f1f4f309286d82635f969a7406b1590"
+        },
+        {
+          "path": "desk/vite-helpers.ts",
+          "blob": "42de2b31281f13b833303494b2ed28c34d704e3e"
+        },
+        {
+          "path": "desk/vite.config.js",
+          "blob": "4c1e4e10de2f03667b6acd2a071cdd25ed17025b"
+        },
+        {
+          "path": "package.json",
+          "blob": "eb43a78f36af02cda92f977a1e3ccc22b8b2feb0"
+        },
+        {
+          "path": "desk/package.json",
+          "blob": "4de7df1484b1a3a4cc1d39fba67eb54aafe50853"
+        }
+      ]
+    },
+    {
+      "app": "gameplan",
+      "path": "frappe-ui",
+      "sha": "85874a4f0edc2ab38a653d278e87afca0c402191",
+      "reason": "Reviewed 2026-11-23 v231 w4: the production frontend build (bench build -> frontend `vite build`) resolves the published registry frappe-ui 1.2.0 pinned in frontend/yarn.lock (frontend/package.json \"frappe-ui\": \"1.2.0\"); vite.config.ts and tailwind.config.js resolve frappe-ui through node_modules only; ../frappe-ui is used only by the dev scripts link-frappe-ui.mjs / unlink-frappe-ui.mjs (yarn dev:frappe-ui) and the dev-server fs.allow list. The release build never invokes them. Keep the tarball gitlink absent or empty.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "4b58f4c5b925a2b3d469967f3bd9592a1e73a8ba"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "10217086f550522d42caf55a5a0dd292d61d53a7"
+        },
+        {
+          "path": "frontend/yarn.lock",
+          "blob": "5b05a9c76d53f3092048237ed8a73f743e3093d2"
+        },
+        {
+          "path": "frontend/vite.config.ts",
+          "blob": "b3ea4b6f5f691775b7fc4141a35f080deabdab56"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "blob": "afc75973066a213338db999b2470f511099496c3"
+        },
+        {
+          "path": "frontend/scripts/link-frappe-ui.mjs",
+          "blob": "291c39e442553812ee389923592599173b73039b"
+        },
+        {
+          "path": "frontend/scripts/unlink-frappe-ui.mjs",
+          "blob": "b7b55125003e6452d7f44af505b195a83b7a6299"
+        }
+      ]
+    },
+    {
+      "app": "insights",
+      "path": "frappe-ui",
+      "sha": "2820186a74a7e0f2bc35e0df4d274946a651a0b1",
+      "reason": "Reviewed 2026-11-23 (v231 w3): the Insights 3.50 frontend build resolves frappe-ui from frontend/node_modules (frontend/package.json frappe-ui github:frappe/frappe-ui#85de151a, pinned by frontend/yarn.lock), vite.config.js resolves node_modules/frappe-ui, tailwind.config.js reads ./node_modules/frappe-ui and ../node_modules/frappe-ui (the app root has no dependencies: root package.json declares none and its key is 'aworkspaces', not 'workspaces'; root yarn.lock is empty). No build input reads the app-root frappe-ui gitlink: keep it absent or empty.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "463ca2436f1f4f309286d82635f969a7406b1590"
+        },
+        {
+          "path": "package.json",
+          "blob": "760a548ac43648d973dec783eb662c7f5e9c8b50"
+        },
+        {
+          "path": "yarn.lock",
+          "blob": "fb57ccd13afbd082ad82051c2ffebef4840661ec"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "c0f89f34a60268eb2de589978ac4a2a2e524c202"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "9f23403ce9c58ab4e197accb96c3c0d69e7a533d"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "blob": "37614c20cdb394a4242d905ce84bb6e152de32e0"
+        },
+        {
+          "path": "frontend/yarn.lock",
+          "blob": "5fdb032468b05f5246c179d0bcdd576cc8c225ef"
+        }
+      ]
+    }
+  ]
+}

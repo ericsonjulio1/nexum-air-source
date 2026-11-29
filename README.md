@@ -29,17 +29,19 @@ the rest are GPLv3 or MIT. Historical manifests also include apps no longer inst
 
 ## Reproducing the running image
 
-Use the [v230 release recipe](build/releases/v16-prod-230/README.md), which replaces
-only the custom applications on the exact v229 image, together with the
-[v229 release recipe](build/releases/v16-prod-229/README.md), which updates
-Frappe, ERPNext, HRMS and CRM and two Python dependencies on the exact v228
-image and verifies the prepared build context file by file. The [v228](build/releases/v16-prod-228/README.md),
-[v227](build/releases/v16-prod-227/README.md), [v226](build/releases/v16-prod-226/README.md) and
-[v225](build/releases/v16-prod-225/README.md) recipes describe that base. The v225 recipe pins the v224 base, eleven upstream applications, custom
-application commits, retained patches and frontend dependency locks. Both the
-application and Bench maintenance Python environments have hashed package locks
-and complete installed-file inventories. Historical `build/Containerfile` tooling alone does not reproduce
-the current service. Private EAM repository access is required to rebuild its layer.
+Use the [v231 release recipe](build/releases/v16-prod-231/README.md). It updates the
+framework on the exact v230 image, rebuilds all eleven bundled upstream applications from
+their pinned sources, adds the reviewed Python dependency delta, and ships the exact
+Dockerfile, the published source overlays and a `prepare.py` that downloads the pinned
+sources and wheels and verifies the prepared build context file by file. The
+[v230](build/releases/v16-prod-230/README.md), [v229](build/releases/v16-prod-229/README.md),
+[v228](build/releases/v16-prod-228/README.md), [v227](build/releases/v16-prod-227/README.md),
+[v226](build/releases/v16-prod-226/README.md) and [v225](build/releases/v16-prod-225/README.md)
+recipes describe that base; the v225 recipe pins the v224 base, the system layers, retained
+patches and frontend dependency locks. Both the application and Bench maintenance Python
+environments have hashed package locks and complete installed-file inventories. Historical
+`build/Containerfile` tooling alone does not reproduce the current service. Private EAM
+repository access is required to rebuild its layer.
 
 ## License
 

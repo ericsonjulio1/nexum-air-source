@@ -24,34 +24,72 @@ upstream commit we run, and our modifications.
   **<https://github.com/ericsonjulio1/nexum-air-source>** (also available at no charge
   by emailing **hello@nexumair.com**; offer page: <https://nexumair.com/source.html>).
 
-## v230 applications, licenses, and pinned commits
+## v231 applications, licenses, and pinned commits
 
-| App | License | Upstream | Pinned commit |
-|-----|---------|----------|---------------|
-| frappe (framework) | MIT | https://github.com/frappe/frappe | `49789a1711d4` |
-| erpnext | GPLv3 | https://github.com/frappe/erpnext | `8e10a348daaa` |
-| hrms | GPLv3 | https://github.com/frappe/hrms | `ba5371c5057a` |
-| payments | MIT | https://github.com/frappe/payments | `cca07d9f9392` |
-| **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | `7beaad298dd6` |
-| **insights** | **AGPLv3** | https://github.com/frappe/insights | `c7dc954d8275` |
-| **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | `e32698632934` |
-| **crm** | **AGPLv3** | https://github.com/frappe/crm | `e113ab9847de` |
-| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | `30d4f16f9f2c` |
-| **drive** | **AGPLv3** | https://github.com/frappe/drive | `7ed084bc6f1a` |
-| **telephony** | **AGPLv3** | https://github.com/frappe/telephony | `9447577500a2` |
-| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | main |
+| App | License | Upstream | Version | Pinned commit |
+|-----|---------|----------|---------|---------------|
+| frappe (framework) | MIT | https://github.com/frappe/frappe | 16.60.2 | `2df0425571eb` |
+| erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.60.0 | `886ab6ae1872` |
+| hrms | GPLv3 | https://github.com/frappe/hrms | 16.60.0 | `1b2d7e034e0d` |
+| payments | MIT | https://github.com/frappe/payments | 16.0.1 | `1978965f38b8` |
+| **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | 1.6.5 (develop) | `70e40eae9d4c` |
+| **insights** | **AGPLv3** | https://github.com/frappe/insights | 3.50.3 | `d733108da600` |
+| **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.2.1 | `5c1eb7c0cbd9` |
+| **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.3.0 | `f3022ee3616c` |
+| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.36 | `67c052a69edf` |
+| **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.4 | `7ed084bc6f1a` |
+| **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `99c0c3b2cbd7` |
+| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `5506837a84f5` |
 
 \* `my_branding` files are MIT-licensed, but because the application links to and
 modifies AGPLv3 apps at runtime, the deployed combination is governed by AGPLv3
 and `my_branding`'s source is offered accordingly.
 
-## Current production release: v16-prod-230
+## Current production release: v16-prod-231
+
+Deployed and verified on 29 November 2026 (Pacific/Port_Moresby; 04:07 UTC).
+The [v231 recipe](build/releases/v16-prod-231/README.md) updates the framework on the exact
+v230 image and replaces every bundled upstream application with its pinned upstream source:
+Frappe 16.60.2, ERPNext 16.60.0, HRMS 16.60.0, CRM 16.3.0, Helpdesk 16.2.1, Insights 3.50.3,
+Payments 16.0.1, Gameplan 0.1.36 and the Print Designer and Telephony development heads; Drive
+stays at 0.4.4, re-extracted and re-verified unchanged (pinned commits in the table above).
+Insights, Gameplan, Payments, Print Designer and Telephony had kept their v225 sources inside
+the base image until v230; no application is retained from the base image any more.
+
+The Python environment grows from 243 to 267 pinned PyPI distributions, installed offline from
+hash-verified public wheels: 24 added (Frappe 16.60.2's Studio and Flow requirements litellm,
+json-repair, frappe-flow, onnxruntime, python-docx, rapidocr and sqlite-vec, plus their
+dependency closure) and 3 changed (nh3 0.3.8 for Gameplan, setuptools 84.2.1 for Payments,
+which also fixes GHSA-h35f-9h28-mq5c, PYSEC-2026-3447 and GHSA-xmj3-9gf7-h52w, and sqlglot
+30.22.0 for Insights). Everything else is byte-identical to v230. The image sets
+`ORT_DISABLE_TELEMETRY=1` and `LITELLM_LOCAL_MODEL_COST_MAP=True`, so the new libraries send no
+telemetry and fetch no model price list.
+
+The recipe guards 49 files with upstream and patched SHA-256 (33 changed, 16 verify-only
+guards on fixes that are now upstream). Compared with v230, 25 are unchanged, 15 were rebased
+onto the new upstream bytes, 9 are new and 9 are retired. The new rows keep Frappe 16.60's Flow
+and Studio off unless a site opts in (modification 11 below), freeze ERPNext's
+`islands/yarn.lock`, and carry the Insights report-card styling to its new chart component.
+The retired rows are the Helpdesk and Insights chart colour and size forcing (the suite now
+keeps Frappe's and frappe-ui's own chart colours and sizing), Insights' v2 interface files
+(removed upstream in 3.50) and Telephony's `pyproject.toml` (upstream now requires the same
+bleach version). Gameplan 0.1.36 targets Frappe 16 and needs no patch, so modification 1 below
+no longer applies.
+
+Branding is `5506837a84f5` (v230's `9e8925c6a2ba` plus charts that follow Frappe 16.60's own
+frappe-ui charts on every site, branded report cards, and an idle screen lock keyed by the
+stored session id); private EAM is `63c51e3bc1cd` (report charts keep Frappe's own colours).
+The build context still leaves out `my_branding`'s `docs/` and `ops/` directories, which the
+image never reads. The image is a single flat layer, proven identical in filesystem and
+configuration to the stacked build it was flattened from.
+
+## Previous release: v16-prod-230
 
 Deployed and verified on 22 November 2026 (Pacific/Port_Moresby; 13:30 UTC).
 The [v230 recipe](build/releases/v16-prod-230/README.md) is an app-only release on the exact
 v229 image: only `my_branding` and private EAM change. Every bundled upstream application, all
 49 source overlays, the hashed Python locks and the frontend locks are v229's, unchanged
-(pinned commits in the table above). The build re-ran the v229 recipe on the v229 image,
+(pinned commits in the v229 recipe manifest). The build re-ran the v229 recipe on the v229 image,
 re-copying the identical upstream trees and rebuilding their frontend assets, and was then
 flattened into one layer as v229 was. A file-by-file comparison of the two images finds no
 differing source file in any AGPLv3 application, only regenerated build files (listed in the
@@ -69,7 +107,7 @@ Deployed and verified on 17 November 2026 (Pacific/Port_Moresby; 16 November 22:
 The [v229 recipe](build/releases/v16-prod-229/README.md) updates the framework on the exact
 v228 image: Frappe 16.56.0, ERPNext 16.55.0, HRMS 16.53.2 and CRM 16.0.3 (CRM's version-16
 line). Helpdesk stays at 16.1.0 and Drive at 0.4.4, both re-extracted and re-verified
-unchanged (pinned commits in the table above). Insights, Telephony, Print Designer, Payments
+unchanged (pinned commits in the v229 recipe manifest). Insights, Telephony, Print Designer, Payments
 and Gameplan keep their v225 sources. The release carries nine new upstream migration
 patches (Frappe 1, ERPNext 7, CRM 1).
 
@@ -97,7 +135,7 @@ Deployed and verified on 9 November 2026 (Pacific/Port_Moresby).
 The [v228 recipe](build/releases/v16-prod-228/README.md) updates the framework on the exact
 v227 image: Frappe 16.55.2, ERPNext 16.54.0, HRMS 16.53.1, CRM 16.0.2 (the version-16
 renumbering of the 1.91.x line) and Helpdesk 16.1.0. Drive stays at 0.4.4, re-extracted and
-re-verified unchanged (pinned commits in the table above). Insights, Telephony, Print Designer,
+re-verified unchanged (pinned commits in the v228 recipe manifest). Insights, Telephony, Print Designer,
 Payments and Gameplan keep their v225 sources.
 
 This is the first release since v225 to change a Python dependency: exactly four of the 242
@@ -128,7 +166,7 @@ EAM is `c65980f7fbd9`.
 
 Deployed and verified on 3 November 2026 (Pacific/Port_Moresby).
 The [v226 recipe](build/releases/v16-prod-226/README.md) builds on the exact v225 image; every
-bundled upstream application, dependency lock and retained patch in the table above is inherited
+bundled upstream application, dependency lock and retained patch of the v225 recipe is inherited
 unchanged. Branding is `d45d82c0cc30` (host-operations reliability and Settings workspace
 fixes); private EAM is `da5720a43ef8` (migration isolation, lifecycle, stock and report fixes).
 
@@ -315,15 +353,18 @@ Its private repository is not copied into this public mirror.
 ## Modifications we make to bundled apps
 
 Items 1–8 describe modifications already present as of v227; each release recipe above
-identifies the retained and superseded patches. The v229 recipe lists all 49 modified files with
-upstream and patched SHA-256 in `build/releases/v16-prod-229/context/v229-tools/source-overlays.json`
-(39 unchanged from v228; 10 rebased onto Frappe 16.56.0 and ERPNext 16.55.0; none new). v230
-applies the same 49 files unchanged.
+identifies the retained and superseded patches. The current v231 recipe lists all 49 guarded
+files with upstream and patched SHA-256 in
+`build/releases/v16-prod-231/context/v231-tools/source-overlays.json`, and its README describes
+each one (25 unchanged from v230, 15 rebased onto the v231 upstream sources, 9 new, 9 retired).
+The v229 recipe (`build/releases/v16-prod-229/context/v229-tools/source-overlays.json`) holds
+the 49 files that v229 and v230 applied.
 
 1. **gameplan** (AGPLv3) — `gameplan/api.py`: guard a `from frappe.config import
    get_modules_from_all_apps_for_user` import that was removed in Frappe v16, so
    the uncaught `ImportError` no longer 500s the desk launcher. Falls through to
-   the existing role check.
+   the existing role check. *Retired in v16-prod-231:* Gameplan 0.1.36 is the
+   Frappe 16 line and runs unmodified.
 2. **Branding / runtime relabeling** — the `my_branding` application relabels app titles,
    workspace labels, icons, and post-processes the served HTML of the standalone
    frappe-ui SPAs (CRM, Helpdesk, Insights, Drive, Gameplan) to apply Nexum Air
@@ -372,6 +413,14 @@ applies the same 49 files unchanged.
     overlay's own resolution path) that would resolve to PlutoPrint, and heals stored
     PlutoPrint values back to the default on migrate. wkhtmltopdf, Chrome and Typst are
     unaffected. Added in v16-prod-228.
+11. **frappe** (MIT) — **Flow and Studio opt-in**: Frappe 16.60 adds Flow (an AI agent
+    service with its own server and knowledge store) and the Studio app editor. Seven
+    overlays (`frappe/flow/daemon/lifecycle.py`, `frappe/flow/knowledge/ingest.py`,
+    `frappe/flow/launcher.py`, `frappe/utils/modules.py`, `frappe/utils/user.py`,
+    `frappe/www/flow/index.py`, `frappe/www/studio.py`) keep both off unless a site sets
+    `enable_flow`: no Flow server, secret, vector store, launcher or navigation entry is
+    created, and `/flow` and `/studio` are not found. Studio apps such as Helpdesk's `/help`
+    portal still render. Added in v16-prod-231.
 
 Earlier modifications that are now part of the pinned upstream versions (the patch
 scripts in `patches/` detect this and change nothing): the erpnext Growth-view fix for
@@ -380,21 +429,22 @@ and the other 2026-08-22 frappe/erpnext security backports.
 
 ## Reproducing the build
 
-The current release, v16-prod-230, replaces only the custom applications on the exact v229
-image; `build/releases/v16-prod-230/manifest.json` pins that base and both commits and
-records how the deployed image was built. The framework recipe is
-`build/releases/v16-prod-229/manifest.json`. It pins the
-v228 base, the six pinned upstream archives (four updated; Helpdesk and Drive unchanged), the branding runtime commit, the private EAM
-commit, and the two changed Python dependency wheels. Its `prepare.py` downloads the pinned
-upstream sources from GitHub and the two changed wheels from PyPI (by URL and SHA-256; the
-wheel bytes are not vendored in this repository), applies the published overlays and verifies
-every file and permission of the build context against `context-files.json`. The base's other
-dependency locks and applications come from the v225 recipe (`build/releases/v16-prod-225/`):
-both Python interpreters use hashed package locks and complete installed-file inventories;
-intermediate layers are not claimed to be byte-for-byte reproducible.
+The current release is v16-prod-231. Its recipe, `build/releases/v16-prod-231/manifest.json`,
+pins the exact v230 base, all eleven upstream archives, the branding runtime commit, the
+private EAM commit and the 27 added or changed Python dependency wheels; `context/Dockerfile`
+is the exact file that built the deployed image, and `flatten.Dockerfile` the step that
+flattened it. Its `prepare.py` downloads the pinned upstream sources from GitHub and the
+wheels from PyPI (by URL and SHA-256; the wheel bytes are not vendored in this repository),
+applies the published overlays and verifies every file and permission of the build context
+against `context-files.json`. Run from a clean copy of this repository with fresh downloads,
+it reproduced the context that built the deployed image byte for byte and mode for mode. The
+base's dependency locks and system layers come from the v225 recipe
+(`build/releases/v16-prod-225/`) through the v226–v230 recipes: both Python interpreters use
+hashed package locks and complete installed-file inventories; intermediate layers are not
+claimed to be byte-for-byte reproducible.
 
 A public reader cannot rebuild the private EAM layer without repository access.
 The branding runtime and package metadata are published in this mirror. Follow
 the inherited v224 and earlier manifests for the retained base's provenance.
 Historical `build/Containerfile`, `saas/image/Containerfile` and old patchers alone
-do not reproduce v230; the v230 and v229 release capsules are the canonical recipe.
+do not reproduce v231; the v231 release capsule is the canonical recipe.
