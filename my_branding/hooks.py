@@ -14,12 +14,11 @@ brand_html = '<span style="font-weight:700;color:#fff;letter-spacing:0.3px;">Nex
 _BRAND_CSS_VER = "20261117-perf"
 app_include_css = [
 	f"/assets/my_branding/css/brand.css?v={_BRAND_CSS_VER}",
-	"/assets/my_branding/css/report-theme.css?v=20261016d",
+	"/assets/my_branding/css/report-theme.css?v=20261123-frappe1660",
 	"/assets/my_branding/css/idle_lock.css?v=20261006a",
 ]
 app_include_js = [
-	"/assets/my_branding/js/report-theme.js?v=20261016d",
-	"/assets/my_branding/js/compatibility.js?v=20261117-perf",
+	"/assets/my_branding/js/compatibility.js?v=20261123-frappe1660",
 	"/assets/my_branding/js/brand.js?v=20261022-architecture1",
 	"/assets/my_branding/js/navigation.js?v=20261016d",
 	# idle screen lock: warning, lock in place, unlock (see idle_lock.py)

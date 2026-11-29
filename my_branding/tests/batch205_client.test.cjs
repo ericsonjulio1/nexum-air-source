@@ -391,18 +391,16 @@ function windowEvents(ctx) {
 	ctx.listeners = on;
 }
 
-test('compatibility installs as a whole once and composes lazy Chart and DataTable adapters', async () => {
+test('compatibility installs as a whole once, composes the lazy DataTable adapter and leaves charts alone', async () => {
 	const { doc, MutationObserver } = makeDom();
 	const clock = makeClock();
 	const routeHandlers = [];
 	const frappe = { boot: { module_sidebars: {}, module_wise_workspaces: {} }, ui: {}, views: {},
 		router: { on: (event, callback) => routeHandlers.push(callback) }, get_route: () => [] };
-	let palettes = 0;
 	const ctx = { frappe, document: doc, MutationObserver, localStorage: makeStorage(),
 		setTimeout: clock.setTimeout, clearTimeout: clock.clearTimeout,
 		setInterval: clock.setInterval, clearInterval: clock.clearInterval,
-		requestAnimationFrame: () => 0,
-		NexumCharts: { frappeOptions: (options) => { palettes++; return { ...options, colors: ['#123456'] }; } } };
+		requestAnimationFrame: () => 0 };
 	ctx.window = ctx;
 	windowEvents(ctx);
 	const source = read('js/compatibility.js');
@@ -429,19 +427,22 @@ test('compatibility installs as a whole once and composes lazy Chart and DataTab
 	frappe.Chart = Chart;
 	ctx.DataTable = DataTable;
 	frappe.DataTable = DataTable;
-	const wrapped = frappe.Chart, buildOptions = DataTable.prototype.buildOptions;
+	const buildOptions = DataTable.prototype.buildOptions, calc = Chart.prototype.calcXPositions;
 	const options = { type: 'bar', data: { labels: ['Oct'], datasets: [{ chartType: 'bar', values: [1] }] } };
 	const chart = new frappe.Chart(null, options);
+	// Owner 2026-11-23: charts keep Frappe 16.60's own colours and sizing, no wrap.
+	assert.ok(chart instanceof Chart);
 	assert.equal(chart.calcXPositions(), 'native');
-	assert.ok(Math.abs(chart.state.unitWidth * (1 - chart.barOptions.spaceRatio) - 56) < 1e-9);
-	assert.deepEqual(chart.options.colors, ['#123456']);
-	assert.equal(palettes, 1, 'palette and sizing wrappers compose exactly once');
+	assert.equal(Chart.prototype.calcXPositions, calc);
+	assert.deepEqual(chart.barOptions, {});
+	assert.equal(chart.options, options);
+	assert.equal(options.colors, undefined);
 	const columns = [{ id: 'name' }, { id: 'amount' }];
 	new DataTable().buildOptions({ columns, layout: 'fixed' });
 	assert.equal(columns[0].sticky, true);
 	api.install();
 	await clock.advance(250);
-	assert.equal(frappe.Chart, wrapped);
+	assert.equal(frappe.Chart, Chart);
 	assert.equal(DataTable.prototype.buildOptions, buildOptions);
 });
 
@@ -883,101 +884,6 @@ test('legacy breadcrumbs still coalesce mutations and repair the workspace trail
 	assert.ok(t.metrics.frames <= 2, 'one coalesced pass plus its own text mutation');
 	assert.equal(t.crumb.textContent, 'Accounts');
 	assert.equal(t.crumb.getAttribute('href'), '/desk/accounts');
-});
-
-function loadChartPass() {
-	const { doc, h, MutationObserver } = makeDom();
-	const raf = [];
-	class Chart { // the parts of frappe-charts 2.0.0-rc27 BaseChart/SvgTip the pass sees
-		constructor(parent) {
-			this.parent = parent;
-			this.container = h('div', { class: 'chart-container' });
-			parent.appendChild(this.container);
-			this.drawSvg();
-			this.title = h('span', { class: 'title' });
-			this.list = h('ul', { class: 'data-point-list' });
-			this.tip = h('div', { class: 'graph-svg-tip comparison' }, this.title, this.list);
-			this.container.appendChild(this.tip); // makeTooltip: inside the same container
-		}
-		drawSvg() { // makeChartArea: the old svg is removed, a fresh one appended
-			if (this.svg) this.container.removeChild(this.svg);
-			const labels = ['Jan', 'Feb', 'Mar', 'Apr'].map((m, i) => {
-				const text = h('text', {}, m);
-				text.rect = { left: i * 100, right: i * 100 + 40, top: 0, bottom: 10, width: 40, height: 10 };
-				return h('g', {}, text);
-			});
-			this.svg = h('svg', {}, h('g', { class: 'x axis' }, ...labels), h('rect', { class: 'bar', fill: '#007096', width: '30', x: '0' }));
-			this.container.appendChild(this.svg);
-		}
-		hover(i) { // SvgTip.fill() on every mousemove
-			this.title.textContent = 'Month ' + i;
-			this.list.innerHTML = '';
-			this.list.appendChild(h('li', {}, String(i)));
-		}
-		labels() { return this.container.querySelectorAll('.x.axis > g > text'); }
-		destroy(...args) { this.destroyArgs = args; return 'native-destroy-result'; }
-	}
-	const frappe = { Chart };
-	const ctx = {
-		frappe, document: doc, MutationObserver,
-		requestAnimationFrame: (cb) => raf.push(cb), setTimeout: () => 0, setInterval: () => 0, clearInterval: () => {},
-	};
-	ctx.window = ctx;
-	windowEvents(ctx);
-	const src = compatibility('chartSizing');
-	vm.runInNewContext(src, ctx, { filename: 'brand.js#chart-labels' });
-	const page = h('div', { class: 'page-container' });
-	doc.body.appendChild(page);
-	const chart = new frappe.Chart(page, {});
-	const settle = async () => { await flush(); while (raf.length) raf.shift()(); await flush(); };
-	const reads = () => chart.labels().reduce((n, l) => n + l.rectReads, 0);
-	return { ctx, chart, page, settle, reads, raf };
-}
-
-test('idx 84: tooltip rewrites on hover do not re-run the label/mark pass; redraws still do', async () => {
-	const t = loadChartPass();
-	await t.settle();
-	assert.ok(t.reads() > 0, 'first render is measured');
-	const before = t.reads();
-	for (let i = 0; i < 30; i++) t.chart.hover(i);
-	await t.settle();
-	assert.equal(t.reads(), before, 'hovering measures nothing');
-	t.chart.drawSvg(); // a real redraw (data update, frappe-charts resize redraw)
-	await t.settle();
-	assert.ok(t.chart.labels()[0].rectReads > 0, 'the fresh svg is measured');
-	assert.equal(t.chart.svg.querySelector('rect.bar').style.fillOpacity, '1', 'marks restyled');
-});
-
-test('idx 84: a chart on a hidden page is not measured on resize, so its labels are not stripped', async () => {
-	const t = loadChartPass();
-	await t.settle();
-	t.page.style.display = 'none'; // Frappe hides the page when the user navigates away
-	const before = t.reads();
-	t.ctx.dispatch('resize');
-	await t.settle();
-	assert.equal(t.reads(), before, 'no forced layout for a hidden chart');
-	assert.equal(t.chart.labels().filter((l) => l.style.visibility === 'hidden').length, 0, 'labels untouched');
-	t.page.style.display = '';
-	t.chart.drawSvg(); // frappe-charts' ResizeObserver redraws it when shown
-	await t.settle();
-	assert.ok(t.chart.labels()[0].rectReads > 0, 'measured again once visible');
-});
-
-test('chart destroy releases branding listeners and ignores an already queued label pass', async () => {
-	const t = loadChartPass();
-	await t.settle();
-	const before = t.reads();
-	t.ctx.dispatch('resize'); // one frame is queued before the widget replaces the chart
-	assert.equal(t.chart.destroy('replacement'), 'native-destroy-result');
-	assert.deepEqual(t.chart.destroyArgs, ['replacement'], 'native cleanup keeps its arguments and context');
-	assert.equal(t.ctx.listeners.resize.length, 0, 'resize callback is released immediately');
-	await t.settle();
-	assert.equal(t.reads(), before, 'queued work cannot measure a destroyed chart');
-	t.chart.drawSvg();
-	await t.settle();
-	assert.equal(t.chart.labels()[0].rectReads, 0, 'mutation observer is disconnected');
-	t.chart.destroy();
-	assert.equal(t.ctx.listeners.resize.length, 0, 'cleanup is safe to repeat');
 });
 
 // =====================================================================================

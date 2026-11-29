@@ -102,20 +102,69 @@ def _ttl(at):
 	return max(0, int(at - time.time())) + lifetime + 3600
 
 
+def _hash_sid():
+	"""Frappe's raw-sid -> stored-sid function, or None before Frappe 16.60."""
+	try:
+		from frappe.sessions import hash_sid
+	except ImportError:
+		return None
+	return hash_sid
+
+
+def _is_stored_hash(value):
+	try:
+		from frappe.utils import is_sha256_hash
+	except ImportError:
+		return len(value) == 64 and all(c in "0123456789abcdef" for c in value.lower())
+	return is_sha256_hash(value)
+
+
+def stored_sid(sid):
+	"""The form Frappe stores session `sid` in.
+
+	Frappe 16.60 (patch hash_session_ids) keeps `tabSessions.sid` and its session cache
+	under sha256(sid) (frappe.sessions.hash_sid); the cookie and frappe.session.sid stay
+	raw. Every activity record is keyed by this stored form, so the raw-sid path (login,
+	heartbeat, enforce) and the table path (seed_existing_sessions) name the same record,
+	and the Redis keys hold no usable session token. Before 16.60 the stored form is the
+	raw sid itself."""
+	hash_sid = _hash_sid()
+	return hash_sid(sid) if hash_sid and sid and sid != "Guest" else sid
+
+
+def _record_key(stored):
+	return _KEY.format(stored)
+
+
+def _mark_stored(stored, at):
+	frappe.cache.set_value(_record_key(stored), at, expires_in_sec=_ttl(at))
+
+
+def _last_stored(stored):
+	value = frappe.cache.get_value(_record_key(stored), use_local_cache=False)
+	return None if value is None else cint(value)
+
+
 def mark_activity(sid, at=None):
-	"""Record human activity for session `sid` at epoch `at` (default: now)."""
+	"""Record human activity for session `sid` (the raw id the cookie holds) at epoch
+	`at` (default: now)."""
 	if not sid or sid == "Guest":
 		return
 	at = int(time.time()) if at is None else int(at)
-	frappe.cache.set_value(_KEY.format(sid), at, expires_in_sec=_ttl(at))
+	_mark_stored(stored_sid(sid), at)
 
 
 def last_activity(sid):
-	"""Epoch seconds of the last recorded human activity, or None."""
+	"""Epoch seconds of the last recorded human activity of raw session `sid`, or None."""
 	if not sid:
 		return None
-	value = frappe.cache.get_value(_KEY.format(sid), use_local_cache=False)
-	return None if value is None else cint(value)
+	return _last_stored(stored_sid(sid))
+
+
+def forget_activity(sid):
+	"""Drop raw session `sid`'s activity record (what a Redis flush or a lock does)."""
+	if sid:
+		frappe.cache.delete_value(_record_key(stored_sid(sid)))
 
 
 def on_session_creation(login_manager=None):
@@ -242,8 +291,8 @@ def _end_session(sid, user, path):
 	from frappe.auth import clear_cookies
 	from frappe.sessions import delete_session
 
-	delete_session(sid, user=user, reason="Idle Lock")
-	frappe.cache.delete_value(_KEY.format(sid))
+	delete_session(sid, user=user, reason="Idle Lock")  # raw sid: 16.60 hashes it itself
+	forget_activity(sid)
 	clear_cookies()
 	if path.startswith("/api/"):
 		raise frappe.SessionExpired(_("Your session was locked after a period of inactivity."))
@@ -255,15 +304,24 @@ def seed_existing_sessions(grace_seconds=DEPLOY_GRACE_SECONDS):
 	`grace_seconds` ahead (default: the two-hour roll-out grace; 0 = now). Tabs opened
 	before the roll-out run the old script and send no heartbeat; failing closed on them
 	would bounce people to /login mid-entry. Sessions that already have a record keep
-	it. Returns the number seeded."""
+	it. Returns the number seeded.
+
+	`tabSessions.sid` holds the STORED form (sha256 on Frappe 16.60), which is what the
+	records are keyed by, so a row is used as it is. A row still in raw form (a rolling
+	deploy writes hashed rows before patch hash_session_ids converts the rest) is hashed
+	the way Frappe will store it."""
 	until = int(time.time()) + grace_seconds
-	sids = frappe.db.sql_list(
+	rows = frappe.db.sql_list(
 		"select sid from `tabSessions` where status='Active' and user not in ('Guest', '')"
 	)
+	hashing = _hash_sid() is not None
 	seeded = 0
-	for sid in sids:
-		if last_activity(sid) is None:
-			mark_activity(sid, at=until)
+	for row in rows:
+		if not row:
+			continue
+		stored = row if not hashing or _is_stored_hash(row) else stored_sid(row)
+		if _last_stored(stored) is None:
+			_mark_stored(stored, until)
 			seeded += 1
 	return seeded
 

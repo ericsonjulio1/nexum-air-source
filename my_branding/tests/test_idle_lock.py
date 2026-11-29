@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import frappe
+import frappe.sessions
 
 from my_branding import idle_lock
 
@@ -70,13 +71,13 @@ class TestIdleLockSettings(unittest.TestCase):
 
     def setUp(self):
         _set_settings(1, 3)
-        frappe.cache.delete_value(idle_lock._KEY.format(FAKE_SID))
+        idle_lock.forget_activity(FAKE_SID)
         self._neutral = _conf(nexum_idle_lock=None, is_demo_site=None)
         self._neutral.__enter__()
 
     def tearDown(self):
         self._neutral.__exit__(None, None, None)
-        frappe.cache.delete_value(idle_lock._KEY.format(FAKE_SID))
+        idle_lock.forget_activity(FAKE_SID)
 
     def test_clamp_minutes(self):
         for given, expected in ((None, 3), (0, 3), ("7", 7), (5, 5), (-2, 1), (999, 240)):
@@ -117,6 +118,23 @@ class TestIdleLockSettings(unittest.TestCase):
         idle_lock.mark_activity(FAKE_SID, at=1_000_000)
         self.assertEqual(idle_lock.last_activity(FAKE_SID), 1_000_000)
 
+    def test_records_are_keyed_by_the_stored_sid(self):
+        # Frappe 16.60 stores sha256(sid) in tabSessions (frappe.sessions.hash_sid) while
+        # the cookie and frappe.session.sid stay raw. The record is keyed by the stored
+        # form, so both paths meet and Redis holds no usable session token.
+        hash_sid = getattr(frappe.sessions, "hash_sid", None)
+        expected = hash_sid(FAKE_SID) if hash_sid else FAKE_SID
+        self.assertEqual(idle_lock.stored_sid(FAKE_SID), expected)
+        idle_lock.mark_activity(FAKE_SID, at=1_000_000)
+        self.assertEqual(
+            frappe.cache.get_value(idle_lock._KEY.format(expected), use_local_cache=False), 1_000_000
+        )
+        if hash_sid:
+            self.assertNotEqual(expected, FAKE_SID)
+            self.assertIsNone(frappe.cache.get_value(idle_lock._KEY.format(FAKE_SID), use_local_cache=False))
+        idle_lock.forget_activity(FAKE_SID)
+        self.assertIsNone(idle_lock.last_activity(FAKE_SID))
+
     def test_heartbeat_marks_activity(self):
         before = int(time.time())
         with _request("/api/method/my_branding.idle_lock.heartbeat"):
@@ -156,13 +174,13 @@ class TestIdleLockEnforcement(unittest.TestCase):
 
     def setUp(self):
         _set_settings(1, 3)
-        frappe.cache.delete_value(idle_lock._KEY.format(FAKE_SID))
+        idle_lock.forget_activity(FAKE_SID)
         self._neutral = _conf(nexum_idle_lock=None, is_demo_site=None)
         self._neutral.__enter__()
 
     def tearDown(self):
         self._neutral.__exit__(None, None, None)
-        frappe.cache.delete_value(idle_lock._KEY.format(FAKE_SID))
+        idle_lock.forget_activity(FAKE_SID)
 
     def _enforce(self, path, **kw):
         """Run enforce() for `path`; returns (SessionExpired or None, delete, clear, login_manager)."""
@@ -261,7 +279,29 @@ class TestIdleLockEnforcement(unittest.TestCase):
         self.assertIsNone(error)
         delete.assert_not_called()
 
+    def test_seed_reads_rows_in_the_stored_form(self):
+        # What Frappe 16.60 writes: the row holds stored_sid(raw) (sha256), the browser
+        # keeps raw. The seed must land where enforce()/heartbeat read for the raw sid.
+        raw = "nx-idle-seed-stored"
+        row = idle_lock.stored_sid(raw)
+        frappe.db.sql(
+            "insert into `tabSessions` (sid, user, status, sessiondata, lastupdate) "
+            "values (%s, 'Administrator', 'Active', '{}', now())",
+            row,
+        )
+        try:
+            before = int(time.time())
+            self.assertGreaterEqual(idle_lock.seed_existing_sessions(), 1)
+            self.assertGreaterEqual(idle_lock.last_activity(raw), before + idle_lock.DEPLOY_GRACE_SECONDS)
+            self.assertEqual(idle_lock.seed_existing_sessions(), 0, "a seeded row is not seeded twice")
+        finally:
+            frappe.db.delete("Sessions", {"sid": row})
+            idle_lock.forget_activity(raw)
+            frappe.db.commit()
+
     def test_seed_gives_unrecorded_sessions_two_hours_and_keeps_records(self):
+        # Raw-form rows: every row before Frappe 16.60, and on 16.60 a row a rolling deploy
+        # wrote before patch hash_session_ids converted it (seeded under its hash).
         sids = ("nx-idle-seed-a", "nx-idle-seed-b")
         for sid in sids:
             frappe.db.sql(
@@ -280,7 +320,7 @@ class TestIdleLockEnforcement(unittest.TestCase):
         finally:
             for sid in sids:
                 frappe.db.delete("Sessions", {"sid": sid})
-                frappe.cache.delete_value(idle_lock._KEY.format(sid))
+                idle_lock.forget_activity(sid)
             frappe.db.commit()
 
 

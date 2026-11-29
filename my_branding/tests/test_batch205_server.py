@@ -62,7 +62,7 @@ class TestIdleLockDeployGrace(unittest.TestCase):
 	def tearDown(self):
 		for sid in self.SIDS:
 			frappe.db.delete("Sessions", {"sid": sid})
-			frappe.cache.delete_value(idle_lock._KEY.format(sid))
+			idle_lock.forget_activity(sid)
 		frappe.db.commit()  # ensure_setup commits, so the rows above must be undone for real
 
 	def test_later_migrates_start_the_count_now(self):
