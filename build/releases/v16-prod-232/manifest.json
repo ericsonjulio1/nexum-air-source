@@ -1,0 +1,287 @@
+{
+ "image": "ericsonjulio/erpnext:v16-prod-232",
+ "candidate_tag": "ericsonjulio/erpnext:v16-prod-232-rc12",
+ "digest": "sha256:ad9439ca6e92035789cc7a037cc684d0762784dbed4419d2f144f72b1e77cf2c",
+ "base_image": "ericsonjulio/erpnext@sha256:8d6d22d5857dc10abbf32353c4b095b922e6b2b299896088b7924a7391c7ee04",
+ "platform": "linux/amd64",
+ "inherited_release": "../v16-prod-231/manifest.json",
+ "changes_upstream_dependencies": true,
+ "dockerfile_sha256": "ca0b4977d69c4313743ab42d359d1ad18f4b4abd0929491364d917ca79106028",
+ "flatten_dockerfile_sha256": "87b76d982bf689cff2b20951f8ba89e2df1f4a7aa120d76b9f8124fb3cae3593",
+ "build_context_manifest_sha256": "d070b31efb017d807cd4a8edcb26c9eba1a338fcc141359177a9bc8da42b79fe",
+ "upstream_apps": {
+  "frappe": {
+   "repository": "https://github.com/frappe/frappe",
+   "previous_ref": "v16.60.2",
+   "previous_commit": "2df0425571ebbaed878eabc3edc5b7e7c3327ae0",
+   "ref": "v16.61.0",
+   "commit": "8b19f8c8e334b48e14ecee7231a1a98774c2ebd5",
+   "version": "16.61.0",
+   "archive_sha256": "4375e969aa66a278945c51da23fa3de09825fcc78c1eec94b65aff47a15d73a0",
+   "license": "MIT",
+   "files_in_context": 5777
+  },
+  "erpnext": {
+   "repository": "https://github.com/frappe/erpnext",
+   "previous_ref": "v16.60.0",
+   "previous_commit": "886ab6ae187244e7f1b852393384ab6019d56264",
+   "ref": "v16.61.0",
+   "commit": "d770a3a62e21113b61c0c9fb932ad5ee236b74ef",
+   "version": "16.61.0",
+   "archive_sha256": "fc9db2de9d512011d3832f0317cda0c94eb262f7c46eb90bd782f1d54ad901f9",
+   "license": "GPL-3.0",
+   "files_in_context": 5792
+  },
+  "hrms": {
+   "repository": "https://github.com/frappe/hrms",
+   "previous_ref": "v16.60.0",
+   "previous_commit": "1b2d7e034e0de8e30a9e513541d7741710587ad5",
+   "ref": "v16.60.1",
+   "commit": "c1a2f8a0b0ef946ff11fd5c4c33bb81129574999",
+   "version": "16.60.1",
+   "archive_sha256": "caf11eceb4f94f8b5ba9b2ccdc654011ba220e341c80c09ca59ce165c0caafe3",
+   "license": "GPL-3.0",
+   "files_in_context": 1714
+  },
+  "crm": {
+   "repository": "https://github.com/frappe/crm",
+   "previous_ref": "v16.3.0",
+   "previous_commit": "f3022ee3616cfc15d99579d9e89fa17d9705146a",
+   "ref": "v16.5.0",
+   "commit": "5c94d58af7a769bcb05fcb5ca72899ecd76592f9",
+   "version": "16.5.0",
+   "archive_sha256": "8782b870b7a4f19db0984e0345df11dba3154c6bee295544a132bc0fe001addc",
+   "license": "AGPL-3.0",
+   "files_in_context": 1264
+  },
+  "helpdesk": {
+   "repository": "https://github.com/frappe/helpdesk",
+   "previous_ref": "v16.2.1",
+   "previous_commit": "5c1eb7c0cbd948fa6df9c55cc6ad390bce70161f",
+   "ref": "v16.2.2",
+   "commit": "68d00645de26fa28fdb2e511785be7c1bc0e6a71",
+   "version": "16.2.2",
+   "archive_sha256": "dc584d0fef0285a3f1dc667cdc1fd8342b79b866fa31eeab7b32770bafb8daf0",
+   "license": "AGPL-3.0",
+   "files_in_context": 1249
+  },
+  "drive": {
+   "repository": "https://github.com/frappe/drive",
+   "previous_ref": "v0.4.4",
+   "previous_commit": "7ed084bc6f1a5abb1a99302e1f0def264dead719",
+   "ref": "v0.4.4",
+   "commit": "7ed084bc6f1a5abb1a99302e1f0def264dead719",
+   "version": "0.4.4",
+   "archive_sha256": "bf7ab1b4b811f25da1d1fa8d60e52ac0d76f0b821fed1bbfd05c5fb365bfbea4",
+   "license": "AGPL-3.0",
+   "files_in_context": 468,
+   "source": "unchanged since v16-prod-227; re-extracted and re-verified for v232 (one new overlay row: drive/install.py)"
+  },
+  "insights": {
+   "repository": "https://github.com/frappe/insights",
+   "previous_ref": "v3.50.3",
+   "previous_commit": "d733108da600c42a01c174837c9694f956adea6c",
+   "ref": "v3.51.0",
+   "commit": "4684507f5dcba741c6fee74b1477b9c41b0bd0c5",
+   "version": "3.51.0",
+   "archive_sha256": "eefb4bdd595bddd58c6cba33189033aa889ee98db738d4ab0b9852cc477f34ac",
+   "license": "AGPL-3.0",
+   "files_in_context": 975
+  },
+  "gameplan": {
+   "repository": "https://github.com/frappe/gameplan",
+   "previous_ref": "v0.1.36",
+   "previous_commit": "67c052a69edf380fdd5c632c875bf9869b96f4db",
+   "ref": "v0.1.41",
+   "commit": "43afa2b058fdbab6f0c6f58ca4b699ad3b3b0011",
+   "version": "0.1.41",
+   "archive_sha256": "6852e85e0c477236c6f072397d3e488d8897055b10b24f75263f7884322d0366",
+   "license": "AGPL-3.0",
+   "files_in_context": 841,
+   "source": "replaced in v232 by the develop head tagged v0.1.41 (annotated tag, dereferenced)"
+  },
+  "payments": {
+   "repository": "https://github.com/frappe/payments",
+   "previous_ref": "v16.0.1",
+   "previous_commit": "1978965f38b8a1f0ea30c5f5dfd1c37d4888afe3",
+   "ref": "v16.0.1",
+   "commit": "1978965f38b8a1f0ea30c5f5dfd1c37d4888afe3",
+   "version": "16.0.1",
+   "archive_sha256": "bf3c44eeab457cc4444d8f4b033c5219a6ec99bf4547b0351286244c9af4c7d8",
+   "license": "MIT",
+   "files_in_context": 120,
+   "source": "unchanged since v16-prod-231 (version-16 branch head tagged v16.0.1); re-extracted and re-verified for v232"
+  },
+  "print_designer": {
+   "repository": "https://github.com/frappe/print_designer",
+   "previous_commit": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+   "commit": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+   "version": "1.6.5",
+   "archive_sha256": "0d071cafe029fd883907470ee5ed58c60b31f6fa3d8cd04422636ad40de7d7d3",
+   "license": "AGPL-3.0",
+   "files_in_context": 159,
+   "source": "unchanged since v16-prod-231 (develop head, no tag; __version__ 1.6.5); re-extracted and re-verified for v232"
+  },
+  "telephony": {
+   "repository": "https://github.com/frappe/telephony",
+   "previous_commit": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+   "commit": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+   "version": "0.0.1",
+   "archive_sha256": "464f6616aabdc879b689e1a987c9327b87054dfd1c16432959cb4246371309ea",
+   "license": "AGPL-3.0",
+   "files_in_context": 71,
+   "source": "unchanged since v16-prod-231 (develop head, no tag); re-extracted and re-verified for v232"
+  }
+ },
+ "retained_apps": {},
+ "retained_note": "v232 retains no upstream application from the base image: all eleven are replaced by their pinned upstream sources (as in v231), so no retained-pristine files are needed.",
+ "custom_apps": {
+  "my_branding": {
+   "repository": "https://github.com/ericsonjulio1/Nexum-Air",
+   "commit": "3e2e5fbfb90f1d5ae13386f19ddbcde0f933e229",
+   "tree": "17d556aa5fe45497fa59136fccb2d592d284f09d",
+   "previous_commit": "5506837a84f504bdf1d5bdce582d0f9cc1a64e99",
+   "license": "MIT",
+   "source": "the runtime application package (my_branding/, pyproject.toml, license.txt) is published in this mirror at the same commit (nexum-air-source my_branding/ tree f5b96297e7ec828b7d8c8f3bf221abb1dfc97888); the Nexum-Air repository itself is private",
+   "excluded_paths": [
+    "docs/",
+    "ops/"
+   ],
+   "excluded_files": 34,
+   "context_archive_sha256": "afb2e61873a27ba80d09184791b1cf2182887d9d3b0ebd776b2841ad277cf3f1",
+   "excluded_note": "docs/ and ops/ (design notes; host deploy, backup and firewall scripts) are never read inside the container image and are left out of the build context; prepare.py archives the commit without them."
+  },
+  "eam": {
+   "repository": "https://github.com/ericsonjulio1/eam",
+   "commit": "979506ab0494ccdb51b8a9e715ae82db10a15160",
+   "tree": "c080a8b015da28ce7985b98988922e44224ccc81",
+   "previous_commit": "63c51e3bc1cded08b4c403f5b20a43c6bf3d88e5",
+   "source": "private repository",
+   "license": "MIT",
+   "context_archive_sha256": "da0ad6bbdc6c23333b37464932d63318f804df756ec666f661b2f9c197102080",
+   "files_in_context": 737
+  }
+ },
+ "python_dependencies": {
+  "changed": true,
+  "distribution_count_before": 267,
+  "distribution_count_after": 267,
+  "delta": {
+   "added": [],
+   "changed": [
+    "plutoprint: 0.22.0 -> 0.23.0"
+   ],
+   "removed": []
+  },
+  "why": {
+   "plutoprint": "Frappe 16.61.0 requires plutoprint~=0.23.0 (pyproject.toml); the 0.23.0 wheel has no runtime dependencies"
+  },
+  "install_method": "offline, hash-verified wheel (uv pip install --require-hashes --no-index --find-links), installed in the same build RUN as the editable apps",
+  "lock_files": {
+   "before": "context/v232-tools/python-security-v231.lock",
+   "after": "context/v232-tools/python-security-v232.lock",
+   "delta": "context/v232-tools/python-delta-wheels.lock"
+  },
+  "wheel_source": "prepare.py downloads the 1 pinned public wheel from files.pythonhosted.org (URL, size and SHA-256 recorded in context/v232-tools/python-delta-wheels.json) and refuses on any mismatch; the wheel bytes are not vendored in this repository.",
+  "wheels": {
+   "plutoprint": {
+    "filename": "plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+    "version": "0.23.0",
+    "size": 20503533,
+    "sha256": "a1af93ac49e266667199e4847049351ea8d72c4e27ea54896a319cf5ca9be279",
+    "url": "https://files.pythonhosted.org/packages/ec/f2/9513b56be61c813889c3b1418f40dae356abf91ab9fc6459ec3c85a2bf16/plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl"
+   }
+  },
+  "runtime_environment": "the Dockerfile keeps ORT_DISABLE_TELEMETRY=1 (onnxruntime sends no telemetry) and LITELLM_LOCAL_MODEL_COST_MAP=True (litellm reads its bundled model cost map instead of fetching it), as in v231"
+ },
+ "source_overlays": {
+  "guarded_files": 53,
+  "content_changes": 37,
+  "verify_only_guards": 16,
+  "new_files": [
+   "apps/crm/frontend/public/nexum-pulse-client-noop.js"
+  ],
+  "verify_only": [
+   "apps/erpnext/erpnext/accounts/custom/address.py",
+   "apps/erpnext/erpnext/accounts/doctype/payment_request/payment_request.py",
+   "apps/erpnext/erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.py",
+   "apps/erpnext/erpnext/assets/doctype/asset_capitalization/asset_capitalization.py",
+   "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+   "apps/erpnext/erpnext/controllers/item_variant.py",
+   "apps/erpnext/erpnext/crm/doctype/contract_template/contract_template.py",
+   "apps/erpnext/erpnext/crm/doctype/email_campaign/email_campaign.py",
+   "apps/erpnext/erpnext/manufacturing/doctype/plant_floor/plant_floor.py",
+   "apps/erpnext/erpnext/stock/get_item_details.py",
+   "apps/frappe/frappe/integrations/oauth2.py",
+   "apps/frappe/frappe/migrate.py",
+   "apps/frappe/frappe/templates/includes/oauth_confirmation.html",
+   "apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py",
+   "apps/frappe/frappe/www/confirm_workflow_action.html",
+   "apps/hrms/hrms/payroll/doctype/salary_structure/salary_structure.py"
+  ],
+  "components": [
+   "v225 upstream.patch (22 files)",
+   "v225 security manifest (17 entries)",
+   "8fa2f6fb PDF/security + Print Designer routing",
+   "v225 migration cache/MCP/Drive menu",
+   "v225 frappe/ui and Helpdesk frozen locks",
+   "v227 rc8 CRM-only exact Pulse URL import map and inert ES module; owner 2026-11-04",
+   "v228 rebase 2026-11-07: 8 verify-only guards re-hashed and 6 entries 3-way merged onto Frappe 16.55.2/Helpdesk 16.1.0; 35 entries unchanged (RECIPE-r1.md)",
+   "v229 rebase 2026-11-13: 5 frappe entries 3-way merged onto Frappe 16.56.0 (cache_manager.py, system_settings.json, patches.txt, web_form.py, pyproject.toml) and 5 ERPNext verify-only guards re-hashed on ERPNext 16.55.0 (address.py, payment_request.py, process_statement_of_accounts.py, request_for_quotation.py, get_item_details.py); 39 entries unchanged (freeze/overlay-precheck.json)",
+   "v231 rebase 2026-11-23 (frappe v16.60.2, w1): 7 entries 3-way merged (client.py, system_settings.json, sidebar.py, patches.txt, print_format.py, web_form.py, pyproject.toml); chart_widget.js rebased by hand (the 2 NexumAir hunks upstream's release_chart/destroy does not carry); migrate.py retired to a verify-only guard (upstream setup_module_map(include_all_apps=False), PR #44902); 7 frappe entries unchanged",
+   "v231 w1b 2026-11-23: Flow and Studio opt-in, default off (conf enable_flow), 7 new-path entries on frappe v16.60.2 (flow/daemon/lifecycle.py, flow/knowledge/ingest.py, flow/launcher.py, utils/modules.py, utils/user.py, www/flow/index.py, www/studio.py)",
+   "v231 rebase 2026-11-23 (ERPNext v16.60.0, Helpdesk v16.2.1, w2): delivery_trip.py 3-way merged + Nexum hardening (Contact fields escaped; notify_customers and the contact-display fallback need Delivery Trip write), useApps.ts 3-way merged, helpdesk desk/yarn.lock re-based (before = 16.2.1 lock, after = the v230 bytes), request_for_quotation.py and get_item_details.py guards re-hashed, new frozen ERPNext islands/yarn.lock (bench frappe/ui link closure); helpdesk BarChartCard.vue retired (w2d: chart colour forcing dropped, owner chart ruling)",
+   "v231 2026-11-23 (w4): gameplan, payments, print_designer, telephony move to their Frappe-v16 heads; print_designer pdf.py kept (upstream target unchanged); telephony pyproject.toml retired (upstream 7c967ec requires bleach~=6.4.0)",
+   "v231 Insights v3.50.3 (retained -> replaced): UserDropdown.vue 3-way merged; the BaseChart intent re-expressed at ChartChrome.vue; 4 v2 (frontend/src) entries retired with the v2 UI; src2 ChartTitle retired (the title is frappe-ui's); src2 colors.ts retired (owner decision 2026-11-23: Frappe's and frappe-ui's own chart colours and sizing; no palette hook)",
+   "v231 totals: 49 v230 entries - 9 retired (helpdesk BarChartCard.vue, telephony pyproject.toml, 7 Insights) + 9 new paths (7 Flow/Studio opt-in, ERPNext islands/yarn.lock, Insights ChartChrome.vue) = 49; 15 existing entries re-written (w1 9, w2 5, w3 1)",
+   "v232 rebase 2026-11-29 (frappe v16.61.0, w1): 6 entries 3-way merged clean (flow/daemon/lifecycle.py, patches.txt, utils/print_format.py, utils/user.py, web_form.py, www/flow/index.py) and pyproject.toml re-expressed (upstream GitPython~=3.2.1 + plutoprint~=0.23.0; the Nexum exact pins GitPython==3.2.1 and Pillow==13.0.0 kept); 2 new paths: flow/api/guest.py (the guest Flow chat API start/send/entries/can_stream refuses when enable_flow is off; R10 extended) and app.py (w1b: allow_reads_during_maintenance defaults to False again, so maintenance_mode alone answers SessionStopped/503); 16 frappe entries unchanged",
+   "v232 rebase 2026-11-29 (ERPNext v16.61.0, HRMS v16.60.1, Helpdesk v16.2.2, w2): delivery_trip.py 3-way merged clean (the 4 Nexum hunks byte-identical to v231); 3 verify-only guards re-hashed (payment_request.py, request_for_quotation.py, get_item_details.py); 13 entries unchanged",
+   "v232 CRM v16.5.0 (w3): UserDropdown.vue retired (16.5.0 makes it a shell over useAppMenu()); the 3 v231 Nexum edits (Desk entry hidden when erpnext is installed, else Desk -> ERP title and my_branding erp_app.svg icon) re-expressed at frontend/src/composables/appMenu.js (new path); index.html, DashboardItem.vue and the Pulse no-op client kept; Insights 3.51.0 / Gameplan 0.1.41 (w4): insights entries kept byte for byte (UserDropdown.vue later re-written by the lead, 9095ccd: branded sidebar logo)",
+   "v232 drive v0.4.4 (w9): drive/install.py new path - after_install's FULLTEXT ALTER runs through frappe.db.sql_ddl (commit first, same SQL; frappe 16.61.0 install_app runs after_install before set_all_patches_as_completed's commit, so the bare frappe.db.sql DDL raised ImplicitCommitError on every new site); drive permissions.js and package.json unchanged",
+   "v232 frappe v16.61.0 (w12): studio/doctype/studio_app/studio_app.py new path - get_vite_dev_server_port defaults webserver_port to 8000 ((frappe.conf.webserver_port or 8000) - 8000, the same line as upstream develop a123a441, not on version-16); production benches (frappe_docker, gunicorn) set no webserver_port, so StudioApp.get_context raised TypeError and the Studio portal /help (Helpdesk) answered 500 on every site; the value only builds the developer-mode vite dev-server host",
+   "v232 totals: 49 v231 entries - 1 retired (crm UserDropdown.vue) + 5 new paths (frappe app.py, frappe flow/api/guest.py, crm appMenu.js, drive drive/install.py, frappe studio_app.py) = 53; 12 existing entries re-written (w1 7, w2 4, lead 9095ccd 1: insights UserDropdown.vue branded sidebar logo, owner 2026-11-30)"
+  ],
+  "compared_with_v231": {
+   "unchanged": 36,
+   "rewritten": 12,
+   "new_paths": 5,
+   "retired": 1
+  },
+  "new_paths": [
+   "apps/crm/frontend/src/composables/appMenu.js",
+   "apps/drive/drive/install.py",
+   "apps/frappe/frappe/app.py",
+   "apps/frappe/frappe/flow/api/guest.py",
+   "apps/frappe/frappe/studio/doctype/studio_app/studio_app.py"
+  ],
+  "rewritten": [
+   "apps/erpnext/erpnext/accounts/doctype/payment_request/payment_request.py",
+   "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+   "apps/erpnext/erpnext/stock/doctype/delivery_trip/delivery_trip.py",
+   "apps/erpnext/erpnext/stock/get_item_details.py",
+   "apps/frappe/frappe/flow/daemon/lifecycle.py",
+   "apps/frappe/frappe/patches.txt",
+   "apps/frappe/frappe/utils/print_format.py",
+   "apps/frappe/frappe/utils/user.py",
+   "apps/frappe/frappe/website/doctype/web_form/web_form.py",
+   "apps/frappe/frappe/www/flow/index.py",
+   "apps/frappe/pyproject.toml",
+   "apps/insights/frontend/src2/components/UserDropdown.vue"
+  ],
+  "retired": [
+   "apps/crm/frontend/src/components/UserDropdown.vue"
+  ],
+  "retired_note": "The overlay artifacts of retired rows (v232 and earlier) stay in context/v232-tools/source-overlay/ because the build copied that directory whole; apply-source.py reads only the rows in source-overlays.json."
+ },
+ "status": "deployed-verified",
+ "deployed_verified_utc": "2026-12-01T06:38:34Z",
+ "image_build": {
+  "form": "flat: a single data layer on scratch, flattened from a stacked build",
+  "stacked_build": "docker build --platform linux/amd64 on the prepared context (Dockerfile FROM the v16-prod-231 runtime image), tagged locally as nexum-stacked:v16-prod-232-rc12 (never pushed)",
+  "stacked_image_id": "sha256:312e85bff3f3a85d60a3c761531d9689b732d28ff4f7ef3b6e53200ba1bf86b5",
+  "flatten": "docker build --platform linux/amd64 --network none --pull=false of flatten.Dockerfile: FROM scratch, COPY --from=<stacked image> / /, restating the stacked image configuration (ENV, LABEL, VOLUME, WORKDIR, USER, ENTRYPOINT, CMD)",
+  "identity_proof": "the flat image holds exactly the stacked image filesystem (585,259 entries, 9.27 GB of regular files; 4 directory mtimes differ, no hardlink grouping difference) and an identical configuration",
+  "clean_base_step": "one Dockerfile step removes three build caches (/home/frappe/.cache/yarn, /home/frappe/.cache/uv, /home/frappe/.local/share/pnpm/store) after the frontend builds",
+  "asset_index_step": "new in v232: one Dockerfile step drops 8 reviewed stale keys that the base image's assets.json and assets-rtl.json inherited (bundles removed upstream or apps never installed here) while they still point at no file, then fails the build if any /assets/ value names a missing file"
+ }
+}

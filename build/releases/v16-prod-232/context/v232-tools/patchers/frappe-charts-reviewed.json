@@ -1,0 +1,42 @@
+{
+ "purpose": "The frappe-charts packages reviewed for patch-dependencies.py (instance-owned component configs), keyed by the installed package.json version: the sha256 of src/js/objects/ChartComponents.js and of each dist bundle with its exact minified getComponent statement. dist null = source reviewed, bundles not yet: the patcher refuses until the record is completed from `patch-dependencies.py --review <installed package>`.",
+ "schema": 1,
+ "versions": {
+  "2.0.0-rc27": {
+   "dist": {
+    "frappe-charts.cjs.js": {
+     "sha256": "6f29ae86ce0c5d7137b64512746936502382947a4ef46c0dbfe0174600d55fab",
+     "statement": "a=Tt[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    },
+    "frappe-charts.esm.js": {
+     "sha256": "3f4804ada1cf0a08685fd174d7335b3d186a5ba11c47f34461c40699359f9366",
+     "statement": "a=Ct[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    },
+    "frappe-charts.umd.js": {
+     "sha256": "fc63f108c6926efd5458d27baa5bb03372a420f905795c9098cc8ce1436302eb",
+     "statement": "a=Ct[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    }
+   },
+   "evidence": "Frappe 16.56 frozen lock. The reviewed src equals GitHub frappe/charts src at the version commit b73bd1efac byte for byte; the dist hashes and statements are the reviewed v215/v225 patcher inputs.",
+   "src": "ca7108208b4b1af81dadbe14afa4cdb0306f73ba85f0af7c8c0e2a43e1ecaeb9"
+  },
+  "2.0.0-rc31": {
+   "dist": {
+    "frappe-charts.cjs.js": {
+     "sha256": "940bc9741ce53761e61ca0e93fe5d7d8226a31768ff1b71a3e7c53002851c93b",
+     "statement": "a=Bt[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    },
+    "frappe-charts.esm.js": {
+     "sha256": "b728dc99c492dd3ef58117dbccdd62f6231c06c5cd1b6d34f644695ccc9a7801",
+     "statement": "a=Bt[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    },
+    "frappe-charts.umd.js": {
+     "sha256": "08effd1c2033afbf6c038b1576f3aa11b6d47eeaadd62d805aa80e1855c163d2",
+     "statement": "a=Bt[i[0]];return Object.assign(a,{constants:e,getData:n})"
+    }
+   },
+   "evidence": "Frappe 16.60.2 frozen lock (apps/frappe yarn.lock, frappe-charts@2.0.0-rc31, lines 1535-1538). The registry tarball frappe-charts-2.0.0-rc31.tgz (sha1 84bf9676..., the resolved URL fragment) has sha512 equal to the lock's integrity; its src/js/objects/ChartComponents.js equals GitHub frappe/charts at the version commit 4bc1e3902c24df06eccd2a0b4166112f2461e9ce byte for byte, and getComponent still mutates the shared config there and on master (2026-11-21). The dist hashes and statements are the patch-dependencies.py --review output of that package: one statement per bundle (map Bt).",
+   "src": "d75d3dacb5d16c60f0d1ca9f800fddb85fd97bf7889eef619d68aad3e0a07dd9"
+  }
+ }
+}

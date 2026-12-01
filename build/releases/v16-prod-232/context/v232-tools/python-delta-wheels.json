@@ -1,0 +1,20 @@
+{
+  "platform": "linux x86_64 (glibc<=2.36)",
+  "python": "3.14",
+  "wheels": {
+    "plutoprint": {
+      "filename": "plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "requires_dist": [
+        "pytest; extra == \"test\"",
+        "pytest-cov; extra == \"test\""
+      ],
+      "requires_python": ">=3.10",
+      "sdist_present": true,
+      "sha256": "a1af93ac49e266667199e4847049351ea8d72c4e27ea54896a319cf5ca9be279",
+      "size": 20503533,
+      "upload_time_iso_8601": "2026-10-20T08:09:06.582092Z",
+      "url": "https://files.pythonhosted.org/packages/ec/f2/9513b56be61c813889c3b1418f40dae356abf91ab9fc6459ec3c85a2bf16/plutoprint-0.23.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+      "version": "0.23.0"
+    }
+  }
+}
