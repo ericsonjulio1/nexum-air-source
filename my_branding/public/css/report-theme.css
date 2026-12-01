@@ -25,8 +25,9 @@
     color: var(--nx-report-ink);
 }
 .widget.dashboard-widget-box, .chart-wrapper, .nx-report-panel { padding: 18px !important; }
+/* No accent stripe on top of KPI / number cards (owner 2026-11-29: "remove these accent on top of the cards
+   across the entire Nexum Air"). The card keeps the plain 1px border above. */
 .widget.number-widget-box, .nx-report-kpi {
-    border-top: 3px solid var(--nx-report-accent) !important;
     padding: 18px 20px !important;
 }
 .nx-chart-title, .widget.dashboard-widget-box .widget-title {
@@ -44,9 +45,6 @@
     border: 1px solid var(--nx-report-border) !important;
     border-radius: var(--nx-report-radius) !important;
     box-shadow: none !important;
-}
-[data-theme] body.nx-desk .widget.number-widget-box:not(.sortable-ghost):not(.new-widget):not(.new-widget-box) {
-    border-top: 3px solid var(--nx-report-accent) !important;
 }
 [data-nx-spa="helpdesk"] .h-full.w-full.rounded.border.border-outline-gray-1:has(.nx-report-panel) { border: 0; }
 /* Insights' older utility palette predates frappe-ui's semantic theme tokens. */

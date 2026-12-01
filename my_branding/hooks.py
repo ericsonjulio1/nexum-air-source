@@ -11,10 +11,10 @@ _ASSET_VER = "20261117-perf"
 app_logo_url = f"/assets/my_branding/images/nexum-mark.png?v={_ASSET_VER}"
 brand_html = '<span style="font-weight:700;color:#fff;letter-spacing:0.3px;">Nexum Air</span>'
 
-_BRAND_CSS_VER = "20261117-perf"
+_BRAND_CSS_VER = "20261129-drawn"  # v232: hand-drawn launcher icons + their dark-theme swaps
 app_include_css = [
 	f"/assets/my_branding/css/brand.css?v={_BRAND_CSS_VER}",
-	"/assets/my_branding/css/report-theme.css?v=20261123-frappe1660",
+	"/assets/my_branding/css/report-theme.css?v=20261129-noaccent",
 	"/assets/my_branding/css/idle_lock.css?v=20261006a",
 ]
 app_include_js = [
@@ -59,7 +59,11 @@ fixtures = [
 	# over tenant content/rows. No Workspace JSON may remain under fixtures/.
 ]
 
-after_install = ["my_branding.branding.reconcile_workspaces"]
+after_install = [
+	"my_branding.branding.reconcile_workspaces",
+	# CRM morning digest starts off where crm is already installed (owner D1, see crm_defaults.py)
+	"my_branding.crm_defaults.after_install",
+]
 
 # Keep the rebranded "Settings" workspace from being duplicated by the standard
 # ERPNext workspace sync on each migrate, and re-assert desk string overrides
@@ -250,7 +254,9 @@ override_whitelisted_methods = {
 # Name of the app being installed is passed as an argument
 
 # before_app_install = "my_branding.utils.before_app_install"
-# after_app_install = "my_branding.utils.after_app_install"
+# CRM installed after my_branding (a paid plan change): its morning digest starts off
+# (owner D1, see crm_defaults.py).
+after_app_install = ["my_branding.crm_defaults.after_app_install"]
 
 # Integration Cleanup
 # -------------------

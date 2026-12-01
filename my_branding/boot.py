@@ -47,9 +47,14 @@ def boot_session(bootinfo):
 				if app.get("app_name") == "insights" and "insights" not in _hidden and can_access_insights():
 					if not app.get("app_route"):
 						app["app_route"] = "/insights"
-					app["app_logo_url"] = "/assets/my_branding/images/icons/insights_app.svg?v=c1"
+					app["app_logo_url"] = "/assets/my_branding/images/icons/insights_app.svg?v=c2"
 	except Exception:
 		frappe.log_error(title="my_branding boot_session failed", message=frappe.get_traceback())
+
+	try:
+		drop_app_portal_studio_apps(bootinfo)
+	except Exception:
+		frappe.log_error(title="my_branding studio apps bootinfo failed", message=frappe.get_traceback())
 
 	try:
 		# Per-site sections (core-focus): tenant sites get the core layout; internal
@@ -89,3 +94,22 @@ def boot_session(bootinfo):
 		bootinfo.nexum_idle_lock = _idle_settings()
 	except Exception:
 		frappe.log_error(title="my_branding idle lock bootinfo failed", message=frappe.get_traceback())
+
+
+def drop_app_portal_studio_apps(bootinfo):
+	"""Keep one launcher tile per app: drop the Studio App an installed app ships as its portal.
+
+	Since Frappe 16.60 the apps screen (Desktop Settings "Apps", the default) and the desk app
+	switcher list every Studio App with a published page (`bootinfo.studio_apps`) after the
+	installed apps. Helpdesk 16.2 ships the standard Studio App "helpdesk" (title "Helpdesk", its
+	customer portal at /help, no favicon), so the launcher showed a second "Helpdesk" tile, a plain
+	letter "H", beside the branded one that opens the agent app (owner screenshot, v231 live). A
+	Studio App named after an installed app is that app's own page, never a separate app: drop it
+	here. A site's own Studio Apps keep their tiles."""
+	studio_apps = bootinfo.get("studio_apps")
+	if not studio_apps:
+		return
+	installed = set(frappe.get_installed_apps())
+	bootinfo.studio_apps = [
+		app for app in studio_apps if not (isinstance(app, dict) and app.get("name") in installed)
+	]

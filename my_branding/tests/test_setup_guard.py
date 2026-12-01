@@ -92,7 +92,9 @@ class TestAutocompleteSetup(unittest.TestCase):
 		self.assert_no_completion_writes(writes)
 		settings = next(args[2] for method, args, _ in writes if method == "set_value")
 		self.assertEqual((settings["country"], settings["currency"]), ("Philippines", "PHP"))
-		self.assertIn(("set_default", ("crm_demo_data_created", "1"), {}), writes)
+		# CRM must not seed demo data, nor be told the site holds some (crm_defaults.NO_DEMO_DATA)
+		self.assertIn(("set_default", ("crm_demo_data_created", "0"), {}), writes)
+		self.assertNotIn(("set_default", ("crm_demo_data_created", "1"), {}), writes)
 
 	def test_already_complete_is_a_noop(self):
 		response, writes = self.invoke(already_complete=True)

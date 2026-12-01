@@ -994,7 +994,84 @@ test("idx 150: other SPAs keep their svg logo swap (CRM's 300x300 mark)", () => 
 	});
 	const img = t.doc.getElementById('crm').querySelector('img[data-nexum-logo-img]');
 	assert.ok(img, 'Nexum Air icon injected');
-	assert.equal(img.getAttribute('src'), '/assets/my_branding/images/icons/crm_app2.svg?v=20261117-perf');
+	assert.equal(img.getAttribute('src'), '/assets/my_branding/images/icons/crm_app2.svg?v=c2');
+});
+
+// Teams = Gameplan 0.1.36+ at /g (owner D3, v232). The rail logo button and its Apps submenu as
+// gameplan 0.1.41 renders them (AppDropdown.vue, data/apps.ts; frappe-ui Dropdown menu items).
+const TEAMS = { name: 'Nexum Air Teams', old: 'Frappe Gameplan', extra: [['Gameplan', 'Teams']] };
+const GAMEPLAN_LOGO = (h, cls) => h('svg', { viewBox: '0 0 44 44', fill: 'none', class: cls }, h('path', { fill: '#F90' }));
+const appsMenu = (h, items) => h('div', { role: 'menu' }, ...items.map(([label, logo]) =>
+	h('div', { role: 'menuitem' }, h('img', { src: logo, alt: '' }), h('span', {}, label))));
+const DESK_ITEM = ['Desk', '/assets/frappe/images/framework.png'];
+const ERP_ITEM = ['ERP', '/assets/my_branding/images/icons/erp_app.svg?v=c2'];
+const HR_ITEM = ['HR', '/assets/my_branding/images/icons/hrms_app.svg?v=c2'];
+const shown = (menu) => menu.querySelectorAll('[role="menuitem"]')
+	.filter((e) => e.style.display !== 'none').map((e) => e.textContent.trim());
+
+test('D3: the Teams rail menu button carries the Teams icon and keeps its lookup label', () => {
+	const t = loadSpaBrand('/g/community/eng/discussions', TEAMS, (doc, h) => {
+		doc.body.appendChild(h('button', { 'aria-label': 'Gameplan menu', id: 'rail' }, GAMEPLAN_LOGO(h, 'size-7 rounded-[7px]')));
+	});
+	const button = t.doc.getElementById('rail');
+	const img = button.querySelector('img[data-nexum-logo-img]');
+	assert.ok(img, 'Nexum Air icon injected inside the trigger');
+	assert.equal(img.getAttribute('src'), '/assets/my_branding/images/icons/gameplan_app2.svg?v=c2');
+	assert.equal(img.getAttribute('class'), 'size-7 rounded-[7px]', 'sized like the logo it replaces');
+	assert.equal(button.getAttribute('aria-label'), 'Gameplan menu');
+	assert.equal(t.doc.documentElement.getAttribute('data-nx-spa'), 'g', 'what the 44x44 hide rule keys on');
+});
+
+test('D3: a 44x44 svg elsewhere is not taken for a logo', () => {
+	const t = loadSpaBrand('/crm/leads', CRM, (doc, h) => {
+		doc.body.appendChild(h('div', { id: 'x' }, GAMEPLAN_LOGO(h, 'size-7')));
+	});
+	assert.equal(t.doc.getElementById('x').querySelector('img[data-nexum-logo-img]'), null);
+});
+
+test('D3: the About dialog of Teams reads Teams with its icon; data that mentions Gameplan stays', async () => {
+	const t = loadSpaBrand('/g/discussions', TEAMS, () => {});
+	t.doc.body.appendChild(t.h('div', { id: 'about' }, GAMEPLAN_LOGO(t.h, 'mb-3 size-12'),
+		t.h('h3', {}, 'Gameplan'), t.h('p', {}, 'Launch the Gameplan project')));
+	await flush();
+	await t.clock.advance(300);
+	const about = t.doc.getElementById('about');
+	assert.equal(about.querySelector('h3').textContent, 'Teams');
+	assert.equal(about.querySelector('p').textContent, 'Launch the Gameplan project');
+	assert.ok(about.querySelector('img[data-nexum-logo-img]'));
+});
+
+test('D3: the Apps submenu drops Desk beside the branded ERP item as it mounts', async () => {
+	const t = loadSpaBrand('/g/discussions', TEAMS, () => {});
+	const menu = appsMenu(t.h, [DESK_ITEM, ERP_ITEM, HR_ITEM]);
+	t.doc.body.appendChild(menu);
+	await flush(); // the observer callback, before any debounced pass
+	assert.deepEqual(shown(menu), ['ERP', 'HR']);
+	assert.equal(menu.querySelectorAll('[role="menuitem"]')[0].getAttribute('aria-hidden'), 'true');
+	assert.equal(t.doc.querySelectorAll('#nexum-apps-btn').length, 0, 'Teams has its own way back');
+});
+
+test('D3: without the ERP item Desk stays, the only way back', async () => {
+	const t = loadSpaBrand('/g/discussions', TEAMS, () => {});
+	const menu = appsMenu(t.h, [DESK_ITEM, HR_ITEM]);
+	t.doc.body.appendChild(menu);
+	await flush();
+	await t.clock.advance(300);
+	assert.deepEqual(shown(menu), ['Desk', 'HR']);
+});
+
+test('D3: other SPAs keep their own Desk menu items', async () => {
+	const t = loadSpaBrand('/crm/leads', CRM, () => {});
+	const menu = appsMenu(t.h, [DESK_ITEM, ERP_ITEM]);
+	t.doc.body.appendChild(menu);
+	await flush();
+	await t.clock.advance(300);
+	assert.deepEqual(shown(menu), ['Desk', 'ERP']);
+});
+
+test('D3: the SPA brand assets carry a new cache token', () => {
+	const py = fs.readFileSync(path.join(__dirname, '..', 'spa_brand.py'), 'utf8');
+	assert.match(py, /^_VER = "20261129-drawn"/m);
 });
 
 test('idx 150: spa-brand.css hides the svg fingerprints everywhere except Builder', () => {
@@ -1002,7 +1079,10 @@ test('idx 150: spa-brand.css hides the svg fingerprints everywhere except Builde
 	const rule = /([^{}]+)\{\s*display:\s*none\s*!important;?\s*\}/g;
 	const selectors = [];
 	for (let m; (m = rule.exec(css));) selectors.push(...m[1].split(',').map((s) => s.trim()));
-	const svgs = selectors.filter((s) => s.includes('svg[viewBox='));
+	// Teams' own 44x44 logo is hidden on /g only (D3, v232; tested below), never elsewhere.
+	const teams = 'html[data-nx-spa="g"] svg[viewBox="0 0 44 44"]';
+	assert.ok(selectors.includes(teams), "Teams' Gameplan logo is hidden on /g");
+	const svgs = selectors.filter((s) => s.includes('svg[viewBox=') && s !== teams);
 	assert.deepEqual(svgs.map((s) => s.replace(/^html:not\(\[data-nx-spa="builder"\]\)\s+/, '')).sort(),
 		['svg[viewBox="0 0 117 117"]', 'svg[viewBox="0 0 118 118"]', 'svg[viewBox="0 0 300 300"]', 'svg[viewBox="0 0 80 79"]']);
 	for (const s of svgs) assert.match(s, /^html:not\(\[data-nx-spa="builder"\]\) svg/, s);

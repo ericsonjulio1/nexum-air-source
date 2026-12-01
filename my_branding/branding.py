@@ -386,7 +386,7 @@ def reconcile_workspaces():
 INSIGHTS_ICON = {
 	"label": "Insights",
 	"app": "insights",
-	"logo_url": "/assets/my_branding/images/icons/insights_app.svg?v=c1",
+	"logo_url": "/assets/my_branding/images/icons/insights_app.svg?v=c2",
 	"link": "/insights",
 	"link_type": "External",
 	"icon_type": "App",

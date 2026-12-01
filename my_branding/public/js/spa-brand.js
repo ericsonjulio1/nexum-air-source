@@ -88,7 +88,9 @@
 	var BRAND = window.__NEXUM_BRAND__ || { name: "Nexum Air", old: null };
 	var NAME = BRAND.name || "Nexum Air";
 	var OLD = BRAND.old || null;
-	var VERSION = "?v=20261117-perf";
+	// The app icons are svg, versioned with the svg token cN (naming.DRAWN_ICON); c2 = the
+	// v232 hand-drawn set. Bump when those files change.
+	var VERSION = "?v=c2";
 	var MARK = "/assets/my_branding/images/nexum-mark.png?v=20261117-perf";
 	// The injected header logo should match the app's own launcher tile (owner
 	// request, v16-prod-133) — one generic N for every SPA read as unbranded.
@@ -163,7 +165,9 @@
 		return s;
 	}
 	// Each app's native logo. Add new fingerprints here, not per-app code:
-	//   svg 117/118 = the Frappe cube (HR/Drive/Helpdesk/Gameplan)
+	//   svg 117/118 = the Frappe cube (HR/Drive/Helpdesk)
+	//   svg 44 44   = Gameplan's orange logo (GameplanLogo.vue, 0.1.36+: rail menu, About,
+	//                 mobile home, onboarding). Only on /g, where it is the only 44x44 svg.
 	//   svg 300     = Frappe CRM's logo
 	//   svg 80 79   = Frappe LMS (Learning) book logo
 	//   builder_logo.png = Builder
@@ -177,6 +181,7 @@
 			? ""
 			: 'svg[viewBox="0 0 117 117"],svg[viewBox="0 0 118 118"],svg[viewBox="0 0 300 300"],' +
 				'svg[viewBox="0 0 80 79"],') +
+		(SEG === "g" ? 'svg[viewBox="0 0 44 44"],' : "") +
 		'img[src$="builder_logo.png"]';
 
 	function ensureLogos() {
@@ -474,6 +479,27 @@
 		}
 	}
 
+	// Gameplan ("Teams", 0.1.36+) lists its apps as menu items, not links: the rail logo's
+	// Apps submenu starts with a hard-coded "Desk" item (data/apps.ts, Frappe's framework.png,
+	// opens /app) and then get_apps, where our branded ERP item opens the same launcher (/desk).
+	// Hide the Desk item (owner D3, v232). FAIL-SAFE as above: only when the same menu holds the
+	// branded ERP item (our erp_app.svg icon), so a user who cannot see ERP keeps a way back.
+	// Runs from the observer as the menu mounts, before it paints.
+	function hideDuplicateDeskMenuItem() {
+		if (SEG !== "g") return;
+		var icons = document.querySelectorAll('[role="menuitem"] img[src$="/assets/frappe/images/framework.png"]');
+		for (var i = 0; i < icons.length; i++) {
+			var item = icons[i].closest('[role="menuitem"]');
+			if (!item || item.getAttribute("data-nx-desk-hidden")) continue;
+			if ((item.textContent || "").replace(/\s+/g, " ").trim() !== "Desk") continue;
+			var menu = item.closest('[role="menu"]') || item.parentElement;
+			if (!menu || !menu.querySelector('[role="menuitem"] img[src*="/my_branding/images/icons/erp_app.svg"]')) continue;
+			item.setAttribute("data-nx-desk-hidden", "1");
+			item.setAttribute("aria-hidden", "true");
+			item.style.display = "none";
+		}
+	}
+
 	// frappe/lms hard-codes its app-switcher "Desk" link to `/desk/learning` (its
 	// OWN desk workspace — the tile the desk launcher labels "Learning Admin"),
 	// unlike every other app whose "Desk" goes to `/app` (the Nexum Air home grid).
@@ -510,6 +536,7 @@
 			ensureBackButton();
 			fixLmsDeskLink();
 			hideDuplicateDeskEntry();
+			hideDuplicateDeskMenuItem();
 		} catch (e) {
 			/* never let branding break the app */
 		}
@@ -525,6 +552,7 @@
 			// Cheap per-mutation work: only rewrite the wordmark inside the subtrees
 			// that were just ADDED (route changes / new components), not the whole body.
 			var sawPopover = false;
+			var sawMenuItem = false;
 			for (var i = 0; i < mutations.length; i++) {
 				var added = mutations[i].addedNodes;
 				for (var j = 0; j < added.length; j++) {
@@ -542,10 +570,20 @@
 						) {
 							sawPopover = true;
 						}
+						// Gameplan's Apps submenu: hide its Desk item before the menu paints.
+						if (
+							SEG === "g" && n.nodeType === 1 &&
+							((n.matches && n.matches('[role="menuitem"]')) || (n.querySelector && n.querySelector('[role="menuitem"]')))
+						) {
+							sawMenuItem = true;
+						}
 					} catch (e) {
 						/* ignore */
 					}
 				}
+			}
+			if (sawMenuItem) {
+				try { hideDuplicateDeskMenuItem(); } catch (e) { /* ignore */ }
 			}
 			if (sawPopover) {
 				try { nxAppsFlyoutKeepAlive(); } catch (e) { /* ignore */ }
@@ -564,6 +602,7 @@
 					ensureBackButton();
 					fixLmsDeskLink();
 					hideDuplicateDeskEntry();
+					hideDuplicateDeskMenuItem();
 					} catch (e) {
 					/* ignore */
 				}

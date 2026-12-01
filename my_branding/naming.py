@@ -21,17 +21,21 @@ APP_TITLES = app_titles()
 # don't reach it. Rewriting `logo` here rebrands those icons at the source, which
 # also covers the /apps switcher + navbar dropdown.
 ICON = "/assets/my_branding/images/icons/%s?v=c1"
+# v232: the eight launcher apps are redrawn by hand (owner pick, Option A), so their
+# files carry the next svg token. brand.css / spa-brand.css swap in the -dark.svg
+# variant under [data-theme="dark"].
+DRAWN_ICON = "/assets/my_branding/images/icons/%s?v=c2"
 APP_LOGOS = {
-	"erpnext": ICON % "erp_app.svg",
-	"hrms": ICON % "hrms_app.svg",
-	"crm": ICON % "crm_app2.svg",
-	"gameplan": ICON % "gameplan_app2.svg",
+	"erpnext": DRAWN_ICON % "erp_app.svg",
+	"hrms": DRAWN_ICON % "hrms_app.svg",
+	"crm": DRAWN_ICON % "crm_app2.svg",
+	"gameplan": DRAWN_ICON % "gameplan_app2.svg",
 	"builder": ICON % "builder_app.svg",
-	"helpdesk": ICON % "helpdesk_app.svg",
+	"helpdesk": DRAWN_ICON % "helpdesk_app.svg",
 	"lms": ICON % "lms_app2.svg",
-	"drive": ICON % "drive_app.svg",
+	"drive": DRAWN_ICON % "drive_app.svg",
 	"slides": ICON % "slides_app.svg",
-	"insights": ICON % "insights_app.svg",
+	"insights": DRAWN_ICON % "insights_app.svg",
 	"lending": ICON % "lending_app.svg",
 }
 # Automatic on-brand fallback: ANY app without a hand-made icon above gets this
@@ -100,7 +104,7 @@ def get_apps():
 			apps.append(
 				{
 					"name": "insights",
-					"logo": "/assets/my_branding/images/icons/insights_app.svg?v=c1",
+					"logo": "/assets/my_branding/images/icons/insights_app.svg?v=c2",
 					"title": APP_TITLES.get("insights") or "Insights",
 					"route": "/insights",
 				}

@@ -336,7 +336,7 @@ img[src$="frappe-framework-logo.svg"] { filter: none !important; }
 }
 
 img[src$="frappe-framework-logo.svg"] {
-  content: url("/assets/my_branding/images/icons/framework.svg?v=c1");
+  content: url("/assets/my_branding/images/icons/framework.svg?v=c2");
 }
 /* Lending app logo (green Frappe squircle) -> Nexum Air slate squircle. The /desk
    app-launcher renders each app's own logo image (not the get_apps logo), so this
@@ -462,17 +462,40 @@ img[src$="/assets/helpdesk/desk/favicon.svg"],
 img[src$="/assets/lms/frontend/learning.svg"],
 img[src$="/assets/drive/frontend/favicon-310x310.png"],
 img[src$="/assets/slides/frontend/slides-logo.svg"],
-img[src$="/assets/my_branding/images/icons/insights_app.svg?v=c1"] { filter: none !important; }
+img[src$="/assets/my_branding/images/icons/insights_app.svg?v=c2"] { filter: none !important; }
 
-img[src$="/assets/hrms/images/frappe-hr-logo.svg"]        { content: url("/assets/my_branding/images/icons/hrms_app.svg?v=c1") !important; }
-img[src$="/assets/crm/images/logo.svg"]                   { content: url("/assets/my_branding/images/icons/crm_app2.svg?v=c1") !important; }
-img[src$="/assets/gameplan/manifest/favicon-196.png"]     { content: url("/assets/my_branding/images/icons/gameplan_app2.svg?v=c1") !important; }
+img[src$="/assets/hrms/images/frappe-hr-logo.svg"]        { content: url("/assets/my_branding/images/icons/hrms_app.svg?v=c2") !important; }
+img[src$="/assets/crm/images/logo.svg"]                   { content: url("/assets/my_branding/images/icons/crm_app2.svg?v=c2") !important; }
+img[src$="/assets/gameplan/manifest/favicon-196.png"]     { content: url("/assets/my_branding/images/icons/gameplan_app2.svg?v=c2") !important; }
 img[src$="/assets/builder/frontend/builder_logo.png"]     { content: url("/assets/my_branding/images/icons/builder_app.svg?v=c1") !important; }
-img[src$="/assets/helpdesk/desk/favicon.svg"]             { content: url("/assets/my_branding/images/icons/helpdesk_app.svg?v=c1") !important; }
+img[src$="/assets/helpdesk/desk/favicon.svg"]             { content: url("/assets/my_branding/images/icons/helpdesk_app.svg?v=c2") !important; }
 img[src$="/assets/lms/frontend/learning.svg"]             { content: url("/assets/my_branding/images/icons/lms_app2.svg?v=c1") !important; }
-img[src$="/assets/drive/frontend/favicon-310x310.png"]    { content: url("/assets/my_branding/images/icons/drive_app.svg?v=c1") !important; }
+img[src$="/assets/drive/frontend/favicon-310x310.png"]    { content: url("/assets/my_branding/images/icons/drive_app.svg?v=c2") !important; }
 /* Slides (added 2026-06-04): swap its stock multicolour logo for the teal squircle. */
 img[src$="/assets/slides/frontend/slides-logo.svg"]       { content: url("/assets/my_branding/images/icons/slides_app.svg?v=c1") !important; }
+
+/* ---- Hand-drawn launcher icons, dark theme (v232, owner pick Option A). The eight
+   launcher app icons (ERP, HR, CRM, Helpdesk, Insights, Drive, Teams, Framework) are
+   ink drawings on a transparent ground, not self-contained squircles: the light set's
+   dark ink would vanish on the dark tiles. An <img> SVG cannot see [data-theme], so
+   swap in the matching -dark.svg (light ink, deeper wash) here, both where the src is
+   our own file (boot app_data / get_apps / the dock) and where it is an upstream logo
+   that the rules above already swap (Desktop Icon logo_url, the /apps switcher). */
+[data-theme="dark"] img[src*="/my_branding/images/icons/erp_app.svg"],
+[data-theme="dark"] img[src*="/my_branding/images/icons/erpnext_app.svg"] { content: url("/assets/my_branding/images/icons/erp_app-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/hrms_app.svg"],
+[data-theme="dark"] img[src$="/assets/hrms/images/frappe-hr-logo.svg"]    { content: url("/assets/my_branding/images/icons/hrms_app-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/crm_app2.svg"],
+[data-theme="dark"] img[src$="/assets/crm/images/logo.svg"]               { content: url("/assets/my_branding/images/icons/crm_app2-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/helpdesk_app.svg"],
+[data-theme="dark"] img[src$="/assets/helpdesk/desk/favicon.svg"]         { content: url("/assets/my_branding/images/icons/helpdesk_app-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/insights_app.svg"] { content: url("/assets/my_branding/images/icons/insights_app-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/drive_app.svg"],
+[data-theme="dark"] img[src$="/assets/drive/frontend/favicon-310x310.png"] { content: url("/assets/my_branding/images/icons/drive_app-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/gameplan_app2.svg"],
+[data-theme="dark"] img[src$="/assets/gameplan/manifest/favicon-196.png"] { content: url("/assets/my_branding/images/icons/gameplan_app2-dark.svg?v=c2") !important; }
+[data-theme="dark"] img[src*="/my_branding/images/icons/framework.svg"],
+[data-theme="dark"] img[src$="frappe-framework-logo.svg"]                 { content: url("/assets/my_branding/images/icons/framework-dark.svg?v=c2") !important; }
 
 /* 'Nexum Air Settings' tile has no <img> (grey letter-N avatar) -> paint our
    tile as the container background and hide the fallback glyph. */

@@ -13,5 +13,8 @@ teal→cyan brand squircle. Two upstream icon sets are used:
 No attribution is required in the application UI under either licence; these
 notices and the bundled licence files satisfy the retention requirements.
 
-The connected business-module glyph in `erp_app.svg` (and the compatibility
-copy `erpnext_app.svg`) is original Nexum Air artwork under this app's MIT licence.
+The eight launcher app icons are original Nexum Air artwork under this app's MIT
+licence: hand-drawn, seeded drawings (v232) in `erp_app.svg` (and the compatibility
+copy `erpnext_app.svg`), `hrms_app.svg`, `crm_app2.svg`, `helpdesk_app.svg`,
+`insights_app.svg`, `drive_app.svg`, `gameplan_app2.svg` and `framework.svg`, plus
+each one's `-dark.svg` variant for the dark theme. No icon library is used in them.

@@ -44,6 +44,7 @@ def _conf(**values):
 def _request(path, user="Administrator", sid=FAKE_SID, user_type=None):
     """Pretend to be inside a request for `path` from session `sid`."""
     old_session = frappe.local.session
+    had_request = hasattr(frappe.local, "request")
     old_request = getattr(frappe.local, "request", None)
     data = frappe._dict(user_type=user_type) if user_type else frappe._dict()
     frappe.local.session = frappe._dict(user=user, sid=sid, data=data)
@@ -52,7 +53,10 @@ def _request(path, user="Administrator", sid=FAKE_SID, user_type=None):
         yield sid
     finally:
         frappe.local.session = old_session
-        frappe.local.request = old_request
+        if had_request:
+            frappe.local.request = old_request
+        else:
+            del frappe.local.request
 
 
 class TestIdleLockSettings(unittest.TestCase):

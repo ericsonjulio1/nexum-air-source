@@ -7,3 +7,5 @@
 my_branding.patches.heal_ph_holiday_list_2026
 my_branding.patches.add_sundays_to_seeded_ph_holiday_lists
 my_branding.patches.use_frappe_ui_charts
+my_branding.patches.crm_morning_digest_off
+my_branding.patches.crm_no_false_sample_data
