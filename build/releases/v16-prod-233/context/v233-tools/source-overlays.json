@@ -1,0 +1,352 @@
+{
+  "component_provenance": [
+    "v225 upstream.patch (22 files)",
+    "v225 security manifest (17 entries)",
+    "8fa2f6fb PDF/security + Print Designer routing",
+    "v225 migration cache/MCP/Drive menu",
+    "v225 frappe/ui and Helpdesk frozen locks",
+    "v227 rc8 CRM-only exact Pulse URL import map and inert ES module; owner 2026-11-04",
+    "v228 rebase 2026-11-07: 8 verify-only guards re-hashed and 6 entries 3-way merged onto Frappe 16.55.2/Helpdesk 16.1.0; 35 entries unchanged (RECIPE-r1.md)",
+    "v229 rebase 2026-11-13: 5 frappe entries 3-way merged onto Frappe 16.56.0 (cache_manager.py, system_settings.json, patches.txt, web_form.py, pyproject.toml) and 5 ERPNext verify-only guards re-hashed on ERPNext 16.55.0 (address.py, payment_request.py, process_statement_of_accounts.py, request_for_quotation.py, get_item_details.py); 39 entries unchanged (freeze/overlay-precheck.json)",
+    "v231 rebase 2026-11-23 (frappe v16.60.2, w1): 7 entries 3-way merged (client.py, system_settings.json, sidebar.py, patches.txt, print_format.py, web_form.py, pyproject.toml); chart_widget.js rebased by hand (the 2 NexumAir hunks upstream's release_chart/destroy does not carry); migrate.py retired to a verify-only guard (upstream setup_module_map(include_all_apps=False), PR #44902); 7 frappe entries unchanged",
+    "v231 w1b 2026-11-23: Flow and Studio opt-in, default off (conf enable_flow), 7 new-path entries on frappe v16.60.2 (flow/daemon/lifecycle.py, flow/knowledge/ingest.py, flow/launcher.py, utils/modules.py, utils/user.py, www/flow/index.py, www/studio.py)",
+    "v231 rebase 2026-11-23 (ERPNext v16.60.0, Helpdesk v16.2.1, w2): delivery_trip.py 3-way merged + Nexum hardening (Contact fields escaped; notify_customers and the contact-display fallback need Delivery Trip write), useApps.ts 3-way merged, helpdesk desk/yarn.lock re-based (before = 16.2.1 lock, after = the v230 bytes), request_for_quotation.py and get_item_details.py guards re-hashed, new frozen ERPNext islands/yarn.lock (bench frappe/ui link closure); helpdesk BarChartCard.vue retired (w2d: chart colour forcing dropped, owner chart ruling)",
+    "v231 2026-11-23 (w4): gameplan, payments, print_designer, telephony move to their Frappe-v16 heads; print_designer pdf.py kept (upstream target unchanged); telephony pyproject.toml retired (upstream 7c967ec requires bleach~=6.4.0)",
+    "v231 Insights v3.50.3 (retained -> replaced): UserDropdown.vue 3-way merged; the BaseChart intent re-expressed at ChartChrome.vue; 4 v2 (frontend/src) entries retired with the v2 UI; src2 ChartTitle retired (the title is frappe-ui's); src2 colors.ts retired (owner decision 2026-11-23: Frappe's and frappe-ui's own chart colours and sizing; no palette hook)",
+    "v231 totals: 49 v230 entries - 9 retired (helpdesk BarChartCard.vue, telephony pyproject.toml, 7 Insights) + 9 new paths (7 Flow/Studio opt-in, ERPNext islands/yarn.lock, Insights ChartChrome.vue) = 49; 15 existing entries re-written (w1 9, w2 5, w3 1)",
+    "v232 rebase 2026-11-29 (frappe v16.61.0, w1): 6 entries 3-way merged clean (flow/daemon/lifecycle.py, patches.txt, utils/print_format.py, utils/user.py, web_form.py, www/flow/index.py) and pyproject.toml re-expressed (upstream GitPython~=3.2.1 + plutoprint~=0.23.0; the Nexum exact pins GitPython==3.2.1 and Pillow==13.0.0 kept); 2 new paths: flow/api/guest.py (the guest Flow chat API start/send/entries/can_stream refuses when enable_flow is off; R10 extended) and app.py (w1b: allow_reads_during_maintenance defaults to False again, so maintenance_mode alone answers SessionStopped/503); 16 frappe entries unchanged",
+    "v232 rebase 2026-11-29 (ERPNext v16.61.0, HRMS v16.60.1, Helpdesk v16.2.2, w2): delivery_trip.py 3-way merged clean (the 4 Nexum hunks byte-identical to v231); 3 verify-only guards re-hashed (payment_request.py, request_for_quotation.py, get_item_details.py); 13 entries unchanged",
+    "v232 CRM v16.5.0 (w3): UserDropdown.vue retired (16.5.0 makes it a shell over useAppMenu()); the 3 v231 Nexum edits (Desk entry hidden when erpnext is installed, else Desk -> ERP title and my_branding erp_app.svg icon) re-expressed at frontend/src/composables/appMenu.js (new path); index.html, DashboardItem.vue and the Pulse no-op client kept; Insights 3.51.0 / Gameplan 0.1.41 (w4): insights entries kept byte for byte (UserDropdown.vue later re-written by the lead, 9095ccd: branded sidebar logo)",
+    "v232 drive v0.4.4 (w9): drive/install.py new path - after_install's FULLTEXT ALTER runs through frappe.db.sql_ddl (commit first, same SQL; frappe 16.61.0 install_app runs after_install before set_all_patches_as_completed's commit, so the bare frappe.db.sql DDL raised ImplicitCommitError on every new site); drive permissions.js and package.json unchanged",
+    "v232 frappe v16.61.0 (w12): studio/doctype/studio_app/studio_app.py new path - get_vite_dev_server_port defaults webserver_port to 8000 ((frappe.conf.webserver_port or 8000) - 8000, the same line as upstream develop a123a441, not on version-16); production benches (frappe_docker, gunicorn) set no webserver_port, so StudioApp.get_context raised TypeError and the Studio portal /help (Helpdesk) answered 500 on every site; the value only builds the developer-mode vite dev-server host",
+    "v232 totals: 49 v231 entries - 1 retired (crm UserDropdown.vue) + 5 new paths (frappe app.py, frappe flow/api/guest.py, crm appMenu.js, drive drive/install.py, frappe studio_app.py) = 53; 12 existing entries re-written (w1 7, w2 4, lead 9095ccd 1: insights UserDropdown.vue branded sidebar logo, owner 2026-11-30)",
+    "v233 CRM v16.5.1 (w3): the 4 CRM entries kept byte for byte (their upstream files are unchanged at 111a7881); 1 new path: crm/hooks.py declares app_logo_url = its launcher logo /assets/crm/images/logo.svg (the add_to_apps_screen logo), so Insights shows the CRM logo on the CRM dashboard / workbook avatar instead of the \"F\" title initial (owner 2026-12-01); every other reader of the app_logo_url hook prefers add_to_apps_screen or Website/Navbar Settings first (w3 report: per-consumer table); payments v16.0.2: no entry. Totals: 53 v232 entries + 1 new path = 54"
+  ],
+  "files": [
+    {
+      "after_sha256": "cf52ea1ff1969c3209f7fd8d3790a1c1e1d7dcc2ac642553d4d48e0f4896e82a",
+      "assert_old_gone": true,
+      "before_sha256": "f7ad76b01d469d3d9551ca7adbcd13c4d4a941b628536009fcd04495cec965b9",
+      "path": "apps/crm/crm/hooks.py"
+    },
+    {
+      "after_sha256": "a8eb2b906903321a648de5d1e023af5726df8fb42ace4f8450ff9f4ee9d73920",
+      "assert_old_gone": true,
+      "before_sha256": "6bb6dd5f737d7070264ed49e0fff78a049cc61c73b0c171d63419e0b866cd190",
+      "path": "apps/crm/frontend/index.html"
+    },
+    {
+      "after_sha256": "ea7fd1f4d72aee3a4d94dc544bebad525723f0a769d9c3369b9c1a919fe5deb3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/public/nexum-pulse-client-noop.js"
+    },
+    {
+      "after_sha256": "cb61ba2728e66f9b0427620fd22e8a469302156ab9d724f9e3581fbb2a34d1cf",
+      "assert_old_gone": true,
+      "before_sha256": "2364779beaa8f283418deefc1cce7b6539f026d90e19a58bb54276cf73d9d3e8",
+      "path": "apps/crm/frontend/src/components/Dashboard/DashboardItem.vue"
+    },
+    {
+      "after_sha256": "d4b986777880618865f886956f5d6594b5caa21f61406fc4dad20add3e158bd5",
+      "assert_old_gone": true,
+      "before_sha256": "31a864489edb9338e6850f487550df2fb2b7f0d36f080fb1b94f38333b938be3",
+      "path": "apps/crm/frontend/src/composables/appMenu.js"
+    },
+    {
+      "after_sha256": "985315f73267458a35038ad2b1c09ff6cb7e068bd85f479349cd7854a8d26215",
+      "assert_old_gone": true,
+      "before_sha256": "f840109cf768d00eee886ef5aa0de9e2ff4c5f11188ff6826ea8f8f1a9b94e7a",
+      "path": "apps/drive/drive/install.py"
+    },
+    {
+      "after_sha256": "89b910c12c79395a971a0e1f7775b4ee5b91b9f86b7c59b57d1d3f2be8087cfd",
+      "assert_old_gone": true,
+      "before_sha256": "90211896989946bdd47ef7622caeadfce4cc0b93121b279e425cfac07c383e24",
+      "path": "apps/drive/frontend/src/resources/permissions.js"
+    },
+    {
+      "after_sha256": "79659dffe18ec997b305aee9031806b100d014298e710ea0bbeca843f9665718",
+      "assert_old_gone": true,
+      "before_sha256": "88b678294690255a8f77d3c505b7cafc158b7aff8c11bd0dffce06342828e114",
+      "path": "apps/drive/package.json"
+    },
+    {
+      "after_sha256": "94ab255d5cd8eb34615811666318da698a4fc5a68c69b7534d87b06413f537da",
+      "assert_old_gone": false,
+      "before_sha256": "94ab255d5cd8eb34615811666318da698a4fc5a68c69b7534d87b06413f537da",
+      "path": "apps/erpnext/erpnext/accounts/custom/address.py"
+    },
+    {
+      "after_sha256": "5c2b87310653a3a9125736bf4da5e6a642d6bb0fd3726784e9db64e96bcb8cb5",
+      "assert_old_gone": false,
+      "before_sha256": "5c2b87310653a3a9125736bf4da5e6a642d6bb0fd3726784e9db64e96bcb8cb5",
+      "path": "apps/erpnext/erpnext/accounts/doctype/payment_request/payment_request.py"
+    },
+    {
+      "after_sha256": "472fa443d89f453e58e51d6c628ff3a5cb483782a467a5ec67b4e2e4d33fcb4f",
+      "assert_old_gone": false,
+      "before_sha256": "472fa443d89f453e58e51d6c628ff3a5cb483782a467a5ec67b4e2e4d33fcb4f",
+      "path": "apps/erpnext/erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.py"
+    },
+    {
+      "after_sha256": "a116782ad5c427853242144e63084e502161f8b251365d51f9f3a8267c8c0b8b",
+      "assert_old_gone": false,
+      "before_sha256": "a116782ad5c427853242144e63084e502161f8b251365d51f9f3a8267c8c0b8b",
+      "path": "apps/erpnext/erpnext/assets/doctype/asset_capitalization/asset_capitalization.py"
+    },
+    {
+      "after_sha256": "b955db172b36b6285dab4cfdd1a227eb85b8ebca12ae09b86bb331844de39f53",
+      "assert_old_gone": false,
+      "before_sha256": "b955db172b36b6285dab4cfdd1a227eb85b8ebca12ae09b86bb331844de39f53",
+      "path": "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py"
+    },
+    {
+      "after_sha256": "f72d86bc003feb8249a749f6c170bdc2b1fe6affbecf4f86b87b40c9bdd9f14c",
+      "assert_old_gone": false,
+      "before_sha256": "f72d86bc003feb8249a749f6c170bdc2b1fe6affbecf4f86b87b40c9bdd9f14c",
+      "path": "apps/erpnext/erpnext/controllers/item_variant.py"
+    },
+    {
+      "after_sha256": "c51bd508bfd33cc71c0d01f971366ab839f1b1d768f4adc0596cef483699bc78",
+      "assert_old_gone": false,
+      "before_sha256": "c51bd508bfd33cc71c0d01f971366ab839f1b1d768f4adc0596cef483699bc78",
+      "path": "apps/erpnext/erpnext/crm/doctype/contract_template/contract_template.py"
+    },
+    {
+      "after_sha256": "c84dc18d6a086ee8757db7add7b58e55110ff2d07647d15df9e1d53b149710ef",
+      "assert_old_gone": false,
+      "before_sha256": "c84dc18d6a086ee8757db7add7b58e55110ff2d07647d15df9e1d53b149710ef",
+      "path": "apps/erpnext/erpnext/crm/doctype/email_campaign/email_campaign.py"
+    },
+    {
+      "after_sha256": "55f2e8937670674ad1b82d99bdc921609c049aa8a30e1a1f5874f76ef4718350",
+      "assert_old_gone": false,
+      "before_sha256": "55f2e8937670674ad1b82d99bdc921609c049aa8a30e1a1f5874f76ef4718350",
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/plant_floor/plant_floor.py"
+    },
+    {
+      "after_sha256": "b3c9cf84e680cd5d73d99f13b8e4c40ad09ae9a4c47a01bb8e4a18e98799daf1",
+      "assert_old_gone": true,
+      "before_sha256": "2dc800e5323249dc474699c972f27e491b531ab8e7a6b34118a269f22949509f",
+      "path": "apps/erpnext/erpnext/stock/doctype/delivery_trip/delivery_trip.py"
+    },
+    {
+      "after_sha256": "c3703206ec7d30432da0e7ab3c96ec5fb1a78c5c71d803e2d227454554ddb38c",
+      "assert_old_gone": false,
+      "before_sha256": "c3703206ec7d30432da0e7ab3c96ec5fb1a78c5c71d803e2d227454554ddb38c",
+      "path": "apps/erpnext/erpnext/stock/get_item_details.py"
+    },
+    {
+      "after_sha256": "ad34223169caf9c25a7e021b68657c3f728e0e12f056a6f526bcfce6543b47b4",
+      "assert_old_gone": true,
+      "before_sha256": "62fdee98a7796d954e6408d27be3771335adbee8182472a6f79caee1a571d8c5",
+      "path": "apps/erpnext/islands/yarn.lock"
+    },
+    {
+      "after_sha256": "15ba3a95304c3adcfa18a340e359a8fab83f6383dcaed5908a2d7e85e9520cb8",
+      "assert_old_gone": true,
+      "before_sha256": "ed288f66a72e5b4689fe9b9505dc91b51d6a8cee400bf3585f8af2624d8175ca",
+      "path": "apps/frappe/frappe/app.py"
+    },
+    {
+      "after_sha256": "f178ff84cd4201af4abbd93ef5f8ae00e278c8dfd8f47d89746e9bad88558e9c",
+      "assert_old_gone": true,
+      "before_sha256": "963a7ee83263b1822c95f13fc16b9d39a4868e5f4bcd30e2e85c33626e097b1b",
+      "path": "apps/frappe/frappe/cache_manager.py"
+    },
+    {
+      "after_sha256": "ab14de7dbc1112ae0d84cd424a7dafa744b6d2700ba34c54485b580f87d53281",
+      "assert_old_gone": true,
+      "before_sha256": "1bd40ddf93fd80477d269133b01d18e56ffc5e6afacc50355e4184504b82e09b",
+      "path": "apps/frappe/frappe/client.py"
+    },
+    {
+      "after_sha256": "6b6fdca8091d65edf0bf9530fb1e0799cd272f774fd677c46ccf7db33b7fa2e2",
+      "assert_old_gone": true,
+      "before_sha256": "d2f42c4579b137353a7564149c14040105fa795b51cd3a1a95bd808cc77e2965",
+      "path": "apps/frappe/frappe/core/doctype/system_settings/system_settings.json"
+    },
+    {
+      "after_sha256": "f39b28ccf652c973fc12a4cb354947b7be0e77d0f18096adb90c2234e3bda691",
+      "assert_old_gone": true,
+      "before_sha256": "d1237add4f8fed56cc7702681729e26973683d8abe7d2248a0d421da828b9951",
+      "path": "apps/frappe/frappe/desk/doctype/sidebar/sidebar.py"
+    },
+    {
+      "after_sha256": "0f041cf7b377bec85f799678dbf2b6f78372f1336ec0c3d9fc179c8a58c136a6",
+      "assert_old_gone": true,
+      "before_sha256": "291f2c836af6c6fda4afe41e4fd2b58d57657315db00ff08272bbeaf966830fc",
+      "path": "apps/frappe/frappe/flow/api/guest.py"
+    },
+    {
+      "after_sha256": "49ba669e00057e03afb74daa40f0986294696cb47ac7e00294e15ab3c8d2d50e",
+      "assert_old_gone": true,
+      "before_sha256": "77293d9b6c8afc44a830d289d25a9bb8446f8f6c38992c5799c27c2c7d791ba4",
+      "path": "apps/frappe/frappe/flow/daemon/lifecycle.py"
+    },
+    {
+      "after_sha256": "3d4e6e7eea414e1d23872845484e09c518e9c927f231f406a6aa495ea07822ef",
+      "assert_old_gone": true,
+      "before_sha256": "5c890d1b3561cf38f91fce8416d9ee4ea31c9d3638c38c0b1269a168a1342c92",
+      "path": "apps/frappe/frappe/flow/knowledge/ingest.py"
+    },
+    {
+      "after_sha256": "51dcb88a2e2d6f94878859b06a91b08d2b85b851be79fbf5bc91a32868385d04",
+      "assert_old_gone": true,
+      "before_sha256": "67efe2ef94f8b0159f3b9b4bd13fe57e4f6eb8ccdb85a43e8f05d3f96c8744ef",
+      "path": "apps/frappe/frappe/flow/launcher.py"
+    },
+    {
+      "after_sha256": "5d906a67f563077823d622561441a309453df4df537ea03f61e6200c43ff0133",
+      "assert_old_gone": false,
+      "before_sha256": "5d906a67f563077823d622561441a309453df4df537ea03f61e6200c43ff0133",
+      "path": "apps/frappe/frappe/integrations/oauth2.py"
+    },
+    {
+      "after_sha256": "e533b13b3163a4b2bf1a7fe018189fe63da16e3dac3c904188f6a458cf1d0095",
+      "assert_old_gone": false,
+      "before_sha256": "e533b13b3163a4b2bf1a7fe018189fe63da16e3dac3c904188f6a458cf1d0095",
+      "path": "apps/frappe/frappe/migrate.py"
+    },
+    {
+      "after_sha256": "6a869f288353d4793585efad52cb63d4cb0539927ce10a4d97650bdd1e0997e5",
+      "assert_old_gone": true,
+      "before_sha256": "3a19d79dfbf858ea93f375b729e76d71010da5ed1ed310cc505295021f3d5de9",
+      "path": "apps/frappe/frappe/patches.txt"
+    },
+    {
+      "after_sha256": "531cc0d3c182f365afa50b61b752145408cdddc304bbc5d708e5fd0c879365a3",
+      "assert_old_gone": true,
+      "before_sha256": "c1d06691c267cec852df0446b13739677d3319eff8d345820e80abe5cf3f5fa0",
+      "path": "apps/frappe/frappe/public/js/frappe/widgets/chart_widget.js"
+    },
+    {
+      "after_sha256": "a892a456714e8edcfbd4517fdfba59e9aab45e20f7f71eca045d5808b53e9feb",
+      "assert_old_gone": true,
+      "before_sha256": "1478c22da00088fe5d5e950ecd5150be95f10d5bfce49b69f292d2a982c965d8",
+      "path": "apps/frappe/frappe/studio/doctype/studio_app/studio_app.py"
+    },
+    {
+      "after_sha256": "f59250b40212e35d28ffbf2c1599c67c342beff19868058f6a6f786f92e8e2af",
+      "assert_old_gone": false,
+      "before_sha256": "f59250b40212e35d28ffbf2c1599c67c342beff19868058f6a6f786f92e8e2af",
+      "path": "apps/frappe/frappe/templates/includes/oauth_confirmation.html"
+    },
+    {
+      "after_sha256": "9a5656a8c91914c585f352fe5fdb69383f75a1fe9716f8f6e2ac3e010e40adf0",
+      "assert_old_gone": true,
+      "before_sha256": "cc72a38f83ae6e9d571bb1d9eee06834e34ad6cf6f9d0e9510e573aa6b33d660",
+      "path": "apps/frappe/frappe/tests/test_bulk_pdf_limits.py"
+    },
+    {
+      "after_sha256": "db2ce771c9ee552680fce9e46ab30f78bc0d665c9d7b79020a6d1e8adf0f2bbc",
+      "assert_old_gone": true,
+      "before_sha256": "220a4810a4527532a5086085c656ac8c84a272a113322fdf24dd9f3d5be7d12f",
+      "path": "apps/frappe/frappe/utils/modules.py"
+    },
+    {
+      "after_sha256": "e85a8dac0df47a18ea9c7dad9eae3fcdb03617d93fa099da3d5f405382e4ef2a",
+      "assert_old_gone": true,
+      "before_sha256": "7b9bcd79af49dc266875e4cbb16411795120bc79641954535244dfb5b09dcd71",
+      "path": "apps/frappe/frappe/utils/print_format.py"
+    },
+    {
+      "after_sha256": "9787525ca5a3f533e953c1e6c043a7c19c39a5e69874a7eba6a4feeb476bf690",
+      "assert_old_gone": true,
+      "before_sha256": "7c9e116a70381670266f288653907d5f6d6b446fd04b98006e26d02475a380be",
+      "path": "apps/frappe/frappe/utils/user.py"
+    },
+    {
+      "after_sha256": "b88931b41f21f84c182714be07034b2b08a0ba31dea75eb27830023d6d5dedf6",
+      "assert_old_gone": true,
+      "before_sha256": "85f90ac5368d5588b9f64d279d14c2a799c7423f3d1f402272b0ac8c3a7b6887",
+      "path": "apps/frappe/frappe/website/doctype/web_form/web_form.py"
+    },
+    {
+      "after_sha256": "649cef123de918bd4d375f1461f3965a7a27328bfb7cce8d56d961de62b7a084",
+      "assert_old_gone": false,
+      "before_sha256": "649cef123de918bd4d375f1461f3965a7a27328bfb7cce8d56d961de62b7a084",
+      "path": "apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py"
+    },
+    {
+      "after_sha256": "b64ccfc723cd105fd13d486f154a340322c86f7a9318a2c42e53320931149463",
+      "assert_old_gone": false,
+      "before_sha256": "b64ccfc723cd105fd13d486f154a340322c86f7a9318a2c42e53320931149463",
+      "path": "apps/frappe/frappe/www/confirm_workflow_action.html"
+    },
+    {
+      "after_sha256": "dbf6bf74d52d4825d052c155e8491c6f81803efad6facf5cd7c558af4c06c90f",
+      "assert_old_gone": true,
+      "before_sha256": "ecbdfcb189c41e4ccccae3c4a6685746e88d6969c24874ff3de950c41f975c84",
+      "path": "apps/frappe/frappe/www/flow/index.py"
+    },
+    {
+      "after_sha256": "83daf1b350fc460d5eadccf14835272ee06147134709e115c626168b7a6a7f3b",
+      "assert_old_gone": true,
+      "before_sha256": "523535af9a9ccc2a802b49bcdefa86991ceaa493fce513cd380f39a045cf4da4",
+      "path": "apps/frappe/frappe/www/studio.py"
+    },
+    {
+      "after_sha256": "a79ac2e6b2d4fce301d649f41143d9f1acd49747d6373df30b56959674af8f22",
+      "assert_old_gone": true,
+      "before_sha256": "f0a1512361db63a85cbdfd673896d88aff850143e6e07fe8d1fc547bae72621b",
+      "path": "apps/frappe/pyproject.toml"
+    },
+    {
+      "after_sha256": "f03625ed23cc87fbfa215b0fb753b34ac24a4f3a527ddf5607ef468ec9c4155d",
+      "assert_old_gone": true,
+      "before_sha256": "5658e8fa9c33523249ca40357a66859e22db31a891325c99f799f39f00665078",
+      "path": "apps/frappe/ui/yarn.lock"
+    },
+    {
+      "after_sha256": "2d7598a8fd6d9b763f79428d30e732273a90998c57cb448f76264a74dc7a6a4c",
+      "assert_old_gone": true,
+      "before_sha256": "06eccc92e7c6df8f21699c92c6421c6b23ad108f4e78b77d022b03f252150ebc",
+      "path": "apps/helpdesk/desk/src/components/ChartCardBase.vue"
+    },
+    {
+      "after_sha256": "c818a2690c121c98f3d36f9cfefd0456d756ea3212988ab7c74d81bb144232d4",
+      "assert_old_gone": true,
+      "before_sha256": "54d3da7fa892484e8f5d4e693809e7116b63dad80b15f72f68938a8ddcf1fa58",
+      "path": "apps/helpdesk/desk/src/composables/useApps.ts"
+    },
+    {
+      "after_sha256": "22437eb6600d7890e96bb0f12fff11ab45336ba48eda1f0858df3eb2e9574f63",
+      "assert_old_gone": true,
+      "before_sha256": "e5148147bf36cc8b4facd084f247f98bda2eb45f422127461418c0196ac63caf",
+      "path": "apps/helpdesk/desk/yarn.lock"
+    },
+    {
+      "after_sha256": "dba3fd4e849e8afe1b39ee8f2ee8cae5593542a60d16a00402ef44523f25f399",
+      "assert_old_gone": false,
+      "before_sha256": "dba3fd4e849e8afe1b39ee8f2ee8cae5593542a60d16a00402ef44523f25f399",
+      "path": "apps/hrms/hrms/payroll/doctype/salary_structure/salary_structure.py"
+    },
+    {
+      "after_sha256": "631fa3a016cd360f6b83381751b70b5d22035eb8fee1bf9ca3ce3e2efdb9e5c3",
+      "assert_old_gone": true,
+      "before_sha256": "c89240635c0a732704e00ea233f4f4e282600c6f0cedb6c9d38a96e7444b6c1f",
+      "path": "apps/hrms/roster/src/components/NavBar.vue"
+    },
+    {
+      "after_sha256": "dadd149dab2704b4c266310a1207cf8a7f18e04bd495eaa307b35f698bf856e6",
+      "assert_old_gone": true,
+      "before_sha256": "b1cb33cb984dabb8a4fa926f516c47ad41cb3503fb38303275f4ccf24b4678f6",
+      "path": "apps/insights/frontend/src2/charts/components/ChartChrome.vue"
+    },
+    {
+      "after_sha256": "fc7127ce37e1006e90b06657f8871a4db64c257d1a194c96246c6bdc37c7c38d",
+      "assert_old_gone": true,
+      "before_sha256": "2f1428123b71c57f83c89e352d24151d7b3de42afb975b1190188d75dabb859f",
+      "path": "apps/insights/frontend/src2/components/UserDropdown.vue"
+    },
+    {
+      "after_sha256": "7dafcd2d5cccf0bd7e397906c9c09ba73d7bfadf601d1972d545afd505f88a5c",
+      "assert_old_gone": true,
+      "before_sha256": "82a0a808408ae4ce69109be621c5190c6a9c7ec094dd4516a533149fe3c7d78c",
+      "path": "apps/print_designer/print_designer/pdf_generator/pdf.py"
+    }
+  ],
+  "schema": 1
+}

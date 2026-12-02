@@ -29,12 +29,12 @@ the rest are GPLv3 or MIT. Historical manifests also include apps no longer inst
 
 ## Reproducing the running image
 
-Use the [v232 release recipe](build/releases/v16-prod-232/README.md). It updates the
-framework on the exact v231 image, rebuilds all eleven bundled upstream applications from
-their pinned sources, adds the reviewed Python dependency delta, and ships the exact
+Use the [v233 release recipe](build/releases/v16-prod-233/README.md). It moves CRM to
+16.5.1 and Payments to 16.0.2 on the exact v232 image, rebuilds all eleven bundled upstream
+applications from their pinned sources (no Python dependency changes), and ships the exact
 Dockerfile, the published source overlays and a `prepare.py` that downloads the pinned
-sources and wheel and verifies the prepared build context file by file. The
-[v231](build/releases/v16-prod-231/README.md),
+sources and verifies the prepared build context file by file. The
+[v232](build/releases/v16-prod-232/README.md), [v231](build/releases/v16-prod-231/README.md),
 [v230](build/releases/v16-prod-230/README.md), [v229](build/releases/v16-prod-229/README.md),
 [v228](build/releases/v16-prod-228/README.md), [v227](build/releases/v16-prod-227/README.md),
 [v226](build/releases/v16-prod-226/README.md) and [v225](build/releases/v16-prod-225/README.md)

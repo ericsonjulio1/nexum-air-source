@@ -24,18 +24,18 @@ upstream commit we run, and our modifications.
   **<https://github.com/ericsonjulio1/nexum-air-source>** (also available at no charge
   by emailing **hello@nexumair.com**; offer page: <https://nexumair.com/source.html>).
 
-## v232 applications, licenses, and pinned commits
+## v233 applications, licenses, and pinned commits
 
 | App | License | Upstream | Version | Pinned commit |
 |-----|---------|----------|---------|---------------|
 | frappe (framework) | MIT | https://github.com/frappe/frappe | 16.61.0 | `8b19f8c8e334` |
 | erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.61.0 | `d770a3a62e21` |
 | hrms | GPLv3 | https://github.com/frappe/hrms | 16.60.1 | `c1a2f8a0b0ef` |
-| payments | MIT | https://github.com/frappe/payments | 16.0.1 | `1978965f38b8` |
+| payments | MIT | https://github.com/frappe/payments | 16.0.2 | `b51f7a9887e1` |
 | **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | 1.6.5 (develop) | `70e40eae9d4c` |
 | **insights** | **AGPLv3** | https://github.com/frappe/insights | 3.51.0 | `4684507f5dcb` |
 | **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.2.2 | `68d00645de26` |
-| **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.5.0 | `5c94d58af7a7` |
+| **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.5.1 | `111a788146d7` |
 | **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.41 | `43afa2b058fd` |
 | **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.4 | `7ed084bc6f1a` |
 | **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `99c0c3b2cbd7` |
@@ -45,7 +45,34 @@ upstream commit we run, and our modifications.
 modifies AGPLv3 apps at runtime, the deployed combination is governed by AGPLv3
 and `my_branding`'s source is offered accordingly.
 
-## Current production release: v16-prod-232
+## Current production release: v16-prod-233
+
+Deployed and verified on 2 December 2026 (Pacific/Port_Moresby, 11:00; 01:00 UTC).
+The [v233 recipe](build/releases/v16-prod-233/README.md) is a small release on the exact v232
+image: CRM moves from 16.5.0 to 16.5.1, and Payments from 16.0.1 to 16.0.2, which carries an
+upstream security fix (`bdaeec6`, "secure payment web form submissions": a payment web form's
+guest submission now goes through Frappe's own Web Form `accept`, with its request-key, publish
+and validation checks, and the payment is validated on the server). Frappe 16.61.0, ERPNext
+16.61.0, HRMS 16.60.1, Helpdesk 16.2.2, Insights 3.51.0, Gameplan 0.1.41, Drive 0.4.4 and the
+Print Designer and Telephony development heads keep their v232 pins and are re-extracted and
+re-verified unchanged (pinned commits in the table above). As in v231 and v232, every bundled
+upstream application is rebuilt from its pinned source; none is retained from the base image.
+
+No Python dependency changes: the 267 pinned PyPI distributions and their lock are
+byte-identical to v232, and the build installs no wheel.
+
+The recipe guards 54 files with upstream and patched SHA-256 (38 changed, 16 verify-only
+guards). Compared with v232, 53 are unchanged byte for byte (the four CRM files they guard did
+not change in 16.5.1) and 1 is new: CRM's `crm/hooks.py` declares the CRM launcher logo as its
+`app_logo_url`, so Insights shows the CRM logo instead of a title initial on CRM's dashboards
+(modification 15 below). Payments has no overlay.
+
+Branding is `3e2e5fbfb90f` and private EAM is `979506ab0494`, both unchanged from v232. The
+build context still leaves out `my_branding`'s `docs/` and `ops/` directories, which the image
+never reads. The image is a single flat layer, proven identical in filesystem and configuration
+to the stacked build it was flattened from.
+
+## Previous release: v16-prod-232
 
 Deployed and verified on 1 December 2026 (Pacific/Port_Moresby; 06:38 UTC).
 The [v232 recipe](build/releases/v16-prod-232/README.md) updates the framework on the exact
@@ -388,10 +415,12 @@ Its private repository is not copied into this public mirror.
 ## Modifications we make to bundled apps
 
 Items 1–8 describe modifications already present as of v227; each release recipe above
-identifies the retained and superseded patches. The current v232 recipe lists all 53 guarded
+identifies the retained and superseded patches. The current v233 recipe lists all 54 guarded
 files with upstream and patched SHA-256 in
-`build/releases/v16-prod-232/context/v232-tools/source-overlays.json`, and its README describes
-each one (36 unchanged from v231, 12 rebased or rewritten, 5 new, 1 retired). The v231 recipe
+`build/releases/v16-prod-233/context/v233-tools/source-overlays.json`, and its README describes
+each one (53 unchanged from v232, 1 new). The v232 recipe
+(`build/releases/v16-prod-232/context/v232-tools/source-overlays.json`) holds the 53 files that
+v232 applied (36 unchanged from v231, 12 rebased or rewritten, 5 new, 1 retired). The v231 recipe
 (`build/releases/v16-prod-231/context/v231-tools/source-overlays.json`) holds the 49 files that
 v231 applied (25 unchanged from v230, 15 rebased, 9 new, 9 retired). The v229 recipe (`build/releases/v16-prod-229/context/v229-tools/source-overlays.json`) holds
 the 49 files that v229 and v230 applied.
@@ -473,6 +502,13 @@ the 49 files that v229 and v230 applied.
     Frappe 16.61 runs `after_install` before its install commit, so the bare DDL raised
     `ImplicitCommitError` and Drive could not be installed on a new site. Added in
     v16-prod-232.
+15. **crm** (AGPLv3) — `crm/hooks.py`: CRM declares `app_logo_url =
+    "/assets/crm/images/logo.svg"`, the launcher logo it already names in
+    `add_to_apps_screen` and `app_icon_url`. Insights uses this hook as the avatar of an app's
+    standard dashboards and workbooks, so CRM's dashboard showed the initial "F" (from "Frappe
+    CRM") instead of the CRM logo. Three lines are added (a comment and the assignment); the
+    apps screen and Frappe's app listings read `add_to_apps_screen`'s logo first and are
+    unaffected. Added in v16-prod-233.
 
 Earlier modifications that are now part of the pinned upstream versions (the patch
 scripts in `patches/` detect this and change nothing): the erpnext Growth-view fix for
@@ -481,17 +517,16 @@ and the other 2026-08-22 frappe/erpnext security backports.
 
 ## Reproducing the build
 
-The current release is v16-prod-232. Its recipe, `build/releases/v16-prod-232/manifest.json`,
-pins the exact v231 base, all eleven upstream archives, the branding runtime commit, the
-private EAM commit and the one changed Python dependency wheel (plutoprint 0.23.0);
-`context/Dockerfile` is the exact file that built the deployed image, and `flatten.Dockerfile`
-the step that flattened it. Its `prepare.py` downloads the pinned upstream sources from GitHub
-and the wheel from PyPI (by URL and SHA-256; the wheel bytes are not vendored in this repository),
-applies the published overlays and verifies every file and permission of the build context
-against `context-files.json`. Run from a clean copy of this repository with fresh downloads,
-it reproduced the context that built the deployed image byte for byte and mode for mode. The
-base's dependency locks and system layers come from the v225 recipe
-(`build/releases/v16-prod-225/`) through the v226–v231 recipes: both Python interpreters use
+The current release is v16-prod-233. Its recipe, `build/releases/v16-prod-233/manifest.json`,
+pins the exact v232 base, all eleven upstream archives, the branding runtime commit and the
+private EAM commit; v233 changes no Python dependency, so it pins no wheel (v232's recipe holds
+the last wheel delta, plutoprint 0.23.0). `context/Dockerfile` is the exact file that built the
+deployed image, and `flatten.Dockerfile` the step that flattened it. Its `prepare.py` downloads
+the pinned upstream sources from GitHub, applies the published overlays and verifies every file
+and permission of the build context against `context-files.json`. Run from a clean copy of this
+repository with fresh downloads, it reproduced the context that built the deployed image byte
+for byte and mode for mode. The base's dependency locks and system layers come from the v225
+recipe (`build/releases/v16-prod-225/`) through the v226–v232 recipes: both Python interpreters use
 hashed package locks and complete installed-file inventories; intermediate layers are not
 claimed to be byte-for-byte reproducible.
 
@@ -499,4 +534,4 @@ A public reader cannot rebuild the private EAM layer without repository access.
 The branding runtime and package metadata are published in this mirror. Follow
 the inherited v224 and earlier manifests for the retained base's provenance.
 Historical `build/Containerfile`, `saas/image/Containerfile` and old patchers alone
-do not reproduce v232; the v232 release capsule is the canonical recipe.
+do not reproduce v233; the v233 release capsule is the canonical recipe.
