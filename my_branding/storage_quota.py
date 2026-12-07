@@ -11,6 +11,12 @@ No schema, quota ledger, reservation TTL, or customer-data migration is required
 
 import hashlib
 
+# Drive's "Delete forever" marks a row is_active = -1 and keeps it; drive 0.4.5's daily purge
+# drops it only 30 days later (0.4.4 dropped it at the next run). Those rows are not the user's
+# storage any more: leave them out, so "Delete forever" frees quota at once (v235, lead ruling R2).
+# Trashed rows (is_active = 0) still count until they are deleted forever.
+DRIVE_USED_SQL = "SELECT COALESCE(SUM(file_size), 0) FROM `tabDrive File` WHERE is_active >= 0"
+
 
 class QuotaBusy(RuntimeError):
 	"""Another upload still owns the site's quota transaction; retry is required."""
@@ -63,7 +69,7 @@ def check_and_hold(db, incoming, limit):
 		current_read = "SET STATEMENT innodb_snapshot_isolation=OFF FOR "
 		used = int(db.sql(current_read + "SELECT COALESCE(SUM(file_size), 0) FROM `tabFile` FOR UPDATE")[0][0] or 0)
 		if db.table_exists("Drive File"):
-			used += int(db.sql(current_read + "SELECT COALESCE(SUM(file_size), 0) FROM `tabDrive File` FOR UPDATE")[0][0] or 0)
+			used += int(db.sql(current_read + DRIVE_USED_SQL + " FOR UPDATE")[0][0] or 0)
 	except Exception as exc:
 		# Any residual snapshot conflict must still abort the request, never
 		# fall through to the hook's unexpected-infrastructure fail-open policy.

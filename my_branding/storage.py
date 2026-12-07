@@ -15,7 +15,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from my_branding.storage_quota import QuotaBusy, QuotaTransactionConflict, check_and_hold
+from my_branding.storage_quota import DRIVE_USED_SQL, QuotaBusy, QuotaTransactionConflict, check_and_hold
 
 
 def _quota_bytes():
@@ -49,7 +49,7 @@ def _used_bytes(exact=False):
 	used = int(frappe.db.sql("SELECT COALESCE(SUM(file_size), 0) FROM `tabFile`")[0][0] or 0)
 	if frappe.db.table_exists("Drive File"):
 		used += int(
-			frappe.db.sql("SELECT COALESCE(SUM(file_size), 0) FROM `tabDrive File`")[0][0] or 0
+			frappe.db.sql(DRIVE_USED_SQL)[0][0] or 0  # rows deleted forever do not count
 		)
 	frappe.cache.set_value(_USED_CACHE_KEY, used, expires_in_sec=_USED_CACHE_TTL)
 	return used

@@ -18,7 +18,7 @@ app_include_css = [
 	"/assets/my_branding/css/idle_lock.css?v=20261006a",
 ]
 app_include_js = [
-	"/assets/my_branding/js/compatibility.js?v=20261123-frappe1660",
+	"/assets/my_branding/js/compatibility.js?v=20261206-banners",
 	"/assets/my_branding/js/brand.js?v=20261022-architecture1",
 	"/assets/my_branding/js/navigation.js?v=20261016d",
 	# idle screen lock: warning, lock in place, unlock (see idle_lock.py)
@@ -104,6 +104,8 @@ after_migrate = [
 	"my_branding.invoicing.ensure_invoice_design",
 	"my_branding.demo.reconcile_demo_start",
 	"my_branding.demo.reconcile_demo_health",
+	# DEMORESET-01b: CRM's dropdown sync a second time, so a migrate ends on the normalised rows
+	"my_branding.crm_defaults.resync_crm_dropdown_items",
 	# UX plan 2026-08-23: owner-first Home + module Getting-started panels, and the
 	# per-plan simple-mode property setters (Free/Essentials).
 	"my_branding.home.reconcile_home_workspace",

@@ -90,6 +90,50 @@
 		}, 200);
 	}
         },
+        sidebarBanners: function () {
+// ERPNext 16.62 (erpnext/public/js/sidebar_banners.js) pushes "Switch to" banners into
+// frappe.ui.sidebar_banners for the CRM and Support module sidebars; frappe's
+// Sidebar.setup_promotional_banners shows them to System Managers. With the app
+// installed the banner opens our own /crm or /helpdesk ("Switch to CRM"), but without it
+// (Free/Essentials plans) it becomes a PROMO: a target=_blank link to frappe.io with
+// "Try it for free!" — a third-party ad in the white-label desk (never send customers
+// to frappe.io). Keep only internal banners, and say "Open CRM" in their tooltip, not
+// "Open Frappe CRM". Translation rows (branding.EXTRA_TRANSLATIONS) relabel the same
+// strings server-side; this filter is what removes the promo.
+
+	function wrap() {
+		var S = frappe.ui && frappe.ui.Sidebar;
+		if (!S || !S.prototype || typeof S.prototype.render_promotional_banners !== "function") return false;
+		if (S.prototype.__nxBannersFiltered) return true;
+		var orig = S.prototype.render_promotional_banners;
+		S.prototype.render_promotional_banners = function () {
+			try {
+				this.promotional_banners = (this.promotional_banners || [])
+					.filter(function (b) {
+						return b && b.is_internal === true;
+					})
+					.map(function (b) {
+						var out = Object.assign({}, b);
+						["title", "message"].forEach(function (k) {
+							if (typeof out[k] === "string") out[k] = out[k].replace(/\bFrappe\s+/g, "");
+						});
+						return out;
+					});
+			} catch (err) {
+				this.promotional_banners = []; // never fall back to an external promo
+			}
+			return orig.apply(this, arguments);
+		};
+		S.prototype.__nxBannersFiltered = true;
+		return true;
+	}
+	if (!wrap()) {
+		var tries = 0;
+		var t = setInterval(function () {
+			if (wrap() || ++tries > 50) clearInterval(t);
+		}, 200);
+	}
+        },
         // Desk charts have NO adapter. Owner decision 2026-11-23 ("Let Frappe's own bar
         // sizing take over with its colors"): on Frappe 16.60 every desk chart keeps
         // Frappe's own colours and sizing. It supersedes the 2026-08-29 chart palette and

@@ -67,6 +67,10 @@ EXTRA_TRANSLATIONS = {
 	# sidebar button (client-side __()); exact-match Translations relabel them.
 	"Switch to Frappe CRM": "Switch to CRM",
 	"Switch to Frappe Helpdesk": "Switch to Helpdesk",
+	# ERPNext 16.62 brings those banners back (erpnext sidebar_banners.js) with a hover
+	# tooltip naming Frappe; compatibility.js (sidebarBanners) drops the frappe.io promo.
+	"Open Frappe CRM": "Open CRM",
+	"Open Frappe Helpdesk": "Open Helpdesk",
 }
 TRANSLATIONS = {**brand_config.native_to_brand(), **EXTRA_TRANSLATIONS}
 

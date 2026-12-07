@@ -284,7 +284,7 @@ class TestMainOrchestration(unittest.TestCase):
         return p
 
     def run_main(self, probes=None, reset=lambda n: None, stale=(), deploy=None, state=None, stopped=(),
-                 command_effect=None, unit_read=None, asset_read=None):
+                 command_effect=None, unit_read=None, asset_read=None, fresh=None, b2_age=None):
         """Run main(); `reset(n)` answers the n-th demo_reset_in_progress() call (0-based).
         Returns (problems saved in state, heal calls, demo_reset call count, state)."""
         probes = {s: self.probe(s) for s in (self.HQ, self.SBL, self.wd.DEMO_SITE)} | (probes or {})
@@ -307,8 +307,8 @@ class TestMainOrchestration(unittest.TestCase):
         with patch.object(wd, "TSV_PATH", self.tsv), patch.object(wd, "STATE_PATH", self.state_path), \
                 patch.object(wd.subprocess, "run", run), \
                 patch.object(wd.urllib.request, "urlopen", lambda *a, **k: resp), \
-                patch.object(wd, "log_fresh", lambda *a: (True, "ok (1h ago)")), \
-                patch.object(wd, "newest_b2_age_h", lambda *a, **kw: 1.0), \
+                patch.object(wd, "log_fresh", fresh or (lambda *a: (True, "ok (1h ago)"))), \
+                patch.object(wd, "newest_b2_age_h", lambda tgt, **kw: b2_age(tgt) if b2_age else 1.0), \
                 patch.object(wd, "unit_last_run", lambda unit, **kw: unit_read(unit) if unit_read else ("success", "0")), \
                 patch.object(wd, "asset_fresh", lambda site, **kw: asset_read(site) if asset_read else site not in stale), \
                 patch.object(wd, "deploy_in_progress", lambda **kw: deploy), \
@@ -624,6 +624,230 @@ class TestMainOrchestration(unittest.TestCase):
                                            state={"failed_units_seen": [svc]} if _ == 0 else None)
             self.assertEqual(saved["failed_units_seen"], [svc])
         self.assertTrue(any(p.startswith("WORKER CHECK FAILED " + svc) for p in saved["last_problems"]))
+
+
+class TestAlertKey(unittest.TestCase):
+    """WATCHDOG-DEDUP-01: the de-dupe identity masks readings that move while a fault persists."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.wd = _load_watchdog()
+
+    def test_moving_readings_are_masked(self):
+        key = self.wd.alert_key
+        for a, b in (("NIGHTLY BACKUP: last success 29h ago", "NIGHTLY BACKUP: last success 30h ago"),
+                     ("TRIAL LIFECYCLE: last success 27h ago", "TRIAL LIFECYCLE: last success 140h ago"),
+                     ("B2 BACKUP host-state: newest object 30h old (limit 26h)",
+                      "B2 BACKUP host-state: newest object 31h old (limit 26h)"),
+                     ("STALE ASSETS persist (heal attempted 0.5h ago, cooldown 6h): hq.nexumair.com",
+                      "STALE ASSETS persist (heal attempted 5.5h ago, cooldown 6h): hq.nexumair.com"),
+                     ("DISK /: 85% used (limit 85%)", "DISK /: 89% used (limit 85%)"),
+                     ("DISK /: 90% used (limit 85%)", "DISK /: 94% used (limit 85%)"),
+                     ("DISK /: 95% used (limit 85%)", "DISK /: 100% used (limit 85%)"),
+                     ("EMAIL QUEUE hq.nexumair.com: 3 unsent/error emails older than 1h",
+                      "EMAIL QUEUE hq.nexumair.com: 12 unsent/error emails older than 1h"),
+                     ("BILLING QUEUE check FAILED on hq (ERR:(2013, 'Lost connection')) — can't tell whether "
+                      "Xendit events are being consumed; check `journalctl -u nexum-billing-worker`",
+                      "BILLING QUEUE check FAILED on hq (ERR:timeout) — can't tell whether "
+                      "Xendit events are being consumed; check `journalctl -u nexum-billing-worker`")):
+            with self.subTest(a=a):
+                self.assertNotEqual(a, b)
+                self.assertEqual(key(a), key(b))
+                self.assertEqual(self.wd.problem_set_key([a]), self.wd.problem_set_key([b]))
+
+    def test_problem_identity_is_kept(self):
+        key = self.wd.alert_key
+        for a, b in (("NIGHTLY BACKUP: last success 29h ago", "TRIAL LIFECYCLE: last success 29h ago"),
+                     ("NIGHTLY BACKUP: last success 29h ago", "NIGHTLY BACKUP: no successful run recorded"),
+                     ("B2 BACKUP hq.nexumair.com: newest object 30h old (limit 26h)",
+                      "B2 BACKUP sbl.nexumair.com: newest object 30h old (limit 26h)"),
+                     ("B2 BACKUP host-state: newest object 30h old (limit 26h)",
+                      "B2 BACKUP host-state: no objects found (or listing failed)"),
+                     ("DISK /: 90% used (limit 85%)", "DISK /mnt/tenant-files: 90% used (limit 85%)"),
+                     ("EMAIL QUEUE hq.nexumair.com: 3 unsent/error emails older than 1h",
+                      "EMAIL QUEUE sbl.nexumair.com: 3 unsent/error emails older than 1h"),
+                     ("SITE https://hq.nexumair.com: HTTP Error 502: Bad Gateway",
+                      "SITE https://hq.nexumair.com: HTTP Error 500: Internal Server Error"),
+                     ("BILLING EVENTS UNPROCESSED >45min on hq: BE-0001 (paid)",
+                      "BILLING EVENTS UNPROCESSED >45min on hq: BE-0002 (paid)")):
+            with self.subTest(a=a):
+                self.assertNotEqual(key(a), key(b))
+        for low, high in ((89, 90), (94, 95), (85, 99)):
+            with self.subTest(low=low, high=high):
+                self.assertNotEqual(key(f"DISK /: {low}% used (limit 85%)"), key(f"DISK /: {high}% used (limit 85%)"),
+                                    "a disk reading's severity band is identity (lead ruling R3)")
+        self.assertNotEqual(self.wd.problem_set_key(["DISK /: 90% used (limit 85%)"]),
+                            self.wd.problem_set_key(["DISK /: 90% used (limit 85%)", "SCHEDULER x: disabled"]))
+
+
+class TestAlertDedup(unittest.TestCase):
+    """WATCHDOG-DEDUP-01 end to end through main(): one mail per fault per ALERT_REMIND_H while only
+    its readings move, an immediate mail when the set changes, one all-clear when it resolves, and
+    no extra mail on the first run against a state file written by the deployed (v234) watchdog."""
+
+    HQ, SBL = TestMainOrchestration.HQ, TestMainOrchestration.SBL
+    setUpClass = TestMainOrchestration.__dict__["setUpClass"]
+    setUp = TestMainOrchestration.setUp
+    tearDown = TestMainOrchestration.tearDown
+    probe = TestMainOrchestration.probe
+    run_main = TestMainOrchestration.run_main
+
+    @staticmethod
+    def backup(hours):
+        def fresh(path, marker):
+            if path.endswith("nexum-backup.log") and hours is not None:
+                return False, f"last success {hours}h ago"
+            return True, "ok (1h ago)"
+        return fresh
+
+    @staticmethod
+    def disk(pct):
+        def command(args, **kw):
+            if args[0] == "df" and args[-1] == "/":
+                return types.SimpleNamespace(stdout=f"Use%\n {pct}%\n", stderr="", returncode=0)
+        return command
+
+    def saved_state(self):
+        with open(self.state_path) as fh:
+            return json.load(fh)
+
+    def age_last_alert(self, hours):
+        state = self.saved_state()
+        state["last_alert"] -= hours * 3600
+        return state
+
+    def quiet(self):
+        """State whose weekly heartbeat is not due (the tests must not depend on the weekday)."""
+        return {"last_heartbeat": time.time()}
+
+    def test_same_fault_with_growing_hours_mails_once_then_after_remind_interval(self):
+        self.run_main(fresh=self.backup(27), state=self.quiet())
+        self.assertEqual(len(self.emails), 1)
+        self.assertIn("1 problem(s)", self.emails[0][1])
+        self.assertIn("last success 27h ago", self.emails[0][2])  # the mail keeps the real reading
+        for hours in (28, 29, 33):
+            self.run_main(fresh=self.backup(hours))
+            self.assertEqual(self.emails, [], f"{hours}h: the same fault must not mail again")
+        self.run_main(fresh=self.backup(34), state=self.age_last_alert(self.wd.ALERT_REMIND_H))
+        self.assertEqual(len(self.emails), 1, "an unchanged fault re-mails every ALERT_REMIND_H")
+        self.assertIn("last success 34h ago", self.emails[0][2])
+
+    def test_b2_age_growing_on_every_target_stays_one_mail(self):
+        ages = iter((30, 31, 32))
+        for run in range(3):
+            age = next(ages)
+            problems, _, _, _ = self.run_main(b2_age=lambda tgt: age, state=self.quiet() if run == 0 else None)
+            self.assertTrue(all("newest object %dh old" % age in p for p in problems if p.startswith("B2")))
+            self.assertEqual(len(self.emails), 1 if run == 0 else 0, run)
+
+    def test_changed_problem_set_mails_at_once(self):
+        self.run_main(fresh=self.backup(27), state=self.quiet())
+        self.assertEqual(len(self.emails), 1)
+        self.run_main(fresh=self.backup(28), command_effect=self.disk(90))
+        self.assertEqual(len(self.emails), 1, "a new fault mails immediately")
+        self.assertIn("2 problem(s)", self.emails[0][1])
+        self.run_main(fresh=self.backup(29), command_effect=self.disk(91))
+        self.assertEqual(self.emails, [], "both faults unchanged apart from their readings")
+        self.run_main(fresh=self.backup(30))
+        self.assertEqual(len(self.emails), 1, "a shrinking set is a changed set")
+        body = self.emails[0][2]
+        self.assertIn("Resolved since the last alert", body)
+        self.assertIn("DISK /: 90% used", body)  # as it was alerted
+
+    def test_disk_escalation_to_a_higher_band_mails_at_once(self):
+        self.run_main(command_effect=self.disk(86), state=self.quiet())
+        self.assertEqual(len(self.emails), 1)
+        expected = ((88, 0), (92, 1), (93, 0), (94, 0), (97, 1), (99, 0))
+        for pct, mails in expected:
+            self.run_main(command_effect=self.disk(pct))
+            self.assertEqual(len(self.emails), mails, f"{pct}%")
+            if mails:
+                self.assertIn(f"DISK /: {pct}% used", self.emails[0][2])
+
+    def test_resolution_sends_exactly_one_all_clear(self):
+        self.run_main(fresh=self.backup(27), state=self.quiet())
+        self.assertEqual(len(self.emails), 1)
+        problems, _, _, saved = self.run_main()
+        self.assertEqual(problems, [])
+        self.assertEqual(len(self.emails), 1)
+        self.assertIn("all clear", self.emails[0][1])
+        self.assertIn("NIGHTLY BACKUP: last success 27h ago", self.emails[0][2])
+        self.assertNotIn("last_alert_sig", saved)
+        self.assertNotIn("alerted", saved)
+        self.run_main()
+        self.assertEqual(self.emails, [], "the all-clear is sent once")
+        self.run_main(fresh=self.backup(27))
+        self.assertEqual(len(self.emails), 1, "after an all-clear the same fault mails at once")
+
+    def test_unknown_or_deferred_run_keeps_the_alert_outstanding(self):
+        self.run_main(fresh=self.backup(27), state=self.quiet())
+        self.run_main(asset_read=lambda site: None if site == self.HQ else True)
+        self.assertEqual(self.emails, [], "an unknown observation is not a recovery")
+        self.run_main(reset=lambda n: "pid 7: bash reset")
+        self.assertEqual(self.emails, [], "a deferred check is not a recovery")
+        self.run_main()
+        self.assertEqual(len(self.emails), 1)
+        self.assertIn("all clear", self.emails[0][1])
+        self.assertIn("NIGHTLY BACKUP: last success 27h ago", self.emails[0][2])
+
+    def test_all_clear_stands_in_for_a_due_heartbeat(self):
+        self.run_main(fresh=self.backup(27), state={})
+        with patch.object(self.wd, "FORCE_HEARTBEAT", True):
+            _, _, _, saved = self.run_main()
+        self.assertEqual(len(self.emails), 1)
+        self.assertIn("all clear", self.emails[0][1])
+        self.assertIn("all green", self.emails[0][1])
+        self.assertGreater(saved["last_heartbeat"], 0)
+
+    def test_state_stays_readable_by_the_deployed_watchdog(self):
+        _, _, _, saved = self.run_main(fresh=self.backup(27), stopped=("nexum-db-1",), state=self.quiet())
+        raw = hashlib.sha256("\n".join(sorted(saved["last_problems"])).encode()).hexdigest()
+        self.assertEqual(saved["last_alert_sig"], raw, "rollback: v234 compares the raw signature")
+        self.assertEqual(saved["alerted"], {"sig": raw, "problems": saved["last_problems"]})
+
+    def deployed_state(self, problems, alert_age_h=1.0):
+        """A ~/.nexum-watchdog-state.json as the v234 watchdog leaves it after alerting `problems`."""
+        problems = sorted(problems)
+        return {"last_problems": problems, "last_alert": time.time() - alert_age_h * 3600,
+                "last_alert_sig": hashlib.sha256("\n".join(problems).encode()).hexdigest(),
+                "last_heartbeat": time.time(), "late_seen": [], "failed_units_seen": []}
+
+    def test_first_run_on_the_deployed_state_format_does_not_spam(self):
+        legacy = self.deployed_state(["NIGHTLY BACKUP: last success 29h ago"])
+        _, _, _, saved = self.run_main(fresh=self.backup(30), state=legacy)
+        self.assertEqual(self.emails, [], "29h -> 30h after the deploy is the same fault")
+        self.assertEqual((saved["last_alert"], saved["last_alert_sig"]), (legacy["last_alert"], legacy["last_alert_sig"]))
+        self.assertEqual(saved["alerted"], {"sig": legacy["last_alert_sig"], "problems": legacy["last_problems"]})
+        self.run_main(fresh=self.backup(31))
+        self.assertEqual(self.emails, [])
+        self.run_main(fresh=self.backup(36), state=self.age_last_alert(self.wd.ALERT_REMIND_H))
+        self.assertEqual(len(self.emails), 1)
+
+    def test_deployed_state_resolution_names_the_resolved_problem(self):
+        self.run_main(state=self.deployed_state(["NIGHTLY BACKUP: last success 29h ago"]))
+        self.assertEqual(len(self.emails), 1)
+        self.assertIn("all clear", self.emails[0][1])
+        self.assertIn("NIGHTLY BACKUP: last success 29h ago", self.emails[0][2])
+
+    def test_deployed_state_changed_set_or_remind_still_mails(self):
+        legacy = self.deployed_state(["NIGHTLY BACKUP: last success 29h ago"])
+        self.run_main(fresh=self.backup(30), command_effect=self.disk(90), state=legacy)
+        self.assertEqual(len(self.emails), 1)
+        self.run_main(fresh=self.backup(30), state=self.deployed_state(
+            ["NIGHTLY BACKUP: last success 29h ago"], alert_age_h=self.wd.ALERT_REMIND_H))
+        self.assertEqual(len(self.emails), 1)
+
+    def test_deployed_state_after_an_unknown_run_keeps_exact_text_dedupe(self):
+        # v234 empties last_problems on an unknown/deferred run but keeps last_alert_sig: the alerted set
+        # can't be recovered, so exact texts de-dupe as before and a moved reading mails once.
+        legacy = self.deployed_state(["CONTAINER nexum-db-1: not running"]) | {"last_problems": []}
+        self.run_main(stopped=("nexum-db-1",), state=legacy)
+        self.assertEqual(self.emails, [])
+        legacy = self.deployed_state(["NIGHTLY BACKUP: last success 29h ago"]) | {"last_problems": []}
+        self.run_main(fresh=self.backup(30), state=legacy)
+        self.assertEqual(len(self.emails), 1)
+        self.run_main(fresh=self.backup(31))
+        self.assertEqual(self.emails, [], "recorded from here on: the next reading is the same fault")
 
 
 class TestRunBudget(unittest.TestCase):

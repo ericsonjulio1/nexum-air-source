@@ -68,8 +68,10 @@ class TestStorageTransactions(unittest.TestCase):
 		self.tables = {"tabFile": prefix + "_file", "tabDrive File": prefix + "_drive"}
 		self.first = Connection(self.settings, self.tables)
 		self.second = Connection(self.settings, self.tables)
-		for table in self.tables.values():
-			self.first.sql(f"CREATE TABLE `{table}` (name VARCHAR(32) PRIMARY KEY, file_size BIGINT NOT NULL) ENGINE=InnoDB")
+		for source, table in self.tables.items():
+			# Drive File rows carry is_active (1 live, 0 trashed, -1 deleted forever)
+			extra = ", is_active INT NOT NULL DEFAULT 1" if source == "tabDrive File" else ""
+			self.first.sql(f"CREATE TABLE `{table}` (name VARCHAR(32) PRIMARY KEY, file_size BIGINT NOT NULL{extra}) ENGINE=InnoDB")
 		self.first.sql("INSERT INTO `tabFile` VALUES ('initial', 80)")
 		self.first.connection.commit()
 
@@ -122,12 +124,22 @@ class TestStorageTransactions(unittest.TestCase):
 
 	def test_rollback_frees_the_next_upload_and_drive_shares_the_total(self):
 		self.assertTrue(check_and_hold(self.first, 15, 100))
-		self.first.sql("INSERT INTO `tabDrive File` VALUES ('rolled-back', 15)")
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size) VALUES ('rolled-back', 15)")
 		self.first.finish(False)
 		self.assertTrue(check_and_hold(self.second, 15, 100))
-		self.second.sql("INSERT INTO `tabDrive File` VALUES ('drive', 15)")
+		self.second.sql("INSERT INTO `tabDrive File` (name, file_size) VALUES ('drive', 15)")
 		self.second.finish(True)
 		self.assertFalse(check_and_hold(self.first, 6, 100))
+
+	def test_drive_rows_deleted_forever_free_quota_at_once_trash_still_counts(self):
+		# v235 R2: drive 0.4.5 keeps "Delete forever" rows (is_active = -1) for 30 days
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size, is_active) VALUES ('gone', 15, -1)")
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size, is_active) VALUES ('trashed', 5, 0)")
+		self.first.finish(True)
+		self.assertTrue(check_and_hold(self.second, 15, 100))  # 80 + 5 trashed + 15 <= 100
+		self.second.finish(False)
+		self.assertFalse(check_and_hold(self.second, 16, 100))  # the trashed 5 still count
+		self.second.finish(False)
 
 	def test_connection_loss_releases_coordination(self):
 		self.assertTrue(check_and_hold(self.first, 15, 100))
