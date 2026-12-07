@@ -1,0 +1,17 @@
+{
+  "platform": "linux x86_64 (glibc<=2.36)",
+  "python": "3.14",
+  "wheels": {
+    "filelock": {
+      "filename": "filelock-4.3.3-py3-none-any.whl",
+      "requires_dist": [],
+      "requires_python": ">=3.11",
+      "sdist_present": true,
+      "sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+      "size": 245561,
+      "upload_time_iso_8601": "2026-12-04T18:20:47.249748Z",
+      "url": "https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl",
+      "version": "4.3.3"
+    }
+  }
+}
