@@ -29,11 +29,15 @@ the rest are GPLv3 or MIT. Historical manifests also include apps no longer inst
 
 ## Reproducing the running image
 
-Use the [v233 release recipe](build/releases/v16-prod-233/README.md). It moves CRM to
-16.5.1 and Payments to 16.0.2 on the exact v232 image, rebuilds all eleven bundled upstream
-applications from their pinned sources (no Python dependency changes), and ships the exact
-Dockerfile, the published source overlays and a `prepare.py` that downloads the pinned
-sources and verifies the prepared build context file by file. The
+Use the [v235 release recipe](build/releases/v16-prod-235/README.md). It updates the
+framework on the exact v234 image (Frappe 16.63.1, ERPNext 16.62.0, HRMS 16.60.2, CRM 16.7.0,
+Helpdesk 16.3.0, Drive 0.4.5), rebuilds all eleven bundled upstream applications from their
+pinned sources, adds the reviewed one-wheel Python dependency delta (filelock 4.3.3), and ships
+the exact Dockerfile, the published source overlays and a `prepare.py` that downloads the
+pinned sources and wheel and verifies the prepared build context file by file. The
+[v234 recipe](build/releases/v16-prod-234/README.md) (Frappe 16.62.0, live 3–7 December 2026)
+was published late, after v234 had been replaced. The
+[v233](build/releases/v16-prod-233/README.md),
 [v232](build/releases/v16-prod-232/README.md), [v231](build/releases/v16-prod-231/README.md),
 [v230](build/releases/v16-prod-230/README.md), [v229](build/releases/v16-prod-229/README.md),
 [v228](build/releases/v16-prod-228/README.md), [v227](build/releases/v16-prod-227/README.md),

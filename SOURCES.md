@@ -24,28 +24,80 @@ upstream commit we run, and our modifications.
   **<https://github.com/ericsonjulio1/nexum-air-source>** (also available at no charge
   by emailing **hello@nexumair.com**; offer page: <https://nexumair.com/source.html>).
 
-## v233 applications, licenses, and pinned commits
+## v235 applications, licenses, and pinned commits
 
 | App | License | Upstream | Version | Pinned commit |
 |-----|---------|----------|---------|---------------|
-| frappe (framework) | MIT | https://github.com/frappe/frappe | 16.61.0 | `8b19f8c8e334` |
-| erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.61.0 | `d770a3a62e21` |
-| hrms | GPLv3 | https://github.com/frappe/hrms | 16.60.1 | `c1a2f8a0b0ef` |
+| frappe (framework) | MIT | https://github.com/frappe/frappe | 16.63.1 | `042b58972f7c` |
+| erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.62.0 | `76df2a3f0770` |
+| hrms | GPLv3 | https://github.com/frappe/hrms | 16.60.2 | `81ab63c79fcb` |
 | payments | MIT | https://github.com/frappe/payments | 16.0.2 | `b51f7a9887e1` |
 | **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | 1.6.5 (develop) | `70e40eae9d4c` |
 | **insights** | **AGPLv3** | https://github.com/frappe/insights | 3.51.0 | `4684507f5dcb` |
-| **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.2.2 | `68d00645de26` |
-| **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.5.1 | `111a788146d7` |
+| **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.3.0 | `937f42f453c5` |
+| **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.7.0 | `8daa5cab2363` |
 | **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.41 | `43afa2b058fd` |
-| **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.4 | `7ed084bc6f1a` |
+| **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.5 | `e45c9aae2b48` |
 | **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `99c0c3b2cbd7` |
-| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `3e2e5fbfb90f` |
+| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `7e3d7f887100` |
+
+v16-prod-234 (3–7 December 2026) ran Frappe 16.62.0 (`3a3434b95006`) with every
+other pin as in v233: ERPNext 16.61.0 (`d770a3a62e21`), HRMS 16.60.1 (`c1a2f8a0b0ef`),
+Helpdesk 16.2.2 (`68d00645de26`), CRM 16.5.1 (`111a788146d7`), Drive 0.4.4
+(`7ed084bc6f1a`) and my_branding `3e2e5fbfb90f`; its recipe holds the exact pins.
 
 \* `my_branding` files are MIT-licensed, but because the application links to and
 modifies AGPLv3 apps at runtime, the deployed combination is governed by AGPLv3
 and `my_branding`'s source is offered accordingly.
 
-## Current production release: v16-prod-233
+## Current production release: v16-prod-235
+
+Deployed and verified on 7 December 2026 (Pacific/Port_Moresby, 20:31; 10:31 UTC).
+The [v235 recipe](build/releases/v16-prod-235/README.md) updates the framework on the exact
+v234 image: Frappe 16.63.1, ERPNext 16.62.0, HRMS 16.60.2, CRM 16.7.0, Helpdesk 16.3.0 and
+Drive 0.4.5. Insights 3.51.0, Gameplan 0.1.41, Payments 16.0.2 and the Print Designer and
+Telephony development heads keep their v234 pins and are re-extracted and re-verified unchanged
+(pinned commits in the table above). As in v231 to v234, every bundled upstream application is
+rebuilt from its pinned source; none is retained from the base image.
+
+Exactly one of the 267 pinned PyPI distributions moves: filelock 4.2.4 → 4.3.3. OSV published
+30 advisories against filelock 4.2.4 on 4 December 2026 and none against 4.3.3; our Frappe
+`pyproject.toml` overlay states `filelock~=4.3.3` over upstream's `~=4.2.4` (modification 17
+below), and the wheel is installed offline from a hash-verified public wheel. Nothing is added
+or removed; everything else in the dependency set is byte-identical to v234.
+
+The recipe guards 54 files with upstream and patched SHA-256 (38 changed, 16 verify-only
+guards). Compared with v234, 42 are unchanged byte for byte, 12 were rebased onto the new
+upstream bytes or re-hashed (modifications 17 and 18 below) and 1 is retired: Frappe 16.63.1
+carries the Studio `webserver_port` default itself, so modification 13 is no longer applied.
+None is new.
+
+Branding is `7e3d7f887100` (v234's `3e2e5fbfb90f` plus: ERPNext 16.62's desk sidebar banners
+never become an external frappe.io promotion, CRM's dropdown items are normalised after every
+migrate, and Drive files deleted forever stop counting against the storage quota at once);
+private EAM is `df2478c88b79` (a test-only change). The build context still leaves out
+`my_branding`'s `docs/` and `ops/` directories, which the image never reads. The image is a
+single flat layer, proven identical in filesystem and configuration to the stacked build it was
+flattened from.
+
+## Previous release: v16-prod-234 (offer published late)
+
+Deployed and verified on 4 December 2026 (Pacific/Port_Moresby, 01:59; 3 December 15:59 UTC);
+replaced by v16-prod-235 on 7 December 2026. **Its source offer was published late, on
+7 December 2026, after v234 had been replaced:** while v234 ran, this mirror and the offer page
+still named v233. The [v234 recipe](build/releases/v16-prod-234/README.md) is the exact recipe
+that built it.
+
+v234 updates Frappe from 16.61.0 to 16.62.0 on the exact v233 image; every other upstream pin
+is v233's. No Python dependency changes: Frappe 16.62.0 asks for `sqlglot~=30.16.0`, and our
+Frappe `pyproject.toml` overlay states `sqlglot~=30.22.0`, the version the lock already holds
+and Insights 3.51.0 requires (modification 17 below). The recipe guards 55 files (39 changed,
+16 verify-only guards). Compared with v233, 41 are unchanged, 13 were rebased onto Frappe
+16.62.0 or re-hashed (modification 18 below) and 1 is new: Flow's `is_enabled()` reads False
+unless a site sets `enable_flow` (modification 16 below). Branding is `3e2e5fbfb90f`,
+unchanged; private EAM is `001c78817793` (a test-only change on top of v233's `979506ab0494`).
+
+## Previous release: v16-prod-233
 
 Deployed and verified on 2 December 2026 (Pacific/Port_Moresby, 11:00; 01:00 UTC).
 The [v233 recipe](build/releases/v16-prod-233/README.md) is a small release on the exact v232
@@ -55,7 +107,7 @@ guest submission now goes through Frappe's own Web Form `accept`, with its reque
 and validation checks, and the payment is validated on the server). Frappe 16.61.0, ERPNext
 16.61.0, HRMS 16.60.1, Helpdesk 16.2.2, Insights 3.51.0, Gameplan 0.1.41, Drive 0.4.4 and the
 Print Designer and Telephony development heads keep their v232 pins and are re-extracted and
-re-verified unchanged (pinned commits in the table above). As in v231 and v232, every bundled
+re-verified unchanged (pinned commits in the v233 recipe manifest). As in v231 and v232, every bundled
 upstream application is rebuilt from its pinned source; none is retained from the base image.
 
 No Python dependency changes: the 267 pinned PyPI distributions and their lock are
@@ -79,7 +131,7 @@ The [v232 recipe](build/releases/v16-prod-232/README.md) updates the framework o
 v231 image: Frappe 16.61.0, ERPNext 16.61.0, HRMS 16.60.1, CRM 16.5.0, Helpdesk 16.2.2,
 Insights 3.51.0 and Gameplan 0.1.41. Payments 16.0.1, the Print Designer and Telephony
 development heads and Drive 0.4.4 keep their v231 pins and are re-extracted and re-verified
-unchanged (pinned commits in the table above). As in v231, every bundled upstream application
+unchanged (pinned commits in the v232 recipe manifest). As in v231, every bundled upstream application
 is rebuilt from its pinned source; none is retained from the base image.
 
 Exactly one of the 267 pinned PyPI distributions moves: plutoprint 0.22.0 → 0.23.0, which
@@ -114,7 +166,7 @@ The [v231 recipe](build/releases/v16-prod-231/README.md) updates the framework o
 v230 image and replaces every bundled upstream application with its pinned upstream source:
 Frappe 16.60.2, ERPNext 16.60.0, HRMS 16.60.0, CRM 16.3.0, Helpdesk 16.2.1, Insights 3.50.3,
 Payments 16.0.1, Gameplan 0.1.36 and the Print Designer and Telephony development heads; Drive
-stays at 0.4.4, re-extracted and re-verified unchanged (pinned commits in the table above).
+stays at 0.4.4, re-extracted and re-verified unchanged (pinned commits in the v231 recipe manifest).
 Insights, Gameplan, Payments, Print Designer and Telephony had kept their v225 sources inside
 the base image until v230; no application is retained from the base image any more.
 
@@ -415,10 +467,14 @@ Its private repository is not copied into this public mirror.
 ## Modifications we make to bundled apps
 
 Items 1–8 describe modifications already present as of v227; each release recipe above
-identifies the retained and superseded patches. The current v233 recipe lists all 54 guarded
+identifies the retained and superseded patches. The current v235 recipe lists all 54 guarded
 files with upstream and patched SHA-256 in
-`build/releases/v16-prod-233/context/v233-tools/source-overlays.json`, and its README describes
-each one (53 unchanged from v232, 1 new). The v232 recipe
+`build/releases/v16-prod-235/context/v235-tools/source-overlays.json`, and its README describes
+each one (42 unchanged from v234, 12 rebased or rewritten, 1 retired). The v234 recipe
+(`build/releases/v16-prod-234/context/v234-tools/source-overlays.json`) holds the 55 files that
+v234 applied (41 unchanged from v233, 13 rebased or rewritten, 1 new). The v233 recipe
+(`build/releases/v16-prod-233/context/v233-tools/source-overlays.json`) holds the 54 files that
+v233 applied (53 unchanged from v232, 1 new). The v232 recipe
 (`build/releases/v16-prod-232/context/v232-tools/source-overlays.json`) holds the 53 files that
 v232 applied (36 unchanged from v231, 12 rebased or rewritten, 5 new, 1 retired). The v231 recipe
 (`build/releases/v16-prod-231/context/v231-tools/source-overlays.json`) holds the 49 files that
@@ -488,6 +544,7 @@ the 49 files that v229 and v230 applied.
     portal still render. Added in v16-prod-231. v16-prod-232 adds an eighth overlay,
     `frappe/flow/api/guest.py`: Frappe 16.61's guest Flow chat API (`start`, `send`,
     `entries`, `can_stream`) refuses every call unless the site sets `enable_flow`.
+    v16-prod-234 adds a ninth, `frappe/flow/lib/model.py` (modification 16).
 12. **frappe** (MIT) — `frappe/app.py`: a site in maintenance mode answers every request with
     "Session Stopped" (HTTP 503) unless it explicitly sets `allow_reads_during_maintenance`.
     Frappe 16.61 changed that default to allow reads; we keep the earlier behaviour, which
@@ -496,7 +553,8 @@ the 49 files that v229 and v230 applied.
     `get_vite_dev_server_port` treats a missing `webserver_port` as bench's default 8000 (the
     same line as upstream develop commit `a123a441`, not yet released on version-16).
     Production benches set no `webserver_port`, so Studio app pages such as Helpdesk's `/help`
-    portal failed with a server error. Added in v16-prod-232.
+    portal failed with a server error. Added in v16-prod-232. *Retired in v16-prod-235:*
+    Frappe 16.63.1 contains the same line, so the file runs unmodified.
 14. **drive** (AGPLv3) — `drive/install.py`: `after_install` creates Drive's full-text title
     index through `frappe.db.sql_ddl` (which commits first) instead of a bare `ALTER TABLE`.
     Frappe 16.61 runs `after_install` before its install commit, so the bare DDL raised
@@ -508,7 +566,47 @@ the 49 files that v229 and v230 applied.
     standard dashboards and workbooks, so CRM's dashboard showed the initial "F" (from "Frappe
     CRM") instead of the CRM logo. Three lines are added (a comment and the assignment); the
     apps screen and Frappe's app listings read `add_to_apps_screen`'s logo first and are
-    unaffected. Added in v16-prod-233.
+    unaffected. Added in v16-prod-233; rebased onto CRM 16.7.0 in v16-prod-235 (upstream's new
+    `setup_wizard_auto_complete` is kept; our three lines are unchanged).
+16. **frappe** (MIT) — `frappe/flow/lib/model.py`: Flow's `is_enabled()` returns False unless the
+    site sets `enable_flow`. Without it, the desk boot's `flow_enabled`, the
+    `frappe.flow.api.is_enabled` API and CRM 16.5's "Ask Flow" (which calls
+    `frappe.flow.is_enabled`) could treat Flow as available on sites that never opted in. Part
+    of the Flow opt-in (modification 11, now nine overlays). Added in v16-prod-234.
+17. **frappe** (MIT) — `pyproject.toml` dependency pins. Our version keeps upstream's file and
+    changes only these requirement lines: the exact pins `GitPython==3.2.1` and
+    `Pillow==13.0.0` (upstream: `~=`); in v16-prod-234, `sqlglot~=30.22.0` instead of upstream's
+    `~=30.16.0` (the version the lock holds and Insights 3.51.0 requires; Frappe 16.63.1 states
+    `~=30.22.0` itself, so v16-prod-235 no longer changes that line); and from v16-prod-235,
+    `filelock~=4.3.3` instead of upstream's `~=4.2.4` (OSV lists 30 advisories against filelock
+    4.2.4 and none against 4.3.3). Changed in v16-prod-234 and v16-prod-235.
+18. **Rebased overlays, behaviour unchanged** (v16-prod-234 and v16-prod-235) — when upstream
+    changes a file we modify, our version is rebased onto the new upstream bytes (a clean
+    three-way merge unless noted) and the recipe records both SHA-256 values; verify-only
+    guards are re-reviewed and re-hashed. Since v233:
+    - **v16-prod-234, Frappe 16.62.0:** `frappe/app.py` (12), `frappe/cache_manager.py` (6),
+      `frappe/client.py` (7; GHSA-2c6h-wv85-fxvj is still not fixed upstream),
+      `frappe/core/doctype/system_settings/system_settings.json` and `frappe/patches.txt` (MCP
+      stays off by default and after migration), `frappe/flow/knowledge/ingest.py` and
+      `frappe/www/studio.py` (11), and, rebased by hand, `frappe/flow/launcher.py` (11: our
+      `enable_flow` guard stays first, before upstream's new `is_enabled()`/`can_connect()`
+      check), `frappe/desk/doctype/sidebar/sidebar.py` (rebased by hand: upstream's new
+      case-insensitive Module Def check kept, our code-only-module clause re-applied as its own
+      early return), `frappe/utils/print_format.py` (bulk-PDF option checks),
+      `frappe/website/doctype/web_form/web_form.py` (authorized Web Form attachments) and
+      `pyproject.toml` (17); the verify-only guard `frappe/integrations/oauth2.py` re-hashed
+      (upstream changed it only for MCP; the security markers hold).
+    - **v16-prod-235, Frappe 16.63.1:** `frappe/client.py` (7; still not fixed upstream),
+      `frappe/desk/doctype/sidebar/sidebar.py`, `frappe/patches.txt`,
+      `frappe/public/js/frappe/widgets/chart_widget.js` (a replaced or empty-state chart is
+      released), `frappe/utils/print_format.py`, `frappe/utils/user.py` (11),
+      `frappe/website/doctype/web_form/web_form.py` and `pyproject.toml` (17).
+    - **v16-prod-235, CRM 16.7.0:** `crm/hooks.py` (15).
+    - **v16-prod-235, ERPNext 16.62.0:** the verify-only security guards
+      `assets/doctype/asset_capitalization/asset_capitalization.py`,
+      `buying/doctype/request_for_quotation/request_for_quotation.py` and
+      `stock/get_item_details.py` re-hashed after review (upstream's changes skip no check and
+      read no new document; two of them add a company or portal-user check).
 
 Earlier modifications that are now part of the pinned upstream versions (the patch
 scripts in `patches/` detect this and change nothing): the erpnext Growth-view fix for
@@ -517,16 +615,17 @@ and the other 2026-08-22 frappe/erpnext security backports.
 
 ## Reproducing the build
 
-The current release is v16-prod-233. Its recipe, `build/releases/v16-prod-233/manifest.json`,
-pins the exact v232 base, all eleven upstream archives, the branding runtime commit and the
-private EAM commit; v233 changes no Python dependency, so it pins no wheel (v232's recipe holds
-the last wheel delta, plutoprint 0.23.0). `context/Dockerfile` is the exact file that built the
-deployed image, and `flatten.Dockerfile` the step that flattened it. Its `prepare.py` downloads
-the pinned upstream sources from GitHub, applies the published overlays and verifies every file
-and permission of the build context against `context-files.json`. Run from a clean copy of this
-repository with fresh downloads, it reproduced the context that built the deployed image byte
-for byte and mode for mode. The base's dependency locks and system layers come from the v225
-recipe (`build/releases/v16-prod-225/`) through the v226–v232 recipes: both Python interpreters use
+The current release is v16-prod-235. Its recipe, `build/releases/v16-prod-235/manifest.json`,
+pins the exact v234 base, all eleven upstream archives, the one delta wheel (filelock 4.3.3:
+URL, size and SHA-256), the branding runtime commit and the private EAM commit.
+`context/Dockerfile` is the exact file that built the deployed image, and `flatten.Dockerfile`
+the step that flattened it. Its `prepare.py` downloads the pinned upstream sources from GitHub
+and the wheel from PyPI, applies the published overlays and verifies every file and permission
+of the build context against `context-files.json`. Run from a clean copy of this repository with
+fresh downloads, it reproduced the context that built the deployed image byte for byte and mode
+for mode; so did the v234 recipe's `prepare.py` for the v234 image. The base's dependency locks
+and system layers come from the v225 recipe (`build/releases/v16-prod-225/`) through the
+v226–v234 recipes: both Python interpreters use
 hashed package locks and complete installed-file inventories; intermediate layers are not
 claimed to be byte-for-byte reproducible.
 
@@ -534,4 +633,4 @@ A public reader cannot rebuild the private EAM layer without repository access.
 The branding runtime and package metadata are published in this mirror. Follow
 the inherited v224 and earlier manifests for the retained base's provenance.
 Historical `build/Containerfile`, `saas/image/Containerfile` and old patchers alone
-do not reproduce v233; the v233 release capsule is the canonical recipe.
+do not reproduce v235; the v235 release capsule is the canonical recipe.
