@@ -29,12 +29,14 @@ the rest are GPLv3 or MIT. Historical manifests also include apps no longer inst
 
 ## Reproducing the running image
 
-Use the [v235 release recipe](build/releases/v16-prod-235/README.md). It updates the
-framework on the exact v234 image (Frappe 16.63.1, ERPNext 16.62.0, HRMS 16.60.2, CRM 16.7.0,
-Helpdesk 16.3.0, Drive 0.4.5), rebuilds all eleven bundled upstream applications from their
-pinned sources, adds the reviewed one-wheel Python dependency delta (filelock 4.3.3), and ships
-the exact Dockerfile, the published source overlays and a `prepare.py` that downloads the
-pinned sources and wheel and verifies the prepared build context file by file. The
+Use the [v236 release recipe](build/releases/v16-prod-236/README.md). It updates Frappe to
+16.63.2 and Gameplan to 0.1.52 on the exact v235 image, rebuilds all eleven bundled upstream
+applications from their pinned sources, changes no Python dependency, and ships the exact
+Dockerfile, the published source overlays (all unchanged from v235) and a `prepare.py` that
+downloads the pinned sources and verifies the prepared build context file by file. The
+[v235 recipe](build/releases/v16-prod-235/README.md) (Frappe 16.63.1, ERPNext 16.62.0, HRMS
+16.60.2, CRM 16.7.0, Helpdesk 16.3.0, Drive 0.4.5 and the filelock 4.3.3 wheel; live 7–9
+December 2026) describes that base. The
 [v234 recipe](build/releases/v16-prod-234/README.md) (Frappe 16.62.0, live 3–7 December 2026)
 was published late, after v234 had been replaced. The
 [v233](build/releases/v16-prod-233/README.md),
@@ -42,7 +44,7 @@ was published late, after v234 had been replaced. The
 [v230](build/releases/v16-prod-230/README.md), [v229](build/releases/v16-prod-229/README.md),
 [v228](build/releases/v16-prod-228/README.md), [v227](build/releases/v16-prod-227/README.md),
 [v226](build/releases/v16-prod-226/README.md) and [v225](build/releases/v16-prod-225/README.md)
-recipes describe that base; the v225 recipe pins the v224 base, the system layers, retained
+recipes describe the earlier chain; the v225 recipe pins the v224 base, the system layers, retained
 patches and frontend dependency locks. Both the application and Bench maintenance Python
 environments have hashed package locks and complete installed-file inventories. Historical
 `build/Containerfile` tooling alone does not reproduce the current service. Private EAM

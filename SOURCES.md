@@ -24,11 +24,11 @@ upstream commit we run, and our modifications.
   **<https://github.com/ericsonjulio1/nexum-air-source>** (also available at no charge
   by emailing **hello@nexumair.com**; offer page: <https://nexumair.com/source.html>).
 
-## v235 applications, licenses, and pinned commits
+## v236 applications, licenses, and pinned commits
 
 | App | License | Upstream | Version | Pinned commit |
 |-----|---------|----------|---------|---------------|
-| frappe (framework) | MIT | https://github.com/frappe/frappe | 16.63.1 | `042b58972f7c` |
+| frappe (framework) | MIT | https://github.com/frappe/frappe | 16.63.2 | `691443faab06` |
 | erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.62.0 | `76df2a3f0770` |
 | hrms | GPLv3 | https://github.com/frappe/hrms | 16.60.2 | `81ab63c79fcb` |
 | payments | MIT | https://github.com/frappe/payments | 16.0.2 | `b51f7a9887e1` |
@@ -36,29 +36,59 @@ upstream commit we run, and our modifications.
 | **insights** | **AGPLv3** | https://github.com/frappe/insights | 3.51.0 | `4684507f5dcb` |
 | **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.3.0 | `937f42f453c5` |
 | **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.7.0 | `8daa5cab2363` |
-| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.41 | `43afa2b058fd` |
+| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.52 | `49bb812a6525` |
 | **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.5 | `e45c9aae2b48` |
 | **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `99c0c3b2cbd7` |
-| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `7e3d7f887100` |
+| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `9790913b0fe8` |
 
+v16-prod-235 (7–9 December 2026) ran Frappe 16.63.1 (`042b58972f7c`), Gameplan 0.1.41
+(`43afa2b058fd`) and my_branding `7e3d7f887100`, with every other pin as above.
 v16-prod-234 (3–7 December 2026) ran Frappe 16.62.0 (`3a3434b95006`) with every
 other pin as in v233: ERPNext 16.61.0 (`d770a3a62e21`), HRMS 16.60.1 (`c1a2f8a0b0ef`),
 Helpdesk 16.2.2 (`68d00645de26`), CRM 16.5.1 (`111a788146d7`), Drive 0.4.4
-(`7ed084bc6f1a`) and my_branding `3e2e5fbfb90f`; its recipe holds the exact pins.
+(`7ed084bc6f1a`) and my_branding `3e2e5fbfb90f`. Each recipe holds its exact pins.
 
 \* `my_branding` files are MIT-licensed, but because the application links to and
 modifies AGPLv3 apps at runtime, the deployed combination is governed by AGPLv3
 and `my_branding`'s source is offered accordingly.
 
-## Current production release: v16-prod-235
+## Current production release: v16-prod-236
 
-Deployed and verified on 7 December 2026 (Pacific/Port_Moresby, 20:31; 10:31 UTC).
+Deployed and verified on 9 December 2026 (Pacific/Port_Moresby, 17:38; 07:38 UTC).
+The [v236 recipe](build/releases/v16-prod-236/README.md) updates two upstream applications on
+the exact v235 image: Frappe 16.63.2 (only its asset build tooling and version change; its
+`pyproject.toml`, hooks and patches are 16.63.1's) and Gameplan 0.1.52. ERPNext 16.62.0, HRMS
+16.60.2, CRM 16.7.0, Helpdesk 16.3.0, Drive 0.4.5, Insights 3.51.0, Payments 16.0.2 and the
+Print Designer and Telephony development heads keep their v235 pins and are re-extracted and
+re-verified unchanged (pinned commits in the table above). As in v231 to v235, every bundled
+upstream application is rebuilt from its pinned source; none is retained from the base image.
+
+No Python dependency changes: the 267 pinned PyPI distributions and their lock are
+byte-identical to v235 (filelock 4.3.3 included), and the build installs no wheel.
+
+The recipe guards 54 files with upstream and patched SHA-256 (38 changed, 16 verify-only
+guards), all 54 unchanged byte for byte from v235: no overlay row is new, rewritten or retired,
+so the modifications of bundled applications listed below are v235's. None of the 26 Frappe rows
+touches a file Frappe 16.63.2 changed, and Gameplan has no overlay row.
+
+Branding is `9790913b0fe8` (v235's `7e3d7f887100` plus two runtime changes that concern AGPLv3
+applications, modifications 19 and 20 below: storage quota counts only Drive's file rows, and
+the frontend apps' app-name metadata reads the Nexum Air app name); the branding runtime package
+at the top of this mirror is that commit (sync `7d6d7fb`). Private EAM is `df2478c88b79`,
+unchanged. The build context still leaves out `my_branding`'s `docs/` and `ops/` directories,
+which the image never reads. The image is a single flat layer, proven identical in filesystem
+and configuration to the stacked build it was flattened from.
+
+## Previous release: v16-prod-235
+
+Deployed and verified on 7 December 2026 (Pacific/Port_Moresby, 20:31; 10:31 UTC); replaced
+by v16-prod-236 on 9 December 2026.
 The [v235 recipe](build/releases/v16-prod-235/README.md) updates the framework on the exact
 v234 image: Frappe 16.63.1, ERPNext 16.62.0, HRMS 16.60.2, CRM 16.7.0, Helpdesk 16.3.0 and
 Drive 0.4.5. Insights 3.51.0, Gameplan 0.1.41, Payments 16.0.2 and the Print Designer and
 Telephony development heads keep their v234 pins and are re-extracted and re-verified unchanged
-(pinned commits in the table above). As in v231 to v234, every bundled upstream application is
-rebuilt from its pinned source; none is retained from the base image.
+(pinned commits in the v235 recipe manifest). As in v231 to v234, every bundled upstream
+application is rebuilt from its pinned source; none is retained from the base image.
 
 Exactly one of the 267 pinned PyPI distributions moves: filelock 4.2.4 → 4.3.3. OSV published
 30 advisories against filelock 4.2.4 on 4 December 2026 and none against 4.3.3; our Frappe
@@ -467,10 +497,12 @@ Its private repository is not copied into this public mirror.
 ## Modifications we make to bundled apps
 
 Items 1–8 describe modifications already present as of v227; each release recipe above
-identifies the retained and superseded patches. The current v235 recipe lists all 54 guarded
+identifies the retained and superseded patches. The current v236 recipe lists all 54 guarded
 files with upstream and patched SHA-256 in
-`build/releases/v16-prod-235/context/v235-tools/source-overlays.json`, and its README describes
-each one (42 unchanged from v234, 12 rebased or rewritten, 1 retired). The v234 recipe
+`build/releases/v16-prod-236/context/v236-tools/source-overlays.json`, and its README describes
+each one (all 54 unchanged from v235). The v235 recipe
+(`build/releases/v16-prod-235/context/v235-tools/source-overlays.json`) holds the same 54 files
+(42 unchanged from v234, 12 rebased or rewritten, 1 retired). The v234 recipe
 (`build/releases/v16-prod-234/context/v234-tools/source-overlays.json`) holds the 55 files that
 v234 applied (41 unchanged from v233, 13 rebased or rewritten, 1 new). The v233 recipe
 (`build/releases/v16-prod-233/context/v233-tools/source-overlays.json`) holds the 54 files that
@@ -608,6 +640,26 @@ the 49 files that v229 and v230 applied.
       `stock/get_item_details.py` re-hashed after review (upstream's changes skip no check and
       read no new document; two of them add a company or portal-user check).
 
+    v16-prod-236 rebases nothing: Frappe 16.63.2 changes no file we modify, and every overlay
+    row is v235's byte for byte.
+19. **Branding / Drive storage quota counts file rows only** — `my_branding`'s storage quota
+    (`my_branding/storage_quota.py`, used by the upload check and by the displayed usage in
+    `my_branding/storage.py`) reads Drive's (AGPLv3) `Drive File` table. Drive 0.4.5 also keeps
+    a running total of everything under a folder in the folder row's own `file_size`, so summing
+    every row counted a file once more for each folder above it (a 1 MiB file in Home counted
+    2 MiB). The query now counts file rows only (`is_group = 0`); trashed files still count and
+    files deleted forever still do not. Drive itself is not modified. Added in v16-prod-236.
+20. **Branding / SPA app-name metadata** — `my_branding`'s SPA response hook
+    (`spa_brand.inject_brand_assets`, modification 2), which rewrote only the served HTML's
+    `<title>`, now also rewrites the app-name `<meta>` tags in its `<head>` on every branded
+    frappe-ui SPA (the apps in `brand_config.spa_brand()`, as in modification 9):
+    `apple-mobile-web-app-title`, `application-name` and `og:site_name` are set to the app's
+    Nexum Air name (the same as the tab title), only the native "Frappe X" in `og:title` and
+    `twitter:title` is replaced (a shared Drive file keeps its own title), and an
+    `apple-mobile-web-app-title` is added where the app ships none. So an iOS home-screen icon or
+    a link preview no longer reads "Frappe CRM" or "Frappe Drive". No business logic of the AGPL
+    apps is changed. Added in v16-prod-236.
+
 Earlier modifications that are now part of the pinned upstream versions (the patch
 scripts in `patches/` detect this and change nothing): the erpnext Growth-view fix for
 columnar financial reports, the frappe Package Import TarSlip fix (GHSA-58w2-4cjg-hvp6),
@@ -615,17 +667,18 @@ and the other 2026-08-22 frappe/erpnext security backports.
 
 ## Reproducing the build
 
-The current release is v16-prod-235. Its recipe, `build/releases/v16-prod-235/manifest.json`,
-pins the exact v234 base, all eleven upstream archives, the one delta wheel (filelock 4.3.3:
-URL, size and SHA-256), the branding runtime commit and the private EAM commit.
-`context/Dockerfile` is the exact file that built the deployed image, and `flatten.Dockerfile`
-the step that flattened it. Its `prepare.py` downloads the pinned upstream sources from GitHub
-and the wheel from PyPI, applies the published overlays and verifies every file and permission
-of the build context against `context-files.json`. Run from a clean copy of this repository with
-fresh downloads, it reproduced the context that built the deployed image byte for byte and mode
-for mode; so did the v234 recipe's `prepare.py` for the v234 image. The base's dependency locks
-and system layers come from the v225 recipe (`build/releases/v16-prod-225/`) through the
-v226–v234 recipes: both Python interpreters use
+The current release is v16-prod-236. Its recipe, `build/releases/v16-prod-236/manifest.json`,
+pins the exact v235 base, all eleven upstream archives, the branding runtime commit and the
+private EAM commit; it pins no wheel (the v235 lock is unchanged). `context/Dockerfile` is the
+exact file that built the deployed image, and `flatten.Dockerfile` the step that flattened it.
+Its `prepare.py` downloads the pinned upstream sources from GitHub, applies the published
+overlays and verifies every file and permission of the build context against
+`context-files.json`. Run from a clean copy of this repository with fresh downloads, it
+reproduced the context that built the deployed image byte for byte and mode for mode; so did the
+v235 and v234 recipes' `prepare.py` for their images (the v235 one also fetches the filelock
+4.3.3 wheel from PyPI by URL, size and SHA-256). The base's dependency locks and system layers
+come from the v225 recipe (`build/releases/v16-prod-225/`) through the v226–v235 recipes: both
+Python interpreters use
 hashed package locks and complete installed-file inventories; intermediate layers are not
 claimed to be byte-for-byte reproducible.
 
@@ -633,4 +686,4 @@ A public reader cannot rebuild the private EAM layer without repository access.
 The branding runtime and package metadata are published in this mirror. Follow
 the inherited v224 and earlier manifests for the retained base's provenance.
 Historical `build/Containerfile`, `saas/image/Containerfile` and old patchers alone
-do not reproduce v235; the v235 release capsule is the canonical recipe.
+do not reproduce v236; the v236 release capsule is the canonical recipe.
