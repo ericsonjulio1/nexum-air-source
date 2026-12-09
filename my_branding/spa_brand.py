@@ -1,5 +1,6 @@
 import json
 import re
+from html import escape as html_escape
 
 import frappe
 
@@ -77,6 +78,59 @@ def inject_pulse_guard(html):
 	return html[: head.end()] + tag + html[head.end():]
 
 
+# App-name <meta> tags (v236). The tab title alone is not the app's name everywhere:
+# iOS "Add to Home Screen" names the icon from apple-mobile-web-app-title (crm 16.7 /
+# helpdesk 16.3 / hrms ship "Frappe X" there), and link previews read og:/twitter: tags
+# (drive renders og:title/twitter:title = "Frappe Drive"). Only <head> is touched.
+#   _NAME_METAS  : the content IS the app's name -> set to the brand name.
+#   _TITLE_METAS : the content may be a page/file title -> swap only the native "Frappe X".
+# Every branded SPA gets an apple-mobile-web-app-title (gameplan/insights/drive ship none,
+# so iOS would fall back to a manifest or page title we do not control).
+# Not reachable here: the web-app manifests (name/short_name) are static files under
+# /assets (nginx), never this after_request path.
+_NAME_METAS = frozenset({"apple-mobile-web-app-title", "application-name", "og:site_name"})
+_TITLE_METAS = frozenset({"og:title", "twitter:title"})
+_META_RE = re.compile(r"<meta\b[^>]*>", re.I)
+_META_KEY_RE = re.compile(r"""\b(?:name|property)\s*=\s*(["'])(.*?)\1""", re.I | re.S)
+_META_CONTENT_RE = re.compile(r"""(\bcontent\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
+
+
+def rewrite_app_meta(html, cfg):
+	"""Return `html` with the <head> app-name metas branded for `cfg` (idempotent)."""
+	head = _HEAD_OPEN_RE.search(html)
+	if not head:
+		return html
+	end = html.find("</head>", head.end())
+	if end == -1:
+		return html
+	name = html_escape(cfg["name"], quote=True)
+	old = cfg.get("old")
+	seen = set()
+
+	def sub(m):
+		tag = m.group(0)
+		key = _META_KEY_RE.search(tag)
+		key = key.group(2).strip().lower() if key else ""
+		seen.add(key)
+		if key in _NAME_METAS:
+			new = name
+		elif key in _TITLE_METAS and old:
+			new = None
+		else:
+			return tag
+
+		def content(c):
+			value = new if new is not None else c.group(3).replace(old, name)
+			return c.group(1) + c.group(2) + value + c.group(2)
+
+		return _META_CONTENT_RE.sub(content, tag, count=1)
+
+	scope = _META_RE.sub(sub, html[head.end():end])
+	if "apple-mobile-web-app-title" not in seen:
+		scope += '<meta name="apple-mobile-web-app-title" content="%s">' % name
+	return html[: head.end()] + scope + html[end:]
+
+
 def _match(path):
 	for prefix, cfg in SPA_BRAND.items():
 		if path == prefix or path.startswith(prefix + "/"):
@@ -113,6 +167,10 @@ def inject_brand_assets(response, request):
 		# branded across client-side route changes)
 		html = _TITLE_RE.sub("<title>%s</title>" % cfg["name"], html, count=1)
 		html = _FAVICON_RE.sub(lambda m: m.group(1) + _FAVICON + '"', html)
+		try:
+			html = rewrite_app_meta(html, cfg)
+		except Exception:
+			frappe.log_error(title="my_branding spa app meta failed", message=frappe.get_traceback())
 
 		# Per-app brand config for spa-brand.js (which wordmark to swap, etc.).
 		theme, csrf = "Light", None

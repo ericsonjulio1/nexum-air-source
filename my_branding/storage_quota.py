@@ -11,11 +11,21 @@ No schema, quota ledger, reservation TTL, or customer-data migration is required
 
 import hashlib
 
-# Drive's "Delete forever" marks a row is_active = -1 and keeps it; drive 0.4.5's daily purge
-# drops it only 30 days later (0.4.4 dropped it at the next run). Those rows are not the user's
-# storage any more: leave them out, so "Delete forever" frees quota at once (v235, lead ruling R2).
-# Trashed rows (is_active = 0) still count until they are deleted forever.
-DRIVE_USED_SQL = "SELECT COALESCE(SUM(file_size), 0) FROM `tabDrive File` WHERE is_active >= 0"
+# Usage of Drive = the sizes of its file rows only. Both the quota check (check_and_hold) and the
+# displayed total (storage._used_bytes) run this one constant.
+# - Folder rows (is_group = 1) are not storage: drive 0.4.5 keeps a running total of everything
+#   under a folder in the folder's own file_size, added to the folder and every folder above it up
+#   to the team's home folder on upload and move (drive/utils/__init__.py:262-270, called from
+#   drive/api/files.py:147 and drive_file.py:167-169). Counting them made a 1 MiB file in Home
+#   2 MiB and one folder down 3 MiB (DRIVEUSED-01, v236).
+# - Drive's "Delete forever" marks a row, and everything under a folder, is_active = -1 and keeps
+#   it; drive 0.4.5's daily purge drops it only 30 days later (0.4.4 dropped it at the next run).
+#   Those rows are not the user's storage any more: leave them out, so "Delete forever" frees quota
+#   at once (v235, lead ruling R2). Trashed rows (is_active = 0) still count until then, and so do
+#   files inside a trashed folder (trash marks only the folder).
+# Drive writes no File row for its uploads (drive/overrides/file.py:24-26), so tabFile + this sum
+# counts each stored byte once.
+DRIVE_USED_SQL = "SELECT COALESCE(SUM(file_size), 0) FROM `tabDrive File` WHERE is_active >= 0 AND is_group = 0"
 
 
 class QuotaBusy(RuntimeError):

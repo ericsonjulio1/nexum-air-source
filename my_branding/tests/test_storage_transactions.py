@@ -69,8 +69,8 @@ class TestStorageTransactions(unittest.TestCase):
 		self.first = Connection(self.settings, self.tables)
 		self.second = Connection(self.settings, self.tables)
 		for source, table in self.tables.items():
-			# Drive File rows carry is_active (1 live, 0 trashed, -1 deleted forever)
-			extra = ", is_active INT NOT NULL DEFAULT 1" if source == "tabDrive File" else ""
+			# Drive File rows carry is_active (1 live, 0 trashed, -1 deleted forever) and is_group (folder)
+			extra = ", is_active INT NOT NULL DEFAULT 1, is_group INT NOT NULL DEFAULT 0" if source == "tabDrive File" else ""
 			self.first.sql(f"CREATE TABLE `{table}` (name VARCHAR(32) PRIMARY KEY, file_size BIGINT NOT NULL{extra}) ENGINE=InnoDB")
 		self.first.sql("INSERT INTO `tabFile` VALUES ('initial', 80)")
 		self.first.connection.commit()
@@ -139,6 +139,17 @@ class TestStorageTransactions(unittest.TestCase):
 		self.assertTrue(check_and_hold(self.second, 15, 100))  # 80 + 5 trashed + 15 <= 100
 		self.second.finish(False)
 		self.assertFalse(check_and_hold(self.second, 16, 100))  # the trashed 5 still count
+		self.second.finish(False)
+
+	def test_drive_folder_totals_do_not_count(self):
+		# DRIVEUSED-01 (v236): drive 0.4.5 adds each upload to its folder and every folder above it
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size) VALUES ('file', 5)")
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size, is_group) VALUES ('folder', 5, 1)")
+		self.first.sql("INSERT INTO `tabDrive File` (name, file_size, is_group) VALUES ('home', 5, 1)")
+		self.first.finish(True)
+		self.assertTrue(check_and_hold(self.second, 15, 100))  # 80 + 5 + 15 <= 100
+		self.second.finish(False)
+		self.assertFalse(check_and_hold(self.second, 16, 100))
 		self.second.finish(False)
 
 	def test_connection_loss_releases_coordination(self):
