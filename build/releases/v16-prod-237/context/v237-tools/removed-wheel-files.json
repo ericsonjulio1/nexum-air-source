@@ -1,0 +1,20 @@
+{
+ "orjson": {
+  "filename": "orjson-3.11.9-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "files": {
+   "orjson-3.11.9.dist-info/METADATA": "288a4d616e68837ef98059bb71059b7910b72159b7b7ad2875c8bb81463c1887",
+   "orjson-3.11.9.dist-info/RECORD": "6a3d357f174d2e77e3e5504917057ccbe864442cc4c59b1091316c352009e384",
+   "orjson-3.11.9.dist-info/WHEEL": "65ca96c5176e5629529f62a197c3ddcb86381b7b4e3d6c73b6dce5289bcba418",
+   "orjson-3.11.9.dist-info/licenses/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+   "orjson-3.11.9.dist-info/licenses/LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+   "orjson-3.11.9.dist-info/licenses/LICENSE-MPL-2.0": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+   "orjson-3.11.9.dist-info/sboms/orjson.cyclonedx.json": "aa213d7acca8d5f16f12d2dedcef29f328e3a2f70606e4b825a7607df46ca415",
+   "orjson/__init__.py": "7a3a05b1281b65aa5054c35387fbe5bc99305bf94b9ec7774a6cd4a6f5b148f5",
+   "orjson/__init__.pyi": "0294c082983be62d5f2a3ca2e50c00901d9e3f4c3bdc824535aa8a4b1ef40121",
+   "orjson/orjson.cpython-314-x86_64-linux-gnu.so": "824d01d114d712c1b8dabf68cf110a9b5495a85db3f8563cbb08f222d74738ca",
+   "orjson/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "version": "3.11.9",
+  "wheel_sha256": "aaea64f3f467d22e70eeed68bdccb3bc4f83f650446c4a03c59f2cba28a108db"
+ }
+}

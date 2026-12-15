@@ -1,0 +1,3 @@
+frappe-flow==0.1.30 --hash=sha256:84ec434b01a5ecbf1949a6fdbb8bb8805df1184bc270fc0420b11f9067ba6dab
+meteorjson==3.13.0 --hash=sha256:c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a
+meteorjson-orjson==0.1.0 --hash=sha256:a6fb3a285d6a8388b5aaf9de3ff721acedcb3b195a98c9767f4ede9998e6db40

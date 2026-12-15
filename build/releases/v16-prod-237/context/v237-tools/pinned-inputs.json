@@ -1,0 +1,307 @@
+{
+  "release": "v16-prod-237",
+  "platform": "linux/amd64",
+  "base": "ericsonjulio/erpnext@sha256:dd311c07f69f90fe4d6713358fa8287c63e7b1c89f4d87fd3ceab4e71ee998d6",
+  "apps": {
+    "frappe": {
+      "url": "https://github.com/frappe/frappe.git",
+      "tag": "v16.65.0",
+      "sha": "314dec450f578db4f4cd1987b152563648b32010",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest version-16 tag (lightweight tag v16.65.0 -> 314dec45 = version-16 head) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v16.63.2 691443fa"
+    },
+    "erpnext": {
+      "url": "https://github.com/frappe/erpnext.git",
+      "tag": "v16.63.0",
+      "sha": "316a03a7b660b672b40f23c75c920128a924669e",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest version-16 tag (lightweight tag v16.63.0 -> 316a03a7 = version-16 head) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v16.62.0 76df2a3f"
+    },
+    "hrms": {
+      "url": "https://github.com/frappe/hrms.git",
+      "tag": "v16.60.3",
+      "sha": "5853ecbd9564134305cd8ea47323f2c273f4840a",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest version-16 tag (lightweight tag v16.60.3 -> 5853ecbd = version-16 head) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v16.60.2 81ab63c7"
+    },
+    "crm": {
+      "url": "https://github.com/frappe/crm.git",
+      "tag": "v16.8.0",
+      "sha": "b625726a5a02a1610c8e4d79ddc907a5a7220638",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest tag (lightweight tag v16.8.0 -> b625726a = version-16 head) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v16.7.0 8daa5cab"
+    },
+    "insights": {
+      "url": "https://github.com/frappe/insights.git",
+      "tag": "v3.52.1",
+      "sha": "bae35a929378a6ea4da41c010c2bf7133c503a06",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest version-3 tag (lightweight tag v3.52.1 -> bae35a92 = version-3 head; main bc2f2bab untagged - stays) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v3.51.0 4684507f"
+    },
+    "drive": {
+      "url": "https://github.com/frappe/drive.git",
+      "tag": "v0.4.5",
+      "sha": "e45c9aae2b488e17f50bce6c322cd37eebd0733f",
+      "action": "replace",
+      "reason": "owner 2026-12-06T03:19Z 'Everything latest' + 'Go, full speed' (v235 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-06); latest tag (annotated tag object 6cc24b35 dereferenced ^{} -> e45c9aae = main head; no v1.x) (git ls-remote 2026-12-06T03:28Z, re-verified at P1); was v0.4.4 7ed084bc"
+    },
+    "telephony": {
+      "url": "https://github.com/frappe/telephony.git",
+      "tag": null,
+      "sha": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+      "action": "replace",
+      "reason": "v231 R1/R5 (w4 2026-11-23): head of develop, the only branch line of the retained pin 9447577 (6 commits, 2026-11-17; no tags, no version-16 branch). frappe-dependencies >=14.101.0,<=17.0.0-dev. Upstream now requires bleach~=6.4.0 (7c967ec 'require bleach 6.4 for its security fixes'), so the NexumAir pyproject overlay (bleach==6.4.0) is retired; the lock keeps bleach 6.4.0. Replaced: GitHub tarball + frozen tree recipe/trees/telephony.json"
+    },
+    "helpdesk": {
+      "url": "https://github.com/frappe/helpdesk.git",
+      "tag": "v16.3.0",
+      "sha": "937f42f453c59e0ab4267360a50b687f6d5b3f45",
+      "action": "replace",
+      "reason": "owner 2026-12-06T03:19Z 'Everything latest' + 'Go, full speed' (v235 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-06); latest tag (lightweight tag v16.3.0 -> 937f42f4 = version-16 head) (git ls-remote 2026-12-06T03:28Z, re-verified at P1); was v16.2.2 68d00645"
+    },
+    "payments": {
+      "url": "https://github.com/frappe/payments.git",
+      "tag": "v16.0.2",
+      "sha": "b51f7a9887e1182d114598f0b8ab3ff06150ca0e",
+      "action": "replace",
+      "reason": "lead 2026-12-01 ~09:15Z (v233 scope.md item 3, security): upstream bdaeec6 'fix: secure payment web form submissions' (PR #313 via #314; tag 2026-11-30, no GHSA). v16.0.1's guest-whitelisted accept override (hooks override_whitelisted_methods frappe.website.doctype.web_form.web_form.accept -> payments.overrides.payment_webform.accept) bypassed Frappe 16.61's web form accept (no web_form_request_key, publish or validate_submission checks; inserted the request's data.doctype with ignore_permissions); v16.0.2 delegates to frappe's accept(web_form, data, web_form_request_key) and adds PaymentWebForm.validate_submission (payment validated server-side). 3 files: payments/__init__.py (version), overrides/payment_webform.py (+32/-110), overrides/test_payment_webform.py (new); pyproject.toml, hooks.py and the empty patches.txt unchanged (no dependency or patch delta). latest tag (lightweight tag v16.0.2 -> b51f7a98 = version-16 head) (git ls-remote 2026-12-01T09:07:49Z, re-verified at W3); was v16.0.1 1978965f"
+    },
+    "print_designer": {
+      "url": "https://github.com/frappe/print_designer.git",
+      "tag": null,
+      "sha": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+      "action": "replace",
+      "reason": "v231 R1/R5 (w4 2026-11-23): head of develop, the default branch (no version-16 branch; 2026-11-16). The retained 7beaad2 was the 'Merging develop into main (#560)' commit of main; develop since adds the Frappe v16 print-page integration (frappe's own print sidebar/toolbar/page load, #571/#572), the chrome header-template default (#563) and the header/footer-template fix main also has (#568/#569). print_designer/pdf_generator/ unchanged, so the reviewed routing overlay applies byte for byte; no patches, no DocTypes, no Python dependency change. __version__ reads 1.6.5 on develop (main 1.6.7). Replaced: GitHub tarball + frozen tree recipe/trees/print_designer.json"
+    },
+    "gameplan": {
+      "url": "https://github.com/frappe/gameplan.git",
+      "tag": "v0.1.56",
+      "sha": "a750d499c2664bb771c1f8687321740c02895666",
+      "action": "replace",
+      "reason": "owner 2026-12-14T21:42Z 'Start' (v237 scope.md, ctl/owner-start-go.txt; pins frozen at P1 2026-12-14); latest tag (annotated tag object bd620368 dereferenced ^{} to commit a750d499 = develop head) (git ls-remote 2026-12-14T21:49Z, re-verified at P1); was v0.1.52 49bb812a"
+    },
+    "eam": {
+      "url": "https://github.com/ericsonjulio1/eam.git",
+      "tag": null,
+      "sha": "e69e037f0b3e02978f01180fa1f67c01041f6267",
+      "action": "replace",
+      "local_repository": "../worktrees/eam",
+      "reason": "v237: eam e69e037 (eam worker, lead-accepted 2026-12-14T22:15:54Z; branch v237/asset-schedule, local ~/dev/nexum-v237-eam, base df2478c = the deployed v236 pin): 6b0a3e0 ScheduleSyncMixin.is_schedule_changed returns False for a task with an eam custom interval (ERPNext 16.63.0 AssetMaintenance.validate re-derives next_due_date before the eam hooks; 3 REST/import save shapes lost the eam date), plain tasks keep the native 16.63 rule (DECISION 5); e69e037 Asset Repair repost reconcile calls sync_value_after_depreciation after the asset save (as 16.63's update_asset_value); tests test_pm_native_compat +5, new bench module test_v237_schedule_change (12); no data/patch/fixture/index change. Was df2478c: v235 rc2: eam df2478c (v235 FIX1, branch v235/whitelist-tuple from 001c788, lead brief-fix1 2026-12-06 on the rc1 eam native failures): eam/tests/test_batch204.py and eam/tests/test_workbench_execution.py compare frappe.allowed_http_methods_for_whitelisted_func[fn] as a tuple - frappe v16.63.1 whitelist() stores the methods as a tuple (and appends QUERY when GET is allowed), so 15 POST-only assertions failed on rc1 (a19f62c7, eam ran 2604 f15) with \"('POST',) != ['POST']\"; test-only (2 assertion lines + 2 comment lines), no runtime file changed, no test added or removed. Previous: v234 rc2: eam 001c788 (v234 b1, branch v234/mcp-access-role-stub from 979506a, lead ruling 2026-12-02): eam/tests/stubs.py FRAPPE_INTERNAL_TABLES also passes `tabMCP Access Role` through - frappe v16.62.0 gave System Settings the additional_mcp_roles child table, so the cold System Settings load behind today() reads it and 3 eam.tests.test_meter.TestReleaseParkedOverdue tests failed on rc1 (31935067) with 'unstubbed query'; test-only, no runtime file changed. Previous: v232: eam 979506a (v232 w11, branch v232/no-financial-overview from 63c51e3): the EAM Financial Overview page (all ten tabs), the maintenance-costs doorway page, the Financial Overview Sources report, the virtual Financial Overview Source DocType and the overview-only accounting modules are removed (owner ruling 2026-11-30, ctl/owner-remove-financial-overview-and-insights-icon.txt); after_migrate remove_financial_overview strips the Accounts/Accounting/Maintenance navigation rows and leftover records; the six maintenance cost reports are unchanged. Previous: v231: eam 339920c (the v230 pin) + 63c51e3 (v231 w7b, branch v231/charts-native, local): the maintenance_backlog and schedule_compliance report charts keep Frappe's own colours (no forced series colours, no regionFill/yRegions 'Below target' band; target and 100% markers kept; the 6 standard Number Card status colours kept), owner 'Yes to all' 2026-11-23; eam tests 2657 -> 2660 discovered, offline pytest 796 pass (w7b); bench suite to MEASURE on the v231 candidate"
+    },
+    "my_branding": {
+      "url": "https://github.com/ericsonjulio1/Nexum-Air.git",
+      "tag": null,
+      "sha": "6bfe56590d4098a3c0e2b5a8ac4737ffd858f306",
+      "action": "replace",
+      "local_repository": "../worktrees/my_branding",
+      "reason": "v237: my_branding 6bfe565 (br, lead-accepted 2026-12-14T22:38:40Z; branch v237/branding, local ~/dev/nexum-v237-branding, base 9790913 = the deployed v236 pin): R-CRM-1 - crm_defaults.ensure_no_demo_seeding (after_migrate, after_app_install crm, after_install) stores crm_demo_data_created = \"0\" only where neither crm_demo_data_created nor crm_demo_data_discarded is stored, so CRM 16.8.0 never auto-seeds @example.com demo users/leads on a tenant that gets crm late; tests test_crm_demo_seeding_guard (offline 9) + test_crm_sample_data (+4 bench); Makefile test-offline list; no asset (no ?v bump), operations bundle content unchanged (01ae2374; operations-manifest.json provenance only); docs/ and ops/ unchanged. Was 9790913: v236: my_branding 9790913 (br, lead-accepted 2026-12-08T01:05:34Z; branch v236/driveused-01, local ~/dev/nexum-v236-driveused, base 7e3d7f8 = the deployed v235 pin): 2a1b282 DRIVEUSED-01 (DRIVE_USED_SQL adds is_group = 0: Drive storage counts file rows only, never drive 0.4.5's folder running totals; quota check and displayed total), 98d71fd (spa_brand.rewrite_app_meta: apple-mobile-web-app-title / application-name / og:site_name read the brand name, og:/twitter:title swap only the native 'Frappe X' - the CRM iOS home-screen name), 9790913 (smoke scripts: the retired Financial Overview mapped to contract 13; full/core profiles via scripts/smoke_profile.py); operations bundle content unchanged (01ae2374, operations-manifest.json provenance only; reviewed empty delta harness/operations-delta-reviewed-v236.json); docs/ and ops/ unchanged. Was 7e3d7f8: v235: my_branding 7e3d7f8 (w5 attempt 2, lead-accepted 2026-12-06T03:50Z; branch v235/ops-fixes, local ~/dev/nexum-v235-branding, base 3e2e5fb = the v232-v234 pin): afbc6d8 WATCHDOG-DEDUP-01 (saas/nexum-watchdog.py: one mail per masked fault set per 6 h, one all-clear), a1ee196 DEMORESET-01b in the demo reset script reverted by 54ae1d7 (lead ruling R1: the six-file host transaction stays), ac6d73f (ERPNext 16.62 sidebar promo banners: internal Switch-to only, no frappe.io ad), 75498fe (R1: after_migrate runs CRM's dropdown sync a second time - DEMORESET-01b in the image), 62b62ec (R2: Drive 'Delete forever' frees storage quota at once, is_active >= 0), 7e3d7f8 (R3: watchdog disk severity bands are alert identity); operations bundle 3dc948c9 -> 01ae2374 (nexum-watchdog.py only; reviewed delta harness/operations-delta-reviewed-v235.json); docs/ and ops/ unchanged. Was 3e2e5fb: v232: my_branding 5506837 (the v231 pin; main cbdc58e merges it, 2bc1b9b publishes the v231 release records in saas/) + w7, branch v232/frappe-1661 (local): cfe4c76 (D1: CRM 16.5 morning digest starts off on every site - patch crm_morning_digest_off runs crm's pending enable_morning_digest patch first, then writes 0; after_install/after_app_install paths; no false CRM sample-data card), 1cba9e7 (D3: the Teams (Gameplan 0.1.41) rail menu branded, duplicate Desk entry hidden beside ERP; spa_brand _VER 20261129-teams), 93c513d (one Helpdesk tile: boot drops a Studio App named after an installed app), f2f4851 (test_idle_lock _request() deletes frappe.local.request when none existed: the rc4 native gate test-order isolation fix, test-only), 1034f81 (owner pick 2026-11-29 Option A: hand-drawn launcher icons for ERP/HR/CRM/Helpdesk/Insights/Drive/Teams/Framework, -dark.svg variants swapped under [data-theme=dark], svg token c2, _BRAND_CSS_VER/spa_brand _VER 20261129-drawn), aed1679 (spa-brand.css re-points the unversioned erp_app.svg at ?v=c2), db63ae6 (owner ruling 2026-11-29, ctl/owner-no-card-accent.txt: report-theme.css drops the 3px var(--nx-report-accent) top stripe on number / KPI cards (both rules), report-theme.css ?v=20261129-noaccent in hooks.py + spa_brand.py, suite_consistency_smoke expects a 1px top border, tests/test_card_no_accent.py), 3e2e5fb (scripts/UX-CONTRACT.md row 12 + ux_contract_smoke.py contract-12 check); owner D1/D3 2026-11-29 + launcher icons Option A 2026-11-29 + no card accent 2026-11-29; ops/ unchanged, the operations bundle changes only its provenance; native counts to MEASURE on the v232 candidate (w7: bench Python 405 -> 419)"
+    }
+  },
+  "advisory_remediation": "v229 changes no Python dependency: the runtime lock equals v228's byte for byte (243 distributions, recipe/deps/v229/python-security-v229.lock) and the reviewed delta is empty (recipe/deps/v229); the v228 delta (filelock 4.2.4, fonttools 4.68.0, oauthlib 4.0.1, plutoprint 0.22.0 new) is inherited from the base image and re-proved by deps/verify-dependencies.py (before/after) against the v228 lock",
+  "reviewed_gitlinks": [
+    {
+      "app": "hrms",
+      "path": "frappe-ui",
+      "sha": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+      "reason": "Reviewed 2026-11-03 r3b2: frontend and roster production builds use registry frappe-ui 0.1.105; no app-root gitlink dependency in the reviewed package/Vite inputs. Keep the tarball gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "6477a5211711c5620029f9e23686d4adb8f730a1"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "e0ebd4c31b3b809a1ef4deb3121109e3efee1839"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "d3ddda43189a9985d33cbc5c4ac0bd6a6c74f5e1"
+        },
+        {
+          "path": "roster/package.json",
+          "blob": "8b7cbfe3ad8add0e21335cc9100d5632428a9ecd"
+        },
+        {
+          "path": "roster/vite.config.js",
+          "blob": "5f5625373ef826dd6833c6f41d6626faa8e49272"
+        }
+      ]
+    },
+    {
+      "app": "crm",
+      "path": "frappe-ui",
+      "sha": "e0c7d6f3a1d9a115f1f28fca0f128e006af88817",
+      "reason": "Reviewed 2026-11-03 r3b2: production frontend uses registry frappe-ui 1.0.0-rc.2; @framework/ui links to the separate frappe/ui app directory. Keep the app-root gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude. v232 re-review 2026-11-29 (w3): CRM v16.5.0 frontend/vite.config.js blob 878e89f -> 4813419 only adds the resolve.alias '@framework/ui/island' -> ../../frappe/ui/island (Frappe 16.61.0's frappe/ui/island, the island host for the new Insights dashboard), ahead of the existing '@framework/ui' alias to ../../frappe/ui/src. The frappe-ui registry dependency (frontend/package.json 4c7f5b0, unchanged), root package.json (505957f), .gitmodules (aac084b) and the gitlink sha e0c7d6f3 are unchanged; frontend/yarn.lock is unchanged. v233 re-review 2026-12-01 (W3): CRM v16.5.1 111a7881 (16.5.0..16.5.1 = 19 commits, 17 files: crm python api/doctype code and tests, 6 frontend sources, 3 frontend tests) changes none of the 4 reviewed blobs (.gitmodules aac084b, package.json 505957f, frontend/package.json 4c7f5b0, frontend/vite.config.js 4813419) and not the gitlink sha e0c7d6f3; frontend/yarn.lock (aab79db), yarn.lock (93d08e5), pyproject.toml (ef756e5) and crm/patches.txt (38401ac) are unchanged too. v235 re-review 2026-12-06 (w3): CRM v16.7.0 8daa5cab (16.5.1..16.7.0 = 52 commits, 67 files) changes one reviewed blob: frontend/package.json 4c7f5b0 -> a61bc75 only adds the direct dependency \"marked\": \"^15.0.12\" (FlowChat answer rendering); the frappe-ui registry dependency line, .gitmodules (aac084b), root package.json (505957f), frontend/vite.config.js (4813419: '@framework/ui' -> ../../frappe/ui/src, '@framework/ui/island', dedupe incl. marked) and the gitlink sha e0c7d6f3 are unchanged; frontend/yarn.lock (aab79db) is unchanged and already resolves marked@^15.0.12 -> 15.0.12, so the frozen-lockfile install is unaffected; yarn.lock (93d08e5), pyproject.toml (ef756e5) and crm/patches.txt (38401ac) are unchanged too. v237 re-review 2026-12-14 (w3): CRM v16.8.0 b625726a (16.7.0..16.8.0 = 63 files) changes none of the 4 reviewed blobs (.gitmodules aac084b, package.json 505957f, frontend/package.json a61bc75, frontend/vite.config.js 4813419) and not the gitlink sha e0c7d6f3; frontend/yarn.lock, yarn.lock and pyproject.toml are not among the changed paths either.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "505957ffb6f859fcb456e948e2e76cce7844a524"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "a61bc75184418ddf1c3add2677aa2bae3b22b58b"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "48134197ad31164aadee35094f4992819c03e6af"
+        }
+      ]
+    },
+    {
+      "app": "drive",
+      "path": "frappe-ui",
+      "sha": "4249f401c420b515ca88f91dbeed738a7b6c4151",
+      "reason": "Reviewed 2026-11-03 r3b2: production installs use frontend/pnpm-lock.yaml with registry frappe-ui 0.1.212. Root workspace links are inactive with pnpm-workspace.yaml absent; manage_workspaces.sh is not invoked by the release build; Vite local imports are development-only. Keep the gitlink absent or empty. Claude reports the identical gitlink and route in deployed v225/v226; v227 image validation remains with Claude.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "blob": "4349d0ffb9953a7d88b847d94b15ec07e9e24681"
+        },
+        {
+          "path": "scripts/manage_workspaces.sh",
+          "blob": "7995d9aade4afed76bcbaa214acb044a930fb6f5"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "9eb26801a6b4a305afbb594c5b00b06a2128ef93"
+        },
+        {
+          "path": "package.json",
+          "blob": "866b79b0ed0d1f98c3de9fe5e67418c65ecf227c"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "47198763f5d46274091920d17344b078995c90b7"
+        },
+        {
+          "path": "frontend/pnpm-lock.yaml",
+          "blob": "35caf3b58be3f2ff8d73556ef5ae3ee31c47a8d9"
+        },
+        {
+          "path": "frontend/pnpm-workspace.yaml",
+          "blob": "0be1f7053797531ad3ebff67078c73d369eeee9b"
+        },
+        {
+          "path": "pnpm-workspace.yaml.disabled",
+          "blob": "dceb4662cc1da1eff374f1e141e5ee01bc7d6faa"
+        }
+      ]
+    },
+    {
+      "app": "helpdesk",
+      "path": "frappe-ui",
+      "sha": "a3d141c63b098d7dfbeb7a511d98fc988a950048",
+      "reason": "Reviewed 2026-11-03 r3b2: production desk build uses registry frappe-ui 1.0.0-rc.1; local Vite selection requires development mode and gitlink/node_modules. @framework/ui links to the separate frappe/ui app directory. Keep the gitlink absent or empty. Claude reports the identical gitlink in deployed v225/v226; v227 image validation remains with Claude. v228 re-review 2026-11-07: Helpdesk v16.1.0 desk/package.json blob 78849c6 -> 4de7df1; the only change is adding \"@frappe/cloud-sdk\": \"0.6.0\" to dependencies (diffed against v1.31.1); the frappe-ui registry dependency and local-Vite gating are unchanged, gitlink sha unchanged. Other three reviewed blobs and all other apps' gitlinks/blobs are byte-identical to v227. v231 re-review 2026-11-23 (w2): Helpdesk v16.2.1 desk/vite.config.js blob 47c03f1 -> 4c1e4e1 only adds resolve.dedupe entries (@framework/ui, @tiptap/extension-table/-text-align/-text-style/starter-kit, vuedraggable, for studio/ and shared/ sources outside desk/) and @helpdesk/shared to optimizeDeps.exclude; root package.json blob b85889e -> eb43a78 only adds dependencies @helpdesk/shared (link:./shared), @vueuse/core ^14.1.0, vuedraggable ^4.1.0. The frappe-ui registry dependency (desk/package.json 4de7df1, unchanged), the development-only local frappe-ui selection (desk/vite-helpers.ts 42de2b3, unchanged), .gitmodules (463ca24) and the gitlink sha a3d141c6 are unchanged. hrms, crm and drive gitlinks and every reviewed blob are byte-identical at hrms v16.60.0, crm v16.3.0 and drive v0.4.4.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "463ca2436f1f4f309286d82635f969a7406b1590"
+        },
+        {
+          "path": "desk/vite-helpers.ts",
+          "blob": "42de2b31281f13b833303494b2ed28c34d704e3e"
+        },
+        {
+          "path": "desk/vite.config.js",
+          "blob": "4c1e4e10de2f03667b6acd2a071cdd25ed17025b"
+        },
+        {
+          "path": "package.json",
+          "blob": "eb43a78f36af02cda92f977a1e3ccc22b8b2feb0"
+        },
+        {
+          "path": "desk/package.json",
+          "blob": "4de7df1484b1a3a4cc1d39fba67eb54aafe50853"
+        }
+      ]
+    },
+    {
+      "app": "gameplan",
+      "path": "frappe-ui",
+      "sha": "85874a4f0edc2ab38a653d278e87afca0c402191",
+      "reason": "Reviewed 2026-11-23 v231 w4: the production frontend build (bench build -> frontend `vite build`) resolves the published registry frappe-ui 1.2.0 pinned in frontend/yarn.lock (frontend/package.json \"frappe-ui\": \"1.2.0\"); vite.config.ts and tailwind.config.js resolve frappe-ui through node_modules only; ../frappe-ui is used only by the dev scripts link-frappe-ui.mjs / unlink-frappe-ui.mjs (yarn dev:frappe-ui) and the dev-server fs.allow list. The release build never invokes them. Keep the tarball gitlink absent or empty. v237 re-review 2026-12-14 (w3): Gameplan v0.1.56 a750d499 (commit of annotated tag bd620368) moves 3 reviewed blobs, none toward the gitlink (sha 85874a4f, .gitmodules aac084b, root package.json 4b58f4c, tailwind.config.js afc7597, link/unlink-frappe-ui.mjs unchanged): frontend/package.json 1021708 -> bcd76cc only bumps @vueuse/core ^10.1.2 -> ^14.1.0 and adds the script test:offline-worker (frappe-ui stays registry 1.2.0); frontend/yarn.lock 5b05a9c -> 7e32b6f (frappe-ui@1.2.0 still the registry tarball); frontend/vite.config.ts b3ea4b6 -> 53f577b adds two build plugins (gameplan-offline-resources: inside src/ a bare 'frappe-ui' import resolves to src/data/offline/resources.ts, which re-exports node_modules frappe-ui; gameplan-offline-asset-manifest: emits gameplan-offline-assets.json for the new service worker); server.fs.allow '../frappe-ui' stays dev-server only. The release build never reads ../frappe-ui: keep the tarball gitlink absent or empty.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "aac084b17c380107e642fc6c8da76d93bb0ada8f"
+        },
+        {
+          "path": "package.json",
+          "blob": "4b58f4c5b925a2b3d469967f3bd9592a1e73a8ba"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "bcd76ccb0b511dac8fe926fc6ae21be12db47ad0"
+        },
+        {
+          "path": "frontend/yarn.lock",
+          "blob": "7e32b6f2688b7b52d6449f383e36b91eff8e18a9"
+        },
+        {
+          "path": "frontend/vite.config.ts",
+          "blob": "53f577b312fe9968ebca0f8503b07180f4fce793"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "blob": "afc75973066a213338db999b2470f511099496c3"
+        },
+        {
+          "path": "frontend/scripts/link-frappe-ui.mjs",
+          "blob": "291c39e442553812ee389923592599173b73039b"
+        },
+        {
+          "path": "frontend/scripts/unlink-frappe-ui.mjs",
+          "blob": "b7b55125003e6452d7f44af505b195a83b7a6299"
+        }
+      ]
+    },
+    {
+      "app": "insights",
+      "path": "frappe-ui",
+      "sha": "2820186a74a7e0f2bc35e0df4d274946a651a0b1",
+      "reason": "Reviewed 2026-11-23 (v231 w3): the Insights 3.50 frontend build resolves frappe-ui from frontend/node_modules (frontend/package.json frappe-ui github:frappe/frappe-ui#85de151a, pinned by frontend/yarn.lock), vite.config.js resolves node_modules/frappe-ui, tailwind.config.js reads ./node_modules/frappe-ui and ../node_modules/frappe-ui (the app root has no dependencies: root package.json declares none and its key is 'aworkspaces', not 'workspaces'; root yarn.lock is empty). No build input reads the app-root frappe-ui gitlink: keep it absent or empty. v237 re-review 2026-12-14 (w3): Insights v3.52.1 bae35a92 moves 4 reviewed blobs, none toward the app-root gitlink (sha 2820186a, .gitmodules 463ca24, root package.json 760a548 and root yarn.lock fb57ccd unchanged): frontend/package.json c0f89f3 -> 9208284 moves the frappe-ui dependency github:frappe/frappe-ui#85de151a -> #b0382ac4 (still a pinned GitHub commit, resolved by frontend/yarn.lock 5fdb032 -> 43f88ad to the codeload tarball b0382ac4, version 1.3.0) and bumps dompurify ^3.5.0, vue ^3.5.42, postcss ^8.5.23, @typescript-eslint/parser ^8.74.0 + 3 resolutions (ws, postcss-selector-parser, minimatch); frontend/vite.config.js 9f23403 -> e4d77bb drops @tiptap/starter-kit from the tiptap dedupe list and adds vuedraggable and dompurify to resolve.dedupe (frappeUIRoot is still fs.realpathSync(node_modules/frappe-ui)); frontend/tailwind.config.js 37614c2 -> 4e75765 only drops the lucide safelist and the 'standalone' screen (frappe-ui/tailwind preset and content and the ./node_modules and ../node_modules/frappe-ui paths unchanged). No build input reads the app-root gitlink: keep it absent or empty.",
+      "reviewed_blobs": [
+        {
+          "path": ".gitmodules",
+          "blob": "463ca2436f1f4f309286d82635f969a7406b1590"
+        },
+        {
+          "path": "package.json",
+          "blob": "760a548ac43648d973dec783eb662c7f5e9c8b50"
+        },
+        {
+          "path": "yarn.lock",
+          "blob": "fb57ccd13afbd082ad82051c2ffebef4840661ec"
+        },
+        {
+          "path": "frontend/package.json",
+          "blob": "920828495acb7f2226bc9a88d960ad9edd40281d"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "blob": "e4d77bb8793ce70524f2db352fd8f82a3673f1f8"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "blob": "4e75765beaca0f06fdc01696e7fe4c6d1fa23c10"
+        },
+        {
+          "path": "frontend/yarn.lock",
+          "blob": "43f88ad32a5fdfc7e088469f16388c557886dd0b"
+        }
+      ]
+    }
+  ]
+}

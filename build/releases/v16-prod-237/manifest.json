@@ -1,0 +1,342 @@
+{
+ "image": "ericsonjulio/erpnext:v16-prod-237",
+ "candidate_tag": "ericsonjulio/erpnext:v16-prod-237-rc1",
+ "digest": "sha256:3c18b0afd61c21495b6a3e0d47570396ce59c52f16265dcad5f1f947c956cb82",
+ "base_image": "ericsonjulio/erpnext@sha256:dd311c07f69f90fe4d6713358fa8287c63e7b1c89f4d87fd3ceab4e71ee998d6",
+ "platform": "linux/amd64",
+ "inherited_release": "../v16-prod-236/manifest.json",
+ "changes_upstream_dependencies": true,
+ "dockerfile_sha256": "c95cf926b192561b6a7ea9dc344e2157288bb9dbf811091ee928769f909f3f92",
+ "flatten_dockerfile_sha256": "b786fccd30c055d181f4a1cc20d4ececc6fc5a8490dc007f620755796013a5b1",
+ "build_context_manifest_sha256": "d2b763432e0b8205abc19c80b7d4893ef2ff47935433705d28f9e2a85d62adae",
+ "upstream_apps": {
+  "frappe": {
+   "repository": "https://github.com/frappe/frappe",
+   "previous_ref": "v16.63.2",
+   "previous_commit": "691443faab06a0f8743487fc80386f1755eb7cad",
+   "ref": "v16.65.0",
+   "commit": "314dec450f578db4f4cd1987b152563648b32010",
+   "version": "16.65.0",
+   "archive_sha256": "da5590deea5b22bda10c4ee90615efa74a56dab65b0cc35a750bb81309c154fc",
+   "license": "MIT",
+   "files_in_context": 6096,
+   "source": "replaced in v237 by v16.65.0 (lightweight tag = version-16 head 314dec45); three overlay rows rebased by a clean three-way merge (client.py: our set_value standard-field guard, GHSA-2c6h-wv85-fxvj, still not fixed upstream, kept beside upstream's new permitted-fields filter for Single get_value; flow/daemon/lifecycle.py: our three enable_flow early returns kept beside upstream's socket-activation environment; pyproject.toml: upstream now states filelock~=4.3.3 itself and pins frappe-flow==0.1.30, and our version states meteorjson[orjson]~=3.13.0 instead of orjson~=3.11.5), the verify-only guard integrations/oauth2.py re-hashed (upstream now serves files an installed app ships under <app>/www/.well-known/; none of the thirteen apps ships one; approve() and the CSRF markers are intact); the other 22 Frappe rows apply byte for byte"
+  },
+  "erpnext": {
+   "repository": "https://github.com/frappe/erpnext",
+   "previous_ref": "v16.62.0",
+   "previous_commit": "76df2a3f07707d8741862b28f2dfa18078763580",
+   "ref": "v16.63.0",
+   "commit": "316a03a7b660b672b40f23c75c920128a924669e",
+   "version": "16.63.0",
+   "archive_sha256": "17e98859397882773e87276c01cded1af4d93bb877561df42a62125941d910bf",
+   "license": "GPL-3.0",
+   "files_in_context": 5826,
+   "source": "replaced in v237 by v16.63.0 (lightweight tag = version-16 head 316a03a7); two verify-only security guards re-hashed after review (request_for_quotation.py: a supplier row without an e-mail gets the supplier's default contact, both restrict_globals markers kept; get_item_details.py: one line in get_conversion_factor narrows a template's UOM factor to a matching stock UOM, the Item read check is byte-identical); the other 10 ERPNext rows apply byte for byte"
+  },
+  "hrms": {
+   "repository": "https://github.com/frappe/hrms",
+   "previous_ref": "v16.60.2",
+   "previous_commit": "81ab63c79fcbc8e0129dd24b9d25c75d9302bafd",
+   "ref": "v16.60.3",
+   "commit": "5853ecbd9564134305cd8ea47323f2c273f4840a",
+   "version": "16.60.3",
+   "archive_sha256": "bfcda17f6038138b31efa3378af9fc61c804a5d4840d0b50d4ac0b54b353939f",
+   "license": "GPL-3.0",
+   "files_in_context": 1714,
+   "source": "replaced in v237 by v16.60.3 (lightweight tag = version-16 head 5853ecbd); the verify-only guard payroll/doctype/salary_structure/salary_structure.py re-hashed (upstream adds validate_repeated_components; the sanitised salary-component search, GHSA-jfmr-9jv9-mrw4, is kept); roster NavBar.vue applies byte for byte"
+  },
+  "crm": {
+   "repository": "https://github.com/frappe/crm",
+   "previous_ref": "v16.7.0",
+   "previous_commit": "8daa5cab2363f87a3de3be240b367eb75b3c61b0",
+   "ref": "v16.8.0",
+   "commit": "b625726a5a02a1610c8e4d79ddc907a5a7220638",
+   "version": "16.8.0",
+   "archive_sha256": "e87666899de32e1458f5f010dfb1acdf4580fd35db10fee5556bc3571bbe42ed",
+   "license": "AGPL-3.0",
+   "files_in_context": 1301,
+   "source": "replaced in v237 by v16.8.0 (lightweight tag = version-16 head b625726a); crm/hooks.py rebased by a clean three-way merge (our app_logo_url kept); new overlay crm/api/connector.py keeps the MCP gateway connector off unless site config sets mcp_gateway_url (upstream registers Frappe's gateway as a public OAuth client on every install and migrate); the other four CRM rows apply byte for byte"
+  },
+  "helpdesk": {
+   "repository": "https://github.com/frappe/helpdesk",
+   "previous_ref": "v16.3.0",
+   "previous_commit": "937f42f453c59e0ab4267360a50b687f6d5b3f45",
+   "ref": "v16.3.0",
+   "commit": "937f42f453c59e0ab4267360a50b687f6d5b3f45",
+   "version": "16.3.0",
+   "archive_sha256": "efb6678f1c910600a5481d4ed9c33e443e5f5253bb20b4bd02e7982d41ebf41b",
+   "license": "AGPL-3.0",
+   "files_in_context": 1265,
+   "source": "unchanged since v16-prod-235; re-extracted and re-verified for v237"
+  },
+  "drive": {
+   "repository": "https://github.com/frappe/drive",
+   "previous_ref": "v0.4.5",
+   "previous_commit": "e45c9aae2b488e17f50bce6c322cd37eebd0733f",
+   "ref": "v0.4.5",
+   "commit": "e45c9aae2b488e17f50bce6c322cd37eebd0733f",
+   "version": "0.4.5",
+   "archive_sha256": "3f8d4c70437ef0b6a1b2e72c3611ba7f5daca64bc9fd4b8385bda35bdc4026a7",
+   "license": "AGPL-3.0",
+   "files_in_context": 469,
+   "source": "unchanged since v16-prod-235; re-extracted and re-verified for v237"
+  },
+  "insights": {
+   "repository": "https://github.com/frappe/insights",
+   "previous_ref": "v3.51.0",
+   "previous_commit": "4684507f5dcba741c6fee74b1477b9c41b0bd0c5",
+   "ref": "v3.52.1",
+   "commit": "bae35a929378a6ea4da41c010c2bf7133c503a06",
+   "version": "3.52.1",
+   "archive_sha256": "06b6a38ba3b3ee4b612affd2772742fc1c0ef18bbe1c39450e1533b6028eace8",
+   "license": "AGPL-3.0",
+   "files_in_context": 996,
+   "source": "replaced in v237 by v3.52.1 (lightweight tag = version-3 head bae35a92); upstream moved the user menu from UserDropdown.vue into the new components/user_menu.ts (shared with a new phone sheet): UserDropdown.vue rebased by hand (our branded logo kept, script = upstream), and a new overlay user_menu.ts carries the suite Apps menu and Appearance choice (no Switch to Desk); ChartChrome.vue applies byte for byte"
+  },
+  "gameplan": {
+   "repository": "https://github.com/frappe/gameplan",
+   "previous_ref": "v0.1.52",
+   "previous_commit": "49bb812a652512b2e4554f064c54a884a63bff04",
+   "ref": "v0.1.56",
+   "commit": "a750d499c2664bb771c1f8687321740c02895666",
+   "version": "0.1.56",
+   "archive_sha256": "c5af92273dced5b497c5455e7074d1979629efe8bf249184104a86cb9340f677",
+   "license": "AGPL-3.0",
+   "files_in_context": 895,
+   "source": "replaced in v237 by v0.1.56 (annotated tag bd620368, dereferenced = develop head a750d499); Gameplan's first overlay rows: four files turn its new offline reading off (offline.ts registers no service worker and removes one an earlier build registered, data/offlineDownloads.ts never downloads, Settings shows the switch disabled, and the changelog does not announce the feature); the reviewed frappe-ui gitlink is unchanged"
+  },
+  "payments": {
+   "repository": "https://github.com/frappe/payments",
+   "previous_ref": "v16.0.2",
+   "previous_commit": "b51f7a9887e1182d114598f0b8ab3ff06150ca0e",
+   "ref": "v16.0.2",
+   "commit": "b51f7a9887e1182d114598f0b8ab3ff06150ca0e",
+   "version": "16.0.2",
+   "archive_sha256": "a6b602ab6066c1e308bd913134072c2d59fe4ae8fa2bdca46f955f70aed31962",
+   "license": "MIT",
+   "files_in_context": 121,
+   "source": "unchanged since v16-prod-233; re-extracted and re-verified for v237"
+  },
+  "print_designer": {
+   "repository": "https://github.com/frappe/print_designer",
+   "previous_commit": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+   "commit": "70e40eae9d4c70dcc6d9d29b150327004419b64a",
+   "version": "1.6.5",
+   "archive_sha256": "0d071cafe029fd883907470ee5ed58c60b31f6fa3d8cd04422636ad40de7d7d3",
+   "license": "AGPL-3.0",
+   "files_in_context": 159,
+   "source": "unchanged since v16-prod-232; re-extracted and re-verified for v237"
+  },
+  "telephony": {
+   "repository": "https://github.com/frappe/telephony",
+   "previous_commit": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+   "commit": "99c0c3b2cbd70246ed33295ebe8548e2ddded17d",
+   "version": "0.0.1",
+   "archive_sha256": "464f6616aabdc879b689e1a987c9327b87054dfd1c16432959cb4246371309ea",
+   "license": "AGPL-3.0",
+   "files_in_context": 71,
+   "source": "unchanged since v16-prod-232; re-extracted and re-verified for v237"
+  }
+ },
+ "retained_apps": {},
+ "retained_note": "v237 retains no upstream application from the base image: all eleven are replaced by their pinned upstream sources (as in v231 to v236), so no retained-pristine files are needed.",
+ "custom_apps": {
+  "my_branding": {
+   "repository": "https://github.com/ericsonjulio1/Nexum-Air",
+   "commit": "6bfe56590d4098a3c0e2b5a8ac4737ffd858f306",
+   "tree": "6e0b98df47f0afba40d14b9309aa6edf4fa2f7e2",
+   "previous_commit": "9790913b0fe8aa87b9c10e3916277b6ed31ddd55",
+   "license": "MIT",
+   "source": "the runtime application package (my_branding/, pyproject.toml, license.txt) is published in this mirror at the same commit by the commit that follows this recipe, \"Sync to branding 6bfe565 (image v16-prod-237)\" (nexum-air-source my_branding/ tree 50e6fefcf651133dbdffaf466d66a6eddc7d849e; pyproject.toml and license.txt are unchanged from 9790913); the Nexum-Air repository itself is private",
+   "excluded_paths": [
+    "docs/",
+    "ops/"
+   ],
+   "excluded_files": 34,
+   "context_archive_sha256": "5e98531612c3aed675c5ec0867e00e5d514de9a16d4ca6f79d37e894420aa522",
+   "excluded_note": "docs/ and ops/ (design notes; host deploy, backup and firewall scripts) are never read inside the container image and are left out of the build context; prepare.py archives the commit without them."
+  },
+  "eam": {
+   "repository": "https://github.com/ericsonjulio1/eam",
+   "commit": "e69e037f0b3e02978f01180fa1f67c01041f6267",
+   "tree": "954baefd22c6d4d127da16a8bd3d74173126ab24",
+   "previous_commit": "df2478c88b79d2e96be355e4e6cd6ce2694d0d0e",
+   "source": "private repository (two runtime fixes on top of df2478c88b79 for ERPNext 16.63.0: custom-interval maintenance tasks keep their own next due date when ERPNext's new schedule-change check runs, and an Asset Repair repost re-syncs the asset's value; not part of the AGPL offer)",
+   "license": "MIT",
+   "context_archive_sha256": "ffd50911a1fb1c69a53b2b93bd4184f37670ffc6423a5ca3fb531c69213f9f29",
+   "files_in_context": 738
+  }
+ },
+ "python_dependencies": {
+  "changed": true,
+  "distribution_count_before": 267,
+  "distribution_count_after": 268,
+  "delta": {
+   "added": [
+    "meteorjson: 3.13.0",
+    "meteorjson-orjson: 0.1.0"
+   ],
+   "changed": [
+    "frappe-flow: 0.1.28 -> 0.1.30"
+   ],
+   "removed": [
+    "orjson: 3.11.9"
+   ]
+  },
+  "why": {
+   "frappe-flow": "Frappe 16.65.0 pins frappe-flow==0.1.30 (was 0.1.28); py3-none-any wheel whose requirements are 0.1.28's (all already locked), console script `flow`; Flow stays off unless a site sets enable_flow (modification 11)",
+   "orjson": "removed: OSV lists PYSEC-2026-4403, PYSEC-2026-4405 and PYSEC-2026-4406 against orjson 3.11.9 and every release up to 3.13.0, so no fixed orjson exists (owner ruling 2026-12-14); removed-wheel-files.json lists every installed file of orjson 3.11.9 that the build proves gone",
+   "meteorjson": "added: Trail of Bits' drop-in fork of orjson (source https://github.com/trailofbits/meteorjson) with fixes for the three advisories; cp314 manylinux2014 x86_64 wheel, no runtime requirement",
+   "meteorjson-orjson": "added: the orjson compatibility shim (py3-none-any); its meteorjson_orjson_startup.pth installs a meta-path finder so that every `import orjson` (Frappe, and the optional importers clickhouse-connect, fastapi and litellm) loads meteorjson; requires meteorjson>=3.12,<4"
+  },
+  "licences": {
+   "frappe-flow": "MIT",
+   "meteorjson": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+   "meteorjson-orjson": "MPL-2.0"
+  },
+  "licence_source": "the License-Expression field of each wheel's own .dist-info/METADATA",
+  "install_method": "in one build RUN: uv pip uninstall orjson, then an offline, hash-verified install of the three wheels (uv pip install --no-deps --no-index --find-links --require-hashes --only-binary :all: --reinstall -r python-delta-wheels.lock), then the editable apps, before the single uv pip check; the next RUN asserts that `import orjson` is meteorjson 3.13.0 and that no orjson distribution remains",
+  "lock_files": {
+   "before": "context/v237-tools/python-security-v236.lock",
+   "after": "context/v237-tools/python-security-v237.lock",
+   "delta": "context/v237-tools/python-delta-wheels.lock",
+   "removed": "context/v237-tools/removed-wheel-files.json"
+  },
+  "wheel_source": "prepare.py downloads the 3 pinned public wheels from files.pythonhosted.org (URL, size and SHA-256 recorded in context/v237-tools/python-delta-wheels.json) and refuses on any mismatch; the wheel bytes are not vendored in this repository.",
+  "wheels": {
+   "frappe-flow": {
+    "filename": "frappe_flow-0.1.30-py3-none-any.whl",
+    "version": "0.1.30",
+    "size": 3977417,
+    "sha256": "84ec434b01a5ecbf1949a6fdbb8bb8805df1184bc270fc0420b11f9067ba6dab",
+    "url": "https://files.pythonhosted.org/packages/65/6e/12e446bf7ec102e9e8987d2f2b5bce9a145957df1863ff4394548e16089b/frappe_flow-0.1.30-py3-none-any.whl",
+    "license": "MIT"
+   },
+   "meteorjson": {
+    "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "version": "3.13.0",
+    "size": 131918,
+    "sha256": "c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a",
+    "url": "https://files.pythonhosted.org/packages/2e/71/b097f6d91cd6e08ca8e1b902a8deaf4be5cfee701fdb5b2dec318d8adb91/meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+   },
+   "meteorjson-orjson": {
+    "filename": "meteorjson_orjson-0.1.0-py3-none-any.whl",
+    "version": "0.1.0",
+    "size": 3712,
+    "sha256": "a6fb3a285d6a8388b5aaf9de3ff721acedcb3b195a98c9767f4ede9998e6db40",
+    "url": "https://files.pythonhosted.org/packages/7e/27/8a3aabac89abee7eac62dec376244d9433224db29dbe7dfe4b9ca708f4c8/meteorjson_orjson-0.1.0-py3-none-any.whl",
+    "license": "MPL-2.0"
+   }
+  },
+  "removed_wheels": {
+   "orjson": {
+    "version": "3.11.9",
+    "filename": "orjson-3.11.9-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "wheel_sha256": "aaea64f3f467d22e70eeed68bdccb3bc4f83f650446c4a03c59f2cba28a108db",
+    "installed_files": 11
+   }
+  },
+  "runtime_environment": "the Dockerfile keeps ORT_DISABLE_TELEMETRY=1 (onnxruntime sends no telemetry) and LITELLM_LOCAL_MODEL_COST_MAP=True (litellm reads its bundled model cost map instead of fetching it), as in v236"
+ },
+ "source_overlays": {
+  "guarded_files": 60,
+  "content_changes": 44,
+  "verify_only_guards": 16,
+  "new_files": [
+   "apps/crm/frontend/public/nexum-pulse-client-noop.js"
+  ],
+  "verify_only": [
+   "apps/erpnext/erpnext/accounts/custom/address.py",
+   "apps/erpnext/erpnext/accounts/doctype/payment_request/payment_request.py",
+   "apps/erpnext/erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.py",
+   "apps/erpnext/erpnext/assets/doctype/asset_capitalization/asset_capitalization.py",
+   "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+   "apps/erpnext/erpnext/controllers/item_variant.py",
+   "apps/erpnext/erpnext/crm/doctype/contract_template/contract_template.py",
+   "apps/erpnext/erpnext/crm/doctype/email_campaign/email_campaign.py",
+   "apps/erpnext/erpnext/manufacturing/doctype/plant_floor/plant_floor.py",
+   "apps/erpnext/erpnext/stock/get_item_details.py",
+   "apps/frappe/frappe/integrations/oauth2.py",
+   "apps/frappe/frappe/migrate.py",
+   "apps/frappe/frappe/templates/includes/oauth_confirmation.html",
+   "apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py",
+   "apps/frappe/frappe/www/confirm_workflow_action.html",
+   "apps/hrms/hrms/payroll/doctype/salary_structure/salary_structure.py"
+  ],
+  "components": [
+   "v225 upstream.patch (22 files)",
+   "v225 security manifest (17 entries)",
+   "8fa2f6fb PDF/security + Print Designer routing",
+   "v225 migration cache/MCP/Drive menu",
+   "v225 frappe/ui and Helpdesk frozen locks",
+   "v227 rc8 CRM-only exact Pulse URL import map and inert ES module; owner 2026-11-04",
+   "v228 rebase 2026-11-07: 8 verify-only guards re-hashed and 6 entries 3-way merged onto Frappe 16.55.2/Helpdesk 16.1.0; 35 entries unchanged (RECIPE-r1.md)",
+   "v229 rebase 2026-11-13: 5 frappe entries 3-way merged onto Frappe 16.56.0 (cache_manager.py, system_settings.json, patches.txt, web_form.py, pyproject.toml) and 5 ERPNext verify-only guards re-hashed on ERPNext 16.55.0 (address.py, payment_request.py, process_statement_of_accounts.py, request_for_quotation.py, get_item_details.py); 39 entries unchanged (freeze/overlay-precheck.json)",
+   "v231 rebase 2026-11-23 (frappe v16.60.2, w1): 7 entries 3-way merged (client.py, system_settings.json, sidebar.py, patches.txt, print_format.py, web_form.py, pyproject.toml); chart_widget.js rebased by hand (the 2 NexumAir hunks upstream's release_chart/destroy does not carry); migrate.py retired to a verify-only guard (upstream setup_module_map(include_all_apps=False), PR #44902); 7 frappe entries unchanged",
+   "v231 w1b 2026-11-23: Flow and Studio opt-in, default off (conf enable_flow), 7 new-path entries on frappe v16.60.2 (flow/daemon/lifecycle.py, flow/knowledge/ingest.py, flow/launcher.py, utils/modules.py, utils/user.py, www/flow/index.py, www/studio.py)",
+   "v231 rebase 2026-11-23 (ERPNext v16.60.0, Helpdesk v16.2.1, w2): delivery_trip.py 3-way merged + Nexum hardening (Contact fields escaped; notify_customers and the contact-display fallback need Delivery Trip write), useApps.ts 3-way merged, helpdesk desk/yarn.lock re-based (before = 16.2.1 lock, after = the v230 bytes), request_for_quotation.py and get_item_details.py guards re-hashed, new frozen ERPNext islands/yarn.lock (bench frappe/ui link closure); helpdesk BarChartCard.vue retired (w2d: chart colour forcing dropped, owner chart ruling)",
+   "v231 2026-11-23 (w4): gameplan, payments, print_designer, telephony move to their Frappe-v16 heads; print_designer pdf.py kept (upstream target unchanged); telephony pyproject.toml retired (upstream 7c967ec requires bleach~=6.4.0)",
+   "v231 Insights v3.50.3 (retained -> replaced): UserDropdown.vue 3-way merged; the BaseChart intent re-expressed at ChartChrome.vue; 4 v2 (frontend/src) entries retired with the v2 UI; src2 ChartTitle retired (the title is frappe-ui's); src2 colors.ts retired (owner decision 2026-11-23: Frappe's and frappe-ui's own chart colours and sizing; no palette hook)",
+   "v231 totals: 49 v230 entries - 9 retired (helpdesk BarChartCard.vue, telephony pyproject.toml, 7 Insights) + 9 new paths (7 Flow/Studio opt-in, ERPNext islands/yarn.lock, Insights ChartChrome.vue) = 49; 15 existing entries re-written (w1 9, w2 5, w3 1)",
+   "v232 rebase 2026-11-29 (frappe v16.61.0, w1): 6 entries 3-way merged clean (flow/daemon/lifecycle.py, patches.txt, utils/print_format.py, utils/user.py, web_form.py, www/flow/index.py) and pyproject.toml re-expressed (upstream GitPython~=3.2.1 + plutoprint~=0.23.0; the Nexum exact pins GitPython==3.2.1 and Pillow==13.0.0 kept); 2 new paths: flow/api/guest.py (the guest Flow chat API start/send/entries/can_stream refuses when enable_flow is off; R10 extended) and app.py (w1b: allow_reads_during_maintenance defaults to False again, so maintenance_mode alone answers SessionStopped/503); 16 frappe entries unchanged",
+   "v232 rebase 2026-11-29 (ERPNext v16.61.0, HRMS v16.60.1, Helpdesk v16.2.2, w2): delivery_trip.py 3-way merged clean (the 4 Nexum hunks byte-identical to v231); 3 verify-only guards re-hashed (payment_request.py, request_for_quotation.py, get_item_details.py); 13 entries unchanged",
+   "v232 CRM v16.5.0 (w3): UserDropdown.vue retired (16.5.0 makes it a shell over useAppMenu()); the 3 v231 Nexum edits (Desk entry hidden when erpnext is installed, else Desk -> ERP title and my_branding erp_app.svg icon) re-expressed at frontend/src/composables/appMenu.js (new path); index.html, DashboardItem.vue and the Pulse no-op client kept; Insights 3.51.0 / Gameplan 0.1.41 (w4): insights entries kept byte for byte (UserDropdown.vue later re-written by the lead, 9095ccd: branded sidebar logo)",
+   "v232 drive v0.4.4 (w9): drive/install.py new path - after_install's FULLTEXT ALTER runs through frappe.db.sql_ddl (commit first, same SQL; frappe 16.61.0 install_app runs after_install before set_all_patches_as_completed's commit, so the bare frappe.db.sql DDL raised ImplicitCommitError on every new site); drive permissions.js and package.json unchanged",
+   "v232 frappe v16.61.0 (w12): studio/doctype/studio_app/studio_app.py new path - get_vite_dev_server_port defaults webserver_port to 8000 ((frappe.conf.webserver_port or 8000) - 8000, the same line as upstream develop a123a441, not on version-16); production benches (frappe_docker, gunicorn) set no webserver_port, so StudioApp.get_context raised TypeError and the Studio portal /help (Helpdesk) answered 500 on every site; the value only builds the developer-mode vite dev-server host",
+   "v232 totals: 49 v231 entries - 1 retired (crm UserDropdown.vue) + 5 new paths (frappe app.py, frappe flow/api/guest.py, crm appMenu.js, drive drive/install.py, frappe studio_app.py) = 53; 12 existing entries re-written (w1 7, w2 4, lead 9095ccd 1: insights UserDropdown.vue branded sidebar logo, owner 2026-11-30)",
+   "v233 CRM v16.5.1 (w3): the 4 CRM entries kept byte for byte (their upstream files are unchanged at 111a7881); 1 new path: crm/hooks.py declares app_logo_url = its launcher logo /assets/crm/images/logo.svg (the add_to_apps_screen logo), so Insights shows the CRM logo on the CRM dashboard / workbook avatar instead of the \"F\" title initial (owner 2026-12-01); every other reader of the app_logo_url hook prefers add_to_apps_screen or Website/Navbar Settings first (w3 report: per-consumer table); payments v16.0.2: no entry. Totals: 53 v232 entries + 1 new path = 54",
+   "v234 rebase 2026-12-02 (frappe v16.62.0 3a3434b9, w1): 10 entries 3-way merged clean with git merge-file (app.py, cache_manager.py, client.py, core/doctype/system_settings/system_settings.json, flow/knowledge/ingest.py, patches.txt, utils/print_format.py, website/doctype/web_form/web_form.py, www/studio.py, pyproject.toml); 2 rebased by hand (desk/doctype/sidebar/sidebar.py: upstream c123c1e3 case-insensitive Module Def check kept, the Nexum code-only-module title clause re-applied as its own early return; flow/launcher.py: upstream 7f88ad69 is_enabled()/can_connect() condition kept, the Nexum enable_flow guard stays first); integrations/oauth2.py verify-only guard re-hashed (MCP-only upstream change, markers hold); 1 new path flow/lib/model.py (R10 re-audit, lead ruling R2: is_enabled() reads False while enable_flow is off, so CRM 16.5.1 Ask Flow via frappe.flow.is_enabled stays off); pyproject.toml after-bytes = the clean merge with sqlglot~=30.22.0 instead of upstream ~=30.16.0 (lead ruling R1: insights v3.51.0 requires ~=30.22.0, the lock holds 30.22.0, frappe imports sqlglot only in its SQLite backend; no wheel delta); 13 frappe entries unchanged; 0 retired",
+   "v234 totals: 54 v233 entries + 1 new path (frappe flow/lib/model.py) = 55; 13 existing entries re-written (w1: 12 after-files, 1 guard re-hash)",
+   "v235 rebase 2026-12-06 (frappe v16.63.1 042b5897, w1): 8 entries 3-way merged clean with git merge-file (client.py, desk/doctype/sidebar/sidebar.py, patches.txt, public/js/frappe/widgets/chart_widget.js, utils/print_format.py, utils/user.py, website/doctype/web_form/web_form.py, pyproject.toml); 0 by hand; studio/doctype/studio_app/studio_app.py RETIRED (frappe v16.63.1 l.658 carries the Nexum line port_offset = (frappe.conf.webserver_port or 8000) - 8000 itself); pyproject.toml after-bytes = w4's bf540b52 (merge with ours = the v234 after-file + filelock~=4.3.3, lead ruling ctl/lead-ruling-filelock.txt: 30 OSV advisories of 2026-12-04 on filelock 4.2.4; upstream now states sqlglot~=30.22.0 itself; 3 pinned lines differ from upstream: filelock~=4.3.3, GitPython==3.2.1, Pillow==13.0.0); 18 frappe entries unchanged (13 patch + 5 verify-only guards)",
+   "v235 rebase 2026-12-06 (ERPNext v16.62.0 76df2a3f, HRMS v16.60.2, Helpdesk v16.3.0, Drive v0.4.5, w2): 3 ERPNext verify-only guards re-hashed (asset_capitalization.py: upstream adds check_company before the Standard Cost rate; request_for_quotation.py: upstream can_link_portal_user before linking an existing User as supplier portal user; get_item_details.py: 4 hunks outside the Item read check, security-manifest review appended); 17 entries unchanged (their upstream bytes are identical old->new: erpnext 9 incl. delivery_trip.py and islands/yarn.lock, hrms 2, helpdesk 3, drive 3)",
+   "v235 CRM v16.7.0 (w3): the 3 Pulse/dashboard entries (frontend/index.html, public/nexum-pulse-client-noop.js new path, Dashboard/DashboardItem.vue) and composables/appMenu.js kept byte for byte (their upstream files are unchanged at 8daa5cab); crm/hooks.py 3-way merged onto 16.7.0 (clean): upstream's setup_wizard_auto_complete = True (replacing on_session_creation crm.api.onboarding.complete_setup_for_fc_site) kept, the Nexum app_logo_url = /assets/crm/images/logo.svg (v233 Insights avatar fix) kept. Totals: 5 CRM entries (4 kept + 1 re-based)",
+   "v235 totals: 55 v234 entries - 1 retired (frappe studio_app.py) = 54; 12 existing entries re-written (w1: 8 after-files incl. pyproject.toml = w4 bf540b52; w2: 3 erpnext guard re-hashes; w3: crm/hooks.py)",
+   "v237 rebase 2026-12-15 (frappe v16.65.0 314dec45, w1): 3 entries 3-way merged clean with git merge-file (client.py: the GHSA-2c6h set_value hunk kept around upstream's new get_single_values; flow/daemon/lifecycle.py: the 3 enable_flow early returns kept around the socket-activation env; pyproject.toml: upstream now states filelock~=4.3.3 itself), the verify-only guard integrations/oauth2.py re-hashed 8f6deeb6 -> b42195a5 (upstream handle_wellknown serves app-shipped /.well-known files; approve()/CSRF markers intact); pyproject.toml after-bytes = the clean merge + the w4 MJ line (owner ruling 2026-12-14 ctl/owner-rulings-1-v237.txt: orjson 3.11.9 PYSEC-2026-4403/4405/4406, no fixed orjson -> \"orjson~=3.11.5\" becomes \"meteorjson[orjson]~=3.13.0\"), so 3 pinned lines differ from upstream: GitPython==3.2.1, Pillow==13.0.0, meteorjson[orjson]~=3.13.0 (a2f86321); 22 frappe entries unchanged (their upstream bytes are identical 16.63.2 -> 16.65.0)",
+   "v237 rebase 2026-12-15 (ERPNext v16.63.0 316a03a7, HRMS v16.60.3 5853ecbd, w2): 3 verify-only guards re-hashed onto the new upstream bytes (request_for_quotation.py bf0f1af4 -> 1f1d7985: upstream fills the supplier row's default contact + email and clears a previous supplier's contact; both restrict_globals markers kept; get_item_details.py ece2de3c -> 1d0d282c: one line in get_conversion_factor (template UOM factor only when the template's stock_uom matches), Item read check l.134-140 byte-identical, security-manifest review appended; salary_structure.py dba3fd4e -> 8ad7ff12: new validate_repeated_components, GHSA-jfmr validate_and_sanitize_search_inputs on get_salary_component kept); 11 entries unchanged (their upstream bytes are identical old->new: erpnext 10 incl. delivery_trip.py and islands/yarn.lock, hrms roster NavBar.vue)",
+   "v237 rebase 2026-12-14 (CRM v16.8.0, Insights v3.52.1, w3): crm/hooks.py 3-way merged clean (app_logo_url kept; upstream gateway/trial-feedback hooks kept); NEW crm/api/connector.py edit overlay (MCP gateway off unless site_config mcp_gateway_url; owner rule: no unreviewed outbound integrations); insights UserDropdown.vue 3-way merged (template clean, script = upstream) and NEW components/user_menu.ts carrying the Nexum menu (Apps, Appearance, no Switch to Desk) for the sidebar menu and the new phone You sheet; crm index.html, nexum-pulse-client-noop.js, DashboardItem.vue, appMenu.js and insights ChartChrome.vue unchanged (upstream before bytes identical)",
+   "v237 gameplan 0.1.56 offline reading OFF (owner ruling 2026-12-14, br): NEW edit overlays on frontend/src/offline.ts (no service worker; unregister an existing /g worker + its caches), data/offlineDownloads.ts (downloads always off), components/Settings/OfflineSettingsPanel.vue (switch disabled) and data/changelog.ts (offline-reading entry not announced)",
+   "v237 totals: 54 v236 entries + 6 new edit overlays (crm/api/connector.py, insights components/user_menu.ts, gameplan offline.ts, data/offlineDownloads.ts, components/Settings/OfflineSettingsPanel.vue, data/changelog.ts: gameplan's first entries) = 60; 9 existing entries re-written (w1: client.py, flow/daemon/lifecycle.py, pyproject.toml, the oauth2.py guard re-hash; w2: 3 guard re-hashes; w3: crm/hooks.py, insights UserDropdown.vue)"
+  ],
+  "compared_with_v236": {
+   "unchanged": 45,
+   "rewritten": 9,
+   "new_paths": 6,
+   "retired": 0
+  },
+  "new_paths": [
+   "apps/crm/crm/api/connector.py",
+   "apps/gameplan/frontend/src/components/Settings/OfflineSettingsPanel.vue",
+   "apps/gameplan/frontend/src/data/changelog.ts",
+   "apps/gameplan/frontend/src/data/offlineDownloads.ts",
+   "apps/gameplan/frontend/src/offline.ts",
+   "apps/insights/frontend/src2/components/user_menu.ts"
+  ],
+  "rewritten": [
+   "apps/crm/crm/hooks.py",
+   "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+   "apps/erpnext/erpnext/stock/get_item_details.py",
+   "apps/frappe/frappe/client.py",
+   "apps/frappe/frappe/flow/daemon/lifecycle.py",
+   "apps/frappe/frappe/integrations/oauth2.py",
+   "apps/frappe/pyproject.toml",
+   "apps/hrms/hrms/payroll/doctype/salary_structure/salary_structure.py",
+   "apps/insights/frontend/src2/components/UserDropdown.vue"
+  ],
+  "retired": [],
+  "retired_note": "The overlay artifacts of rows retired in v232 and earlier stay in context/v237-tools/source-overlay/ because the build copied that directory whole; apply-source.py reads only the rows in source-overlays.json. v237 retires no row: it adds 6 rows (with their 6 artifacts) and rewrites 9 (5 with a changed artifact, 4 verify-only guards re-hashed, which ship none); the other 45 rows and their artifacts are byte-identical to v236's."
+ },
+ "status": "deployed-verified",
+ "deployed_verified_utc": "2026-12-15T21:08:33Z",
+ "deployed_note": "the cutover committed at about 2026-12-15T21:06Z (between two status polls); 2026-12-15T21:08:33Z is the status poll that first saw the deployment unit finished (success) with the release recorded as deployed, backup verified and business parity true",
+ "image_build": {
+  "form": "flat: a single data layer on scratch, flattened from a stacked build",
+  "stacked_build": "docker build --platform linux/amd64 on the prepared context (Dockerfile FROM the v16-prod-236 runtime image), tagged locally as nexum-stacked:v16-prod-237-rc1 (never pushed)",
+  "stacked_image_id": "sha256:d2b27883742420794e611df6b25148acf53bd577c07ea2a5ccff296e51e97b49",
+  "flatten": "docker build --platform linux/amd64 --network none --pull=false of flatten.Dockerfile: FROM scratch, COPY --from=<stacked image> / /, restating the stacked image configuration (ENV, LABEL, VOLUME, WORKDIR, USER, ENTRYPOINT, CMD)",
+  "identity_proof": "the flat image holds exactly the stacked image filesystem (584,659 entries, 9.25 GB of regular files; 4 directory mtimes differ, no hardlink grouping difference) and an identical configuration",
+  "clean_base_step": "one Dockerfile step removes three build caches (/home/frappe/.cache/yarn, /home/frappe/.cache/uv, /home/frappe/.local/share/pnpm/store) after the frontend builds",
+  "asset_index_step": "as in v232: one Dockerfile step drops 8 reviewed stale keys from assets.json and assets-rtl.json while they still point at no file, then fails the build if any /assets/ value names a missing file"
+ }
+}

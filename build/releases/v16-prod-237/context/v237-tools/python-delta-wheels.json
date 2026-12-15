@@ -1,0 +1,60 @@
+{
+  "platform": "linux x86_64 (glibc<=2.36)",
+  "python": "3.14",
+  "wheels": {
+    "frappe-flow": {
+      "filename": "frappe_flow-0.1.30-py3-none-any.whl",
+      "requires_dist": [
+        "fastapi>=0.115",
+        "httpx>=0.28",
+        "litellm==1.103.2",
+        "markdownify<2,>=1.2",
+        "pillow>=11.0",
+        "pydantic>=2.9",
+        "python-multipart>=0.0.20",
+        "pyyaml>=6.0",
+        "redis>=5.0",
+        "textual>=8.2.8",
+        "uvicorn>=0.34",
+        "pytest-asyncio>=0.24; extra == \"dev\"",
+        "pytest>=8.3; extra == \"dev\"",
+        "ruff>=0.9; extra == \"dev\"",
+        "textual-dev>=1.8.0; extra == \"dev\"",
+        "ty>=0.0.65; extra == \"dev\""
+      ],
+      "requires_python": ">=3.14",
+      "sdist_present": true,
+      "sha256": "84ec434b01a5ecbf1949a6fdbb8bb8805df1184bc270fc0420b11f9067ba6dab",
+      "size": 3977417,
+      "upload_time_iso_8601": "2026-12-08T23:01:04.974676Z",
+      "url": "https://files.pythonhosted.org/packages/65/6e/12e446bf7ec102e9e8987d2f2b5bce9a145957df1863ff4394548e16089b/frappe_flow-0.1.30-py3-none-any.whl",
+      "version": "0.1.30"
+    },
+    "meteorjson": {
+      "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "requires_dist": [
+        "meteorjson-orjson~=0.1.0; extra == \"orjson\""
+      ],
+      "requires_python": ">=3.10",
+      "sdist_present": true,
+      "sha256": "c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a",
+      "size": 131918,
+      "upload_time_iso_8601": "2026-12-09T17:06:08.340516Z",
+      "url": "https://files.pythonhosted.org/packages/2e/71/b097f6d91cd6e08ca8e1b902a8deaf4be5cfee701fdb5b2dec318d8adb91/meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "3.13.0"
+    },
+    "meteorjson-orjson": {
+      "filename": "meteorjson_orjson-0.1.0-py3-none-any.whl",
+      "requires_dist": [
+        "meteorjson<4,>=3.12"
+      ],
+      "requires_python": ">=3.10",
+      "sdist_present": true,
+      "sha256": "a6fb3a285d6a8388b5aaf9de3ff721acedcb3b195a98c9767f4ede9998e6db40",
+      "size": 3712,
+      "upload_time_iso_8601": "2026-12-09T16:30:03.676986Z",
+      "url": "https://files.pythonhosted.org/packages/7e/27/8a3aabac89abee7eac62dec376244d9433224db29dbe7dfe4b9ca708f4c8/meteorjson_orjson-0.1.0-py3-none-any.whl",
+      "version": "0.1.0"
+    }
+  }
+}
