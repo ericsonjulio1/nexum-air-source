@@ -61,7 +61,8 @@ fixtures = [
 
 after_install = [
 	"my_branding.branding.reconcile_workspaces",
-	# CRM morning digest starts off where crm is already installed (owner D1, see crm_defaults.py)
+	# Where crm is already installed: CRM morning digest starts off (owner D1) and CRM never
+	# seeds demo data (R-CRM-1, v237); see crm_defaults.py
 	"my_branding.crm_defaults.after_install",
 ]
 
@@ -106,6 +107,9 @@ after_migrate = [
 	"my_branding.demo.reconcile_demo_health",
 	# DEMORESET-01b: CRM's dropdown sync a second time, so a migrate ends on the normalised rows
 	"my_branding.crm_defaults.resync_crm_dropdown_items",
+	# R-CRM-1 (v237): CRM 16.8 seeds demo data on a System Manager's first /crm visit; every site
+	# with crm gets the no-demo-data key unless one is set (see crm_defaults.py 2.)
+	"my_branding.crm_defaults.ensure_no_demo_seeding",
 	# UX plan 2026-08-23: owner-first Home + module Getting-started panels, and the
 	# per-plan simple-mode property setters (Free/Essentials).
 	"my_branding.home.reconcile_home_workspace",
@@ -257,7 +261,7 @@ override_whitelisted_methods = {
 
 # before_app_install = "my_branding.utils.before_app_install"
 # CRM installed after my_branding (a paid plan change): its morning digest starts off
-# (owner D1, see crm_defaults.py).
+# (owner D1) and CRM never seeds demo data (R-CRM-1, v237); see crm_defaults.py.
 after_app_install = ["my_branding.crm_defaults.after_app_install"]
 
 # Integration Cleanup

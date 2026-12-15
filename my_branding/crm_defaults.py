@@ -21,6 +21,19 @@
    setup_guard.autocomplete_setup stored "1" to stop the seeding, so every tenant showed the card.
    NO_DEMO_DATA still stops the seeding and is not "1". Sites that really hold CRM demo data keep "1".
 
+   CRM 16.8 seeds on its own (R-CRM-1, v237): crm/www/crm.py get_context calls
+   crm.demo.api.queue_demo_data() whenever a System Manager opens /crm while FCRM Settings
+   setup_completed is 0, and it seeds unless crm_demo_data_created or the new
+   crm_demo_data_discarded is set. setup_guard stores NO_DEMO_DATA only on sites that had crm at
+   provisioning; a site that gets crm later (a paid plan change) had neither key and would be seeded
+   with @example.com demo users (assignment mails hard-bounce at Resend). ensure_no_demo_seeding
+   stores NO_DEMO_DATA on every site with crm where CRM itself would seed (neither key set): when crm
+   is installed after my_branding (after_app_install), when my_branding is installed after crm
+   (after_install), and on every migrate (after_migrate: tenants that got crm before v237, restored
+   backups, the nightly demo restore). It never changes a key that is set, so a site holding real
+   demo data ("1"), a site that discarded it, and every tenant setup_guard already guarded keep
+   their value, and a second run writes nothing.
+
 3. CRM's dropdown sync runs twice per migrate (DEMORESET-01b, v235).
    crm.fcrm.doctype.fcrm_settings.fcrm_settings.after_migrate -> sync_table("dropdown_items", ...)
    APPENDS a missing standard item as given by the hook; the "help" item has no parent_submenu key,
@@ -40,6 +53,7 @@ CRM_DIGEST_PATCH = "crm.patches.v1_0.enable_morning_digest"
 
 DEMO_STATE_KEY = "crm_demo_data_created"  # crm.demo.api.DEMO_STATE_KEY
 DEMO_LEADS_KEY = "crm_demo_leads"  # crm.demo.api.DEMO_LEADS_KEY: set only when demo data was created
+DEMO_DISCARDED_KEY = "crm_demo_data_discarded"  # crm.demo.api.DEMO_DISCARDED_KEY (CRM 16.8)
 NO_DEMO_DATA = "0"
 
 
@@ -61,15 +75,39 @@ def turn_off():
 def after_app_install(app_name):
 	if app_name == "crm":
 		turn_off()
+		_guard_demo_seeding()
 
 
 def after_install():
 	turn_off()
+	ensure_no_demo_seeding()
 
 
 def skip_demo_data():
 	"""Before CRM's setup-wizard hook runs: never seed demo data, and do not claim any exists."""
 	frappe.db.set_default(DEMO_STATE_KEY, NO_DEMO_DATA)
+
+
+def _stored_default(key):
+	# The committed row, not the defaults cache: a stale cache must never make us overwrite a "1".
+	return frappe.db.get_value("DefaultValue", {"parent": "__default", "defkey": key}, "defvalue")
+
+
+def _guard_demo_seeding():
+	"""Where CRM would seed demo data (neither key set, crm.demo.api.queue_demo_data's own test),
+	store NO_DEMO_DATA. Returns whether it wrote."""
+	if _stored_default(DEMO_STATE_KEY) or _stored_default(DEMO_DISCARDED_KEY):
+		return False
+	skip_demo_data()
+	return True
+
+
+def ensure_no_demo_seeding():
+	"""Every site with crm: CRM never seeds demo data by itself (R-CRM-1, see 2. above).
+	after_install / after_migrate. Returns whether it wrote."""
+	if "crm" not in frappe.get_installed_apps():
+		return False
+	return _guard_demo_seeding()
 
 
 def clear_false_demo_claim():
