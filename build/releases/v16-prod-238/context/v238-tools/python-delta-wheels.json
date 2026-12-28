@@ -1,0 +1,85 @@
+{
+  "platform": "linux x86_64 (glibc<=2.36)",
+  "python": "3.14",
+  "wheels": {
+    "frappe-flow": {
+      "filename": "frappe_flow-0.1.31-py3-none-any.whl",
+      "requires_dist": [
+        "fastapi>=0.115",
+        "httpx>=0.28",
+        "markdownify<2,>=1.2",
+        "pillow>=11.0",
+        "pydantic>=2.9",
+        "python-multipart>=0.0.20",
+        "pyyaml>=6.0",
+        "redis>=5.0",
+        "textual>=8.2.8",
+        "uvicorn>=0.34",
+        "pytest-asyncio>=0.24; extra == \"dev\"",
+        "pytest>=8.3; extra == \"dev\"",
+        "ruff>=0.9; extra == \"dev\"",
+        "textual-dev>=1.8.0; extra == \"dev\"",
+        "ty>=0.0.65; extra == \"dev\""
+      ],
+      "requires_python": ">=3.14",
+      "sdist_present": true,
+      "sha256": "09367d0a38a8d3a3ece430e058ed57d777b2221728db45e1e1eb9bc475d99295",
+      "size": 3989234,
+      "upload_time_iso_8601": "2026-12-16T04:58:58.336410Z",
+      "url": "https://files.pythonhosted.org/packages/00/44/d0211e8ce3beadcd8a72696d260abedb37aba07cfeb7a870791bbccc14af/frappe_flow-0.1.31-py3-none-any.whl",
+      "version": "0.1.31"
+    },
+    "pypdf": {
+      "filename": "pypdf-7.4.2-py3-none-any.whl",
+      "requires_dist": [
+        "typing_extensions>=4.0; python_version < \"3.11\"",
+        "brotli>=1.2.0; extra == \"brotli\"",
+        "cryptography>=43; extra == \"crypto\"",
+        "pycryptodome; extra == \"cryptodome\"",
+        "flit; extra == \"dev\"",
+        "pip-tools; extra == \"dev\"",
+        "pre-commit; extra == \"dev\"",
+        "pytest-cov; extra == \"dev\"",
+        "pytest-socket; extra == \"dev\"",
+        "pytest-timeout; extra == \"dev\"",
+        "pytest-xdist; extra == \"dev\"",
+        "wheel; extra == \"dev\"",
+        "myst-parser; extra == \"docs\"",
+        "sphinx; extra == \"docs\"",
+        "sphinx-rtd-theme; extra == \"docs\"",
+        "fonttools; extra == \"fonts\"",
+        "arabic-reshaper; extra == \"full\"",
+        "brotli>=1.2.0; extra == \"full\"",
+        "cryptography>=43; extra == \"full\"",
+        "fonttools; extra == \"full\"",
+        "pillow>=8.0.0; extra == \"full\"",
+        "python-bidi; extra == \"full\"",
+        "pillow>=8.0.0; extra == \"image\"",
+        "arabic-reshaper; extra == \"rtl-text\"",
+        "python-bidi; extra == \"rtl-text\""
+      ],
+      "requires_python": ">=3.10",
+      "sdist_present": true,
+      "sha256": "50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7",
+      "size": 441183,
+      "upload_time_iso_8601": "2026-12-19T09:25:08.781512Z",
+      "url": "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl",
+      "version": "7.4.2"
+    },
+    "sqlparse": {
+      "filename": "sqlparse-0.6.1-py3-none-any.whl",
+      "requires_dist": [
+        "build; extra == \"dev\"",
+        "furo; extra == \"doc\"",
+        "sphinx; extra == \"doc\""
+      ],
+      "requires_python": ">=3.10",
+      "sdist_present": true,
+      "sha256": "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f",
+      "size": 51200,
+      "upload_time_iso_8601": "2026-11-01T18:06:47.434639Z",
+      "url": "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl",
+      "version": "0.6.1"
+    }
+  }
+}

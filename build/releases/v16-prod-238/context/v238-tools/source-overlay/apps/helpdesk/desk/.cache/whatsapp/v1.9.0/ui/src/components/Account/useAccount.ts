@@ -1,0 +1,197 @@
+import { computed, reactive, ref, toValue, watch } from "vue";
+import { call } from "frappe-ui";
+import {
+  MAPPING_SLOTS,
+  type AccountController,
+  type FieldOption,
+  type MappingSlot,
+  type UseAccountOptions,
+  type WebhookState,
+  type WhatsAppAccount,
+} from "./types";
+import { credentialsChanged } from "./webhook";
+import { withoutNulls } from "../../utils/savedDoc";
+import { serverErrorMessage } from "../../utils/serverError";
+
+const DOCTYPE = "WA Account";
+const ACCOUNT_API = "whatsapp.whatsapp.doctype.wa_account.wa_account";
+const OPTIONS_API = `${ACCOUNT_API}.get_append_fields`;
+
+export function emptyAccount(defaults: Partial<WhatsAppAccount> = {}): WhatsAppAccount {
+  return {
+    doctype: DOCTYPE,
+    status: "Active",
+    auto_read_receipts: 0,
+    disabled: 0,
+    // copied, so editing a new account never edits the host's defaults
+    ...JSON.parse(JSON.stringify(defaults)),
+  };
+}
+
+export function useAccount(options: UseAccountOptions = {}): AccountController {
+  const docName = ref(toValue(options.name) || "");
+  const blank = () => emptyAccount(options.defaults);
+  const doc = ref<WhatsAppAccount>(blank());
+  // Starts equal to the blank document, so an account is not dirty while it loads.
+  const loadedJson = ref(JSON.stringify(doc.value));
+  const loading = ref(false);
+  const saving = ref(false);
+  const error = ref<unknown>(null);
+  const webhook = ref<WebhookState | null>(null);
+  const webhookBusy = ref(false);
+  const subscribedOnSave = ref<WebhookState | null>(null);
+
+  const managedDoctypes = ref<string[]>([]);
+  watch(
+    () => doc.value.app,
+    (app) =>
+      call<string[]>(`${ACCOUNT_API}.get_managed_append_doctypes`, app ? { app } : {}).then(
+        (doctypes) => (managedDoctypes.value = doctypes)
+      ),
+    { immediate: true }
+  );
+
+  const fieldOptions = reactive(new Map<string, Record<MappingSlot, FieldOption[]>>());
+  const pendingOptions = new Map<string, Promise<void>>();
+
+  const isNew = computed(() => !docName.value);
+  const isDirty = computed(() => JSON.stringify(doc.value) !== loadedJson.value);
+
+  function optionsFor(doctype: string | undefined, slot: MappingSlot): FieldOption[] {
+    if (!doctype) return [];
+    return fieldOptions.get(doctype)?.[slot] ?? [];
+  }
+
+  function loadOptions(doctype: string): Promise<void> {
+    if (fieldOptions.has(doctype)) return Promise.resolve();
+    const pending = pendingOptions.get(doctype);
+    if (pending) return pending;
+
+    const request = call<Record<MappingSlot, FieldOption[]>>(OPTIONS_API, { target_doctype: doctype })
+      .then((options) => {
+        fieldOptions.set(doctype, options);
+      })
+      .finally(() => pendingOptions.delete(doctype));
+    pendingOptions.set(doctype, request);
+    return request;
+  }
+
+  function adopt(account: WhatsAppAccount) {
+    doc.value = account;
+    loadedJson.value = JSON.stringify(account);
+  }
+
+  async function reload() {
+    if (!docName.value) {
+      adopt(blank());
+      return;
+    }
+    const name = docName.value;
+    loading.value = true;
+    error.value = null;
+    try {
+      const account = await call<WhatsAppAccount>("frappe.client.get", { doctype: DOCTYPE, name });
+      // A slower load for a name the host has since moved on from must not win.
+      if (docName.value !== name) return;
+      adopt(account);
+    } catch (e) {
+      if (docName.value === name) error.value = e;
+    } finally {
+      if (docName.value === name) loading.value = false;
+    }
+  }
+
+  async function save(): Promise<string | null> {
+    if (saving.value) return null;
+    const name = docName.value;
+    const before = isNew.value ? null : (JSON.parse(loadedJson.value) as WhatsAppAccount);
+    const subscribe = credentialsChanged(before, doc.value);
+    saving.value = true;
+    error.value = null;
+    subscribedOnSave.value = null;
+    try {
+      const method = isNew.value ? "frappe.client.insert" : "frappe.client.save";
+      const saved = await call<WhatsAppAccount>(method, { doc: doc.value });
+      // The host may have moved on to another document while the save was in flight.
+      if (docName.value !== name) return saved.name!;
+      docName.value = saved.name!;
+      // Adopted in place of a reload, so the form stays on screen and only Save shows the wait.
+      adopt(withoutNulls(saved));
+      if (subscribe && doc.value.business_id) await ensureWebhook();
+      return docName.value;
+    } catch (e) {
+      if (docName.value === name) error.value = e;
+      return null;
+    } finally {
+      saving.value = false;
+    }
+  }
+
+  /**
+   * Runs a webhook call for the current account; a call for an account since left is dropped.
+   * `silent` is for a call the user did not start, which must not show as busy.
+   */
+  async function webhookCall(method: string, { silent = false } = {}): Promise<WebhookState | null> {
+    const name = docName.value;
+    if (!silent) webhookBusy.value = true;
+    try {
+      const state = await call<WebhookState>(`${ACCOUNT_API}.${method}`, { account: name });
+      if (docName.value !== name) return null;
+      webhook.value = state;
+      return state;
+    } finally {
+      if (!silent && docName.value === name) webhookBusy.value = false;
+    }
+  }
+
+  /** The account is saved by now, so a failure is reported on `subscribedOnSave`, never thrown. */
+  async function ensureWebhook() {
+    try {
+      subscribedOnSave.value = await webhookCall("ensure_webhook_subscription", { silent: true });
+    } catch (e) {
+      subscribedOnSave.value = {
+        subscribed: false,
+        subscribed_apps: [],
+        shared_with: [],
+        error: serverErrorMessage(e),
+      };
+    }
+  }
+
+  function setAppendTo(doctype: string | null) {
+    doc.value.append_to = doctype ?? "";
+    for (const slot of MAPPING_SLOTS) doc.value[slot] = "";
+  }
+
+  watch(
+    () => toValue(options.name) || "",
+    (name) => {
+      docName.value = name;
+      webhook.value = null;
+      webhookBusy.value = false;
+      reload();
+    },
+    { immediate: true }
+  );
+
+  return reactive({
+    doc,
+    loading,
+    saving,
+    isDirty,
+    isNew,
+    error,
+    save,
+    reload,
+    setAppendTo,
+    loadOptions,
+    optionsFor,
+    managedDoctypes,
+    webhook,
+    webhookBusy,
+    subscribedOnSave,
+    checkWebhook: (options?: { silent?: boolean }) =>
+      webhookCall("check_webhook_subscription", options).then(() => {}),
+    unsubscribeWebhook: () => webhookCall("unsubscribe_webhook").then(() => {}),
+  }) as AccountController;
+}
