@@ -134,6 +134,69 @@
 		}, 200);
 	}
         },
+        connectAiTab: function () {
+// Frappe 16.67 (user_settings_dialog.js _connect_ai_tab) gives every desk user's My Settings
+// a "Connect AI" tab (id "connect-ai"): "Let AI agents such as Claude or ChatGPT work on this
+// site", the site's /api/v2/mcp URL with a Copy button, and links to docs.frappe.io and
+// github.com/frappe/frappectl. MCP is off on Nexum Air sites (System Settings enable_mcp 0,
+// the endpoint answers 404), so the tab advertised a feature that is off, with Frappe links.
+// Drop the tab while MCP is off (boot nx_mcp_enabled, my_branding.boot); it comes back by
+// itself on a site that turns MCP on. System Settings' own AI Agents section is untouched.
+
+	var TAB = "connect-ai";
+	function mcpOn() {
+		return !!(frappe.boot && frappe.boot.nx_mcp_enabled === true);
+	}
+	function dropTab(tabs) {
+		if (!Array.isArray(tabs)) return tabs;
+		return tabs.map(function (group) {
+			if (!group || !Array.isArray(group.items)) return group;
+			var items = group.items.filter(function (item) {
+				return !(item && item.id === TAB);
+			});
+			return items.length === group.items.length ? group : Object.assign({}, group, { items: items });
+		});
+	}
+	function wrap() {
+		var D = frappe.ui && frappe.ui.SettingsDialog;
+		if (!D || !D.prototype || typeof D.prototype.make !== "function") return false;
+		if (D.prototype.__nxConnectAiDropped) return true;
+		var make = D.prototype.make;
+		D.prototype.make = function () {
+			try {
+				if (!mcpOn()) {
+					this.tabs = dropTab(this.tabs);
+					if (this.default_tab === TAB) this.default_tab = null; // first tab instead
+				}
+			} catch (err) {
+				/* keep the dialog as Frappe built it */
+			}
+			return make.apply(this, arguments);
+		};
+		if (typeof D.prototype.reset === "function") {
+			var reset = D.prototype.reset;
+			D.prototype.reset = function (tabs, default_tab) {
+				try {
+					if (!mcpOn()) {
+						tabs = dropTab(tabs);
+						if (default_tab === TAB) default_tab = null;
+					}
+				} catch (err) {
+					/* as above */
+				}
+				return reset.call(this, tabs, default_tab);
+			};
+		}
+		D.prototype.__nxConnectAiDropped = true;
+		return true;
+	}
+	if (!wrap()) {
+		var tries = 0;
+		var t = setInterval(function () {
+			if (wrap() || ++tries > 50) clearInterval(t);
+		}, 200);
+	}
+        },
         // Desk charts have NO adapter. Owner decision 2026-11-23 ("Let Frappe's own bar
         // sizing take over with its colors"): on Frappe 16.60 every desk chart keeps
         // Frappe's own colours and sizing. It supersedes the 2026-08-29 chart palette and

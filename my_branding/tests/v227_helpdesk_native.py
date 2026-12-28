@@ -89,6 +89,12 @@ def seed_hq_legacy():
             "custom_permission_rows": 4}
 
 
+# The toolkit's hq-upgrade lane seed of HQ's current shape (harness/step4/lab/helpdesk_state.py,
+# HQ_TEMPLATE_FIELDS): the default it sets and the Default-template fields it lays (fieldname, visible_to).
+HQ_CURRENT_SEED_DEFAULT = "v228_helpdesk_hq_current_seed"
+HQ_CURRENT_TEMPLATE_FIELDS = (("priority", "Agents"), ("ticket_type", "Everyone"), ("resolution_details", "Agents"))
+
+
 @unittest.skipUnless(os.environ.get("NEXUM_V227_HELPDESK_FIXTURES") == "1",
                      "Explicit v227 synthetic Helpdesk fixture gate only")
 class TestV227Helpdesk(FrappeTestCase):
@@ -222,9 +228,12 @@ class TestV227Helpdesk(FrappeTestCase):
                       "priority": priority}, attachments=[])
         self.assertEqual(ticket["raised_by"], self.CUSTOMER)
         self.assertEqual(ticket["priority"], priority)
-        self.assertNotIn("via_customer_portal", ticket)
+        # Helpdesk 16.4.0 replaced the check via_customer_portal by the select `source`
+        channel, portal = (("source", "Portal") if frappe.get_meta("HD Ticket").has_field("source")
+                           else ("via_customer_portal", 1))
+        self.assertNotIn(channel, ticket)
         frappe.set_user("Administrator")
-        self.assertEqual(frappe.db.get_value("HD Ticket", ticket["name"], "via_customer_portal"), 1)
+        self.assertEqual(frappe.db.get_value("HD Ticket", ticket["name"], channel), portal)
         replacement = self.other_priority(priority)
         frappe.set_user(self.CUSTOMER)
         with self.assertRaises(frappe.PermissionError):
@@ -283,8 +292,13 @@ class TestV227Helpdesk(FrappeTestCase):
             self.assertTrue(frappe.db.exists("Patch Log", {"patch": patch}))
 
     def test_real_hq_custom_permissions_upgrade(self):
-        if frappe.db.get_default("v227_helpdesk_hq_seed") != "1":
-            self.skipTest("Requires seed_hq_legacy on 1.31.0 before ordinary migrate")
+        # Two seeds reach this test: seed_hq_legacy above (Helpdesk 1.31.0, the template emptied) and, from the
+        # v238 hq-upgrade lane, the toolkit's harness seed of HQ's current shape (step4/lab/helpdesk_state.py: the
+        # same 15 Custom DocPerm rows + HQ's 3 Default-template fields), which sets v228_helpdesk_hq_current_seed.
+        # Everything but the template rows is the same for both.
+        current = frappe.db.get_default(HQ_CURRENT_SEED_DEFAULT) == "1"
+        if frappe.db.get_default("v227_helpdesk_hq_seed") != "1" and not current:
+            self.skipTest("Requires seed_hq_legacy on 1.31.0 (or the harness HQ current seed) before ordinary migrate")
         expected = {}
         for role in ("Agent", "Agent Manager", "All", "System Manager", "HD Customer", "HD Customer Manager"):
             expected[(role, 0)] = (1, 1)
@@ -295,7 +309,9 @@ class TestV227Helpdesk(FrappeTestCase):
         self.assertEqual(len(rows), 15)
         self.assertEqual(self.grants(), expected)
         self.assertTrue(all(row.create for row in rows if row.permlevel == 0))
-        self.assertEqual(frappe.db.count("HD Ticket Template Field", {"parent": "Default"}), 0)
+        template = frappe.get_all("HD Ticket Template Field", filters={"parent": "Default"}, fields=["fieldname", "visible_to"])
+        self.assertEqual(sorted((row.fieldname, row.visible_to) for row in template),
+                         sorted(HQ_CURRENT_TEMPLATE_FIELDS) if current else [])
         self.assertEqual(int(frappe.db.get_single_value("HD Settings", "show_ticket_field_permission_notice")), 1)
         for patch in ("harden_hd_ticket_field_permissions", "backfill_template_field_visible_to", "show_ticket_field_permission_notice"):
             self.assertTrue(frappe.db.exists("Patch Log", {"patch": "helpdesk.patches." + patch}))

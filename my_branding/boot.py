@@ -95,6 +95,14 @@ def boot_session(bootinfo):
 	except Exception:
 		frappe.log_error(title="my_branding idle lock bootinfo failed", message=frappe.get_traceback())
 
+	# v238 (Frappe 16.67): My Settings has a "Connect AI" tab advertising this site's MCP
+	# endpoint; compatibility.js (connectAiTab) drops it while MCP is off. frappe.mcp.handle
+	# answers 404 unless System Settings enable_mcp is on (0 on every Nexum Air site).
+	try:
+		bootinfo.nx_mcp_enabled = bool(frappe.get_system_settings("enable_mcp"))
+	except Exception:
+		bootinfo.nx_mcp_enabled = False
+
 
 def drop_app_portal_studio_apps(bootinfo):
 	"""Keep one launcher tile per app: drop the Studio App an installed app ships as its portal.

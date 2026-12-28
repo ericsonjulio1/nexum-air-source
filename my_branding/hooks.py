@@ -18,7 +18,7 @@ app_include_css = [
 	"/assets/my_branding/css/idle_lock.css?v=20261006a",
 ]
 app_include_js = [
-	"/assets/my_branding/js/compatibility.js?v=20261206-banners",
+	"/assets/my_branding/js/compatibility.js?v=20261220-connectai",
 	"/assets/my_branding/js/brand.js?v=20261022-architecture1",
 	"/assets/my_branding/js/navigation.js?v=20261016d",
 	# idle screen lock: warning, lock in place, unlock (see idle_lock.py)
@@ -132,6 +132,8 @@ doctype_js = {
 	"Sales Invoice": ["public/js/sales_invoice.js", "public/js/simple_mode.js"],
 	"Purchase Invoice": "public/js/simple_mode.js",
 	"Payment Entry": "public/js/simple_mode.js",
+	# v238: AI Agents tab keeps Frappe's MCP/frappectl help only while enable_mcp is on (system_settings.js)
+	"System Settings": "public/js/system_settings.js",
 }
 
 # Rebrand the "ERPNext" app title shown in the workspace sidebar header.
@@ -328,6 +330,12 @@ doc_events = {
 	},
 	"Print Format": {
 		"validate": "my_branding.pdf_guard.refuse_plutoprint_save",
+	},
+	# v238: a user who becomes owner-type (new System Manager) lands on Home at once — the
+	# after_migrate ensure_owner_landing rule at creation, so a new tenant's admin
+	# (provision-tenant.sh creates it after the only migrate) needs no later migrate.
+	"User": {
+		"before_save": "my_branding.owner_landing.land_new_owner",
 	},
 }
 

@@ -306,6 +306,54 @@ class TestHomeTileAndLanding(unittest.TestCase):
 			frappe.set_user("Administrator")
 			frappe.delete_doc("User", email, force=True, ignore_permissions=True)
 
+	def test_owner_lands_on_home_at_creation(self):
+		"""v238: the User before_save hook (owner_landing.land_new_owner) gives a new owner the
+		landing at insert, as provision-tenant.sh creates its admin after the only migrate."""
+		owner, staff = "nx-owner-landing-insert@example.com", "nx-owner-landing-staff@example.com"
+		try:
+			for email in (owner, staff):
+				if frappe.db.exists("User", email):
+					frappe.delete_doc("User", email, force=True, ignore_permissions=True)
+			u = frappe.get_doc({"doctype": "User", "email": owner, "first_name": "Owner Insert", "send_welcome_email": 0,
+				"roles": [{"role": "System Manager"}, {"role": "Sales User"}]})
+			u.insert(ignore_permissions=True)
+			self.assertEqual(frappe.db.get_value("User", owner, "default_workspace"), "Home")
+			frappe.set_user(owner)
+			frappe.cache.hdel("home_page", owner)
+			from frappe.website.utils import get_home_page
+			self.assertIn("home", get_home_page())
+			frappe.set_user("Administrator")
+
+			# an existing owner who cleared it keeps it cleared on an ordinary save
+			frappe.db.set_value("User", owner, "default_workspace", None, update_modified=False)
+			u = frappe.get_doc("User", owner)
+			u.first_name = "Owner Again"
+			u.save(ignore_permissions=True)
+			self.assertIsNone(frappe.db.get_value("User", owner, "default_workspace"))
+
+			# staff created without System Manager, given it later -> lands on Home then
+			s = frappe.get_doc({"doctype": "User", "email": staff, "first_name": "Staff", "send_welcome_email": 0,
+				"roles": [{"role": "Sales User"}]})
+			s.insert(ignore_permissions=True)
+			self.assertIsNone(frappe.db.get_value("User", staff, "default_workspace"))
+			s.reload()
+			s.add_roles("System Manager")
+			self.assertEqual(frappe.db.get_value("User", staff, "default_workspace"), "Home")
+		finally:
+			frappe.set_user("Administrator")
+			for email in (owner, staff):
+				frappe.delete_doc("User", email, force=True, ignore_permissions=True)
+
+
+class TestConnectAiBootFlag(unittest.TestCase):
+	def test_boot_carries_the_mcp_switch(self):
+		"""v238: compatibility.js connectAiTab drops My Settings > Connect AI unless boot says MCP is on."""
+		from my_branding import boot
+
+		info = frappe._dict(app_data=[])
+		boot.boot_session(info)
+		self.assertIs(info.nx_mcp_enabled, bool(frappe.get_system_settings("enable_mcp")))
+
 
 class TestInvoicePH(unittest.TestCase):
 	def test_print_format_json_in_sync_with_sources(self):
