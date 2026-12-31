@@ -1,0 +1,2679 @@
+{
+  "component_provenance": [
+    "v225 upstream.patch (22 files)",
+    "v225 security manifest (17 entries)",
+    "8fa2f6fb PDF/security + Print Designer routing",
+    "v225 migration cache/MCP/Drive menu",
+    "v225 frappe/ui and Helpdesk frozen locks",
+    "v227 rc8 CRM-only exact Pulse URL import map and inert ES module; owner 2026-11-04",
+    "v228 rebase 2026-11-07: 8 verify-only guards re-hashed and 6 entries 3-way merged onto Frappe 16.55.2/Helpdesk 16.1.0; 35 entries unchanged (RECIPE-r1.md)",
+    "v229 rebase 2026-11-13: 5 frappe entries 3-way merged onto Frappe 16.56.0 (cache_manager.py, system_settings.json, patches.txt, web_form.py, pyproject.toml) and 5 ERPNext verify-only guards re-hashed on ERPNext 16.55.0 (address.py, payment_request.py, process_statement_of_accounts.py, request_for_quotation.py, get_item_details.py); 39 entries unchanged (freeze/overlay-precheck.json)",
+    "v231 rebase 2026-11-23 (frappe v16.60.2, w1): 7 entries 3-way merged (client.py, system_settings.json, sidebar.py, patches.txt, print_format.py, web_form.py, pyproject.toml); chart_widget.js rebased by hand (the 2 NexumAir hunks upstream's release_chart/destroy does not carry); migrate.py retired to a verify-only guard (upstream setup_module_map(include_all_apps=False), PR #44902); 7 frappe entries unchanged",
+    "v231 w1b 2026-11-23: Flow and Studio opt-in, default off (conf enable_flow), 7 new-path entries on frappe v16.60.2 (flow/daemon/lifecycle.py, flow/knowledge/ingest.py, flow/launcher.py, utils/modules.py, utils/user.py, www/flow/index.py, www/studio.py)",
+    "v231 rebase 2026-11-23 (ERPNext v16.60.0, Helpdesk v16.2.1, w2): delivery_trip.py 3-way merged + Nexum hardening (Contact fields escaped; notify_customers and the contact-display fallback need Delivery Trip write), useApps.ts 3-way merged, helpdesk desk/yarn.lock re-based (before = 16.2.1 lock, after = the v230 bytes), request_for_quotation.py and get_item_details.py guards re-hashed, new frozen ERPNext islands/yarn.lock (bench frappe/ui link closure); helpdesk BarChartCard.vue retired (w2d: chart colour forcing dropped, owner chart ruling)",
+    "v231 2026-11-23 (w4): gameplan, payments, print_designer, telephony move to their Frappe-v16 heads; print_designer pdf.py kept (upstream target unchanged); telephony pyproject.toml retired (upstream 7c967ec requires bleach~=6.4.0)",
+    "v231 Insights v3.50.3 (retained -> replaced): UserDropdown.vue 3-way merged; the BaseChart intent re-expressed at ChartChrome.vue; 4 v2 (frontend/src) entries retired with the v2 UI; src2 ChartTitle retired (the title is frappe-ui's); src2 colors.ts retired (owner decision 2026-11-23: Frappe's and frappe-ui's own chart colours and sizing; no palette hook)",
+    "v231 totals: 49 v230 entries - 9 retired (helpdesk BarChartCard.vue, telephony pyproject.toml, 7 Insights) + 9 new paths (7 Flow/Studio opt-in, ERPNext islands/yarn.lock, Insights ChartChrome.vue) = 49; 15 existing entries re-written (w1 9, w2 5, w3 1)",
+    "v232 rebase 2026-11-29 (frappe v16.61.0, w1): 6 entries 3-way merged clean (flow/daemon/lifecycle.py, patches.txt, utils/print_format.py, utils/user.py, web_form.py, www/flow/index.py) and pyproject.toml re-expressed (upstream GitPython~=3.2.1 + plutoprint~=0.23.0; the Nexum exact pins GitPython==3.2.1 and Pillow==13.0.0 kept); 2 new paths: flow/api/guest.py (the guest Flow chat API start/send/entries/can_stream refuses when enable_flow is off; R10 extended) and app.py (w1b: allow_reads_during_maintenance defaults to False again, so maintenance_mode alone answers SessionStopped/503); 16 frappe entries unchanged",
+    "v232 rebase 2026-11-29 (ERPNext v16.61.0, HRMS v16.60.1, Helpdesk v16.2.2, w2): delivery_trip.py 3-way merged clean (the 4 Nexum hunks byte-identical to v231); 3 verify-only guards re-hashed (payment_request.py, request_for_quotation.py, get_item_details.py); 13 entries unchanged",
+    "v232 CRM v16.5.0 (w3): UserDropdown.vue retired (16.5.0 makes it a shell over useAppMenu()); the 3 v231 Nexum edits (Desk entry hidden when erpnext is installed, else Desk -> ERP title and my_branding erp_app.svg icon) re-expressed at frontend/src/composables/appMenu.js (new path); index.html, DashboardItem.vue and the Pulse no-op client kept; Insights 3.51.0 / Gameplan 0.1.41 (w4): insights entries kept byte for byte (UserDropdown.vue later re-written by the lead, 9095ccd: branded sidebar logo)",
+    "v232 drive v0.4.4 (w9): drive/install.py new path - after_install's FULLTEXT ALTER runs through frappe.db.sql_ddl (commit first, same SQL; frappe 16.61.0 install_app runs after_install before set_all_patches_as_completed's commit, so the bare frappe.db.sql DDL raised ImplicitCommitError on every new site); drive permissions.js and package.json unchanged",
+    "v232 frappe v16.61.0 (w12): studio/doctype/studio_app/studio_app.py new path - get_vite_dev_server_port defaults webserver_port to 8000 ((frappe.conf.webserver_port or 8000) - 8000, the same line as upstream develop a123a441, not on version-16); production benches (frappe_docker, gunicorn) set no webserver_port, so StudioApp.get_context raised TypeError and the Studio portal /help (Helpdesk) answered 500 on every site; the value only builds the developer-mode vite dev-server host",
+    "v232 totals: 49 v231 entries - 1 retired (crm UserDropdown.vue) + 5 new paths (frappe app.py, frappe flow/api/guest.py, crm appMenu.js, drive drive/install.py, frappe studio_app.py) = 53; 12 existing entries re-written (w1 7, w2 4, lead 9095ccd 1: insights UserDropdown.vue branded sidebar logo, owner 2026-11-30)",
+    "v233 CRM v16.5.1 (w3): the 4 CRM entries kept byte for byte (their upstream files are unchanged at 111a7881); 1 new path: crm/hooks.py declares app_logo_url = its launcher logo /assets/crm/images/logo.svg (the add_to_apps_screen logo), so Insights shows the CRM logo on the CRM dashboard / workbook avatar instead of the \"F\" title initial (owner 2026-12-01); every other reader of the app_logo_url hook prefers add_to_apps_screen or Website/Navbar Settings first (w3 report: per-consumer table); payments v16.0.2: no entry. Totals: 53 v232 entries + 1 new path = 54",
+    "v234 rebase 2026-12-02 (frappe v16.62.0 3a3434b9, w1): 10 entries 3-way merged clean with git merge-file (app.py, cache_manager.py, client.py, core/doctype/system_settings/system_settings.json, flow/knowledge/ingest.py, patches.txt, utils/print_format.py, website/doctype/web_form/web_form.py, www/studio.py, pyproject.toml); 2 rebased by hand (desk/doctype/sidebar/sidebar.py: upstream c123c1e3 case-insensitive Module Def check kept, the Nexum code-only-module title clause re-applied as its own early return; flow/launcher.py: upstream 7f88ad69 is_enabled()/can_connect() condition kept, the Nexum enable_flow guard stays first); integrations/oauth2.py verify-only guard re-hashed (MCP-only upstream change, markers hold); 1 new path flow/lib/model.py (R10 re-audit, lead ruling R2: is_enabled() reads False while enable_flow is off, so CRM 16.5.1 Ask Flow via frappe.flow.is_enabled stays off); pyproject.toml after-bytes = the clean merge with sqlglot~=30.22.0 instead of upstream ~=30.16.0 (lead ruling R1: insights v3.51.0 requires ~=30.22.0, the lock holds 30.22.0, frappe imports sqlglot only in its SQLite backend; no wheel delta); 13 frappe entries unchanged; 0 retired",
+    "v234 totals: 54 v233 entries + 1 new path (frappe flow/lib/model.py) = 55; 13 existing entries re-written (w1: 12 after-files, 1 guard re-hash)",
+    "v235 rebase 2026-12-06 (frappe v16.63.1 042b5897, w1): 8 entries 3-way merged clean with git merge-file (client.py, desk/doctype/sidebar/sidebar.py, patches.txt, public/js/frappe/widgets/chart_widget.js, utils/print_format.py, utils/user.py, website/doctype/web_form/web_form.py, pyproject.toml); 0 by hand; studio/doctype/studio_app/studio_app.py RETIRED (frappe v16.63.1 l.658 carries the Nexum line port_offset = (frappe.conf.webserver_port or 8000) - 8000 itself); pyproject.toml after-bytes = w4's bf540b52 (merge with ours = the v234 after-file + filelock~=4.3.3, lead ruling ctl/lead-ruling-filelock.txt: 30 OSV advisories of 2026-12-04 on filelock 4.2.4; upstream now states sqlglot~=30.22.0 itself; 3 pinned lines differ from upstream: filelock~=4.3.3, GitPython==3.2.1, Pillow==13.0.0); 18 frappe entries unchanged (13 patch + 5 verify-only guards)",
+    "v235 rebase 2026-12-06 (ERPNext v16.62.0 76df2a3f, HRMS v16.60.2, Helpdesk v16.3.0, Drive v0.4.5, w2): 3 ERPNext verify-only guards re-hashed (asset_capitalization.py: upstream adds check_company before the Standard Cost rate; request_for_quotation.py: upstream can_link_portal_user before linking an existing User as supplier portal user; get_item_details.py: 4 hunks outside the Item read check, security-manifest review appended); 17 entries unchanged (their upstream bytes are identical old->new: erpnext 9 incl. delivery_trip.py and islands/yarn.lock, hrms 2, helpdesk 3, drive 3)",
+    "v235 CRM v16.7.0 (w3): the 3 Pulse/dashboard entries (frontend/index.html, public/nexum-pulse-client-noop.js new path, Dashboard/DashboardItem.vue) and composables/appMenu.js kept byte for byte (their upstream files are unchanged at 8daa5cab); crm/hooks.py 3-way merged onto 16.7.0 (clean): upstream's setup_wizard_auto_complete = True (replacing on_session_creation crm.api.onboarding.complete_setup_for_fc_site) kept, the Nexum app_logo_url = /assets/crm/images/logo.svg (v233 Insights avatar fix) kept. Totals: 5 CRM entries (4 kept + 1 re-based)",
+    "v235 totals: 55 v234 entries - 1 retired (frappe studio_app.py) = 54; 12 existing entries re-written (w1: 8 after-files incl. pyproject.toml = w4 bf540b52; w2: 3 erpnext guard re-hashes; w3: crm/hooks.py)",
+    "v237 rebase 2026-12-15 (frappe v16.65.0 314dec45, w1): 3 entries 3-way merged clean with git merge-file (client.py: the GHSA-2c6h set_value hunk kept around upstream's new get_single_values; flow/daemon/lifecycle.py: the 3 enable_flow early returns kept around the socket-activation env; pyproject.toml: upstream now states filelock~=4.3.3 itself), the verify-only guard integrations/oauth2.py re-hashed 8f6deeb6 -> b42195a5 (upstream handle_wellknown serves app-shipped /.well-known files; approve()/CSRF markers intact); pyproject.toml after-bytes = the clean merge + the w4 MJ line (owner ruling 2026-12-14 ctl/owner-rulings-1-v237.txt: orjson 3.11.9 PYSEC-2026-4403/4405/4406, no fixed orjson -> \"orjson~=3.11.5\" becomes \"meteorjson[orjson]~=3.13.0\"), so 3 pinned lines differ from upstream: GitPython==3.2.1, Pillow==13.0.0, meteorjson[orjson]~=3.13.0 (a2f86321); 22 frappe entries unchanged (their upstream bytes are identical 16.63.2 -> 16.65.0)",
+    "v237 rebase 2026-12-15 (ERPNext v16.63.0 316a03a7, HRMS v16.60.3 5853ecbd, w2): 3 verify-only guards re-hashed onto the new upstream bytes (request_for_quotation.py bf0f1af4 -> 1f1d7985: upstream fills the supplier row's default contact + email and clears a previous supplier's contact; both restrict_globals markers kept; get_item_details.py ece2de3c -> 1d0d282c: one line in get_conversion_factor (template UOM factor only when the template's stock_uom matches), Item read check l.134-140 byte-identical, security-manifest review appended; salary_structure.py dba3fd4e -> 8ad7ff12: new validate_repeated_components, GHSA-jfmr validate_and_sanitize_search_inputs on get_salary_component kept); 11 entries unchanged (their upstream bytes are identical old->new: erpnext 10 incl. delivery_trip.py and islands/yarn.lock, hrms roster NavBar.vue)",
+    "v237 rebase 2026-12-14 (CRM v16.8.0, Insights v3.52.1, w3): crm/hooks.py 3-way merged clean (app_logo_url kept; upstream gateway/trial-feedback hooks kept); NEW crm/api/connector.py edit overlay (MCP gateway off unless site_config mcp_gateway_url; owner rule: no unreviewed outbound integrations); insights UserDropdown.vue 3-way merged (template clean, script = upstream) and NEW components/user_menu.ts carrying the Nexum menu (Apps, Appearance, no Switch to Desk) for the sidebar menu and the new phone You sheet; crm index.html, nexum-pulse-client-noop.js, DashboardItem.vue, appMenu.js and insights ChartChrome.vue unchanged (upstream before bytes identical)",
+    "v237 gameplan 0.1.56 offline reading OFF (owner ruling 2026-12-14, br): NEW edit overlays on frontend/src/offline.ts (no service worker; unregister an existing /g worker + its caches), data/offlineDownloads.ts (downloads always off), components/Settings/OfflineSettingsPanel.vue (switch disabled) and data/changelog.ts (offline-reading entry not announced)",
+    "v237 totals: 54 v236 entries + 6 new edit overlays (crm/api/connector.py, insights components/user_menu.ts, gameplan offline.ts, data/offlineDownloads.ts, components/Settings/OfflineSettingsPanel.vue, data/changelog.ts: gameplan's first entries) = 60; 9 existing entries re-written (w1: client.py, flow/daemon/lifecycle.py, pyproject.toml, the oauth2.py guard re-hash; w2: 3 guard re-hashes; w3: crm/hooks.py, insights UserDropdown.vue)",
+    "v238 rebase 2026-12-20 (frappe v16.67.1 ecba56a1, w1): 4 entries re-based with git merge-file (base = 16.65.0, ours = the v237 after-bytes, theirs = 16.67.1): core/doctype/system_settings/system_settings.json clean (our enable_mcp default \"0\" kept; upstream enable_telemetry default \"1\" -> \"0\", additional_mcp_roles moved, modified bumped upstream), flow/lib/model.py clean (is_enabled guard kept around upstream's LITELLM_EMBEDDING_ROUTES), utils/print_format.py clean (_validated_bulk_pdf_options + classic_page_options password pop kept; the wkhtmltopdf dead-proxy pin moved upstream into utils/pdf.get_pdf for every PDF, tests/test_v238_pdf_proxy_guard.py), flow/knowledge/ingest.py HAND (git merge-file conflicts on upstream's new docstring only; the enable_flow early return in sync_due_sources kept ahead of upstream's missing-source rebuild); 22 frappe entries unchanged (their upstream bytes are identical 16.65.0 -> 16.67.1); 5 guards byte-identical",
+    "v238 rebase 2026-12-20 (ERPNext v16.64.0 d2275897, HRMS v16.61.0 89e50d1d, Drive v0.4.6 08942ad0, w2): 2 verify-only guards re-hashed onto the new upstream bytes (get_item_details.py 1d0d282c -> 03006cd0: two lines in get_price_list_rate (ctx.has_last_purchase_discount, read by pricing_rule.py to drop a discount carried from the last purchase when a Rate pricing rule replaces the price), l.1-1338 byte-identical so the Item read check l.134-140 is unchanged, security-manifest review appended; salary_structure.py 8ad7ff12 -> c07b7f17: get_salary_component adds Salary Component read + Company select checks above the query, GHSA-jfmr validate_and_sanitize_search_inputs kept); 1 replacing row became a verify-only guard (drive/install.py f840109c -> 985315f7 rebased onto 4fdd3bc5: upstream 0.4.6 runs the same FULLTEXT ALTER through frappe.db.sql_ddl inside a new add_search_index (frappe.db.has_index check), i.e. the NexumAir ImplicitCommitError fix is upstream; 3-way merge base 0.4.5 / ours 985315f7 / theirs 0.4.6 conflicts on the one hunk, resolved = theirs byte for byte; the guard keeps the build refusing a future upstream revert); 14 entries unchanged (their upstream bytes are identical old->new: erpnext 11 incl. delivery_trip.py and islands/yarn.lock, hrms roster NavBar.vue (not touched by the 16.61 islands split, which moves only hr/page employee_profile + organizational_chart), drive permissions.js and package.json)",
+    "v238 rebase 2026-12-20 (CRM v16.10.0, Gameplan v0.1.64, w3): crm/hooks.py 3-way merged clean (app_logo_url kept; upstream after_app_install / permission hooks / File mixin / deal_outcomes kept, trial-feedback scheduler gone upstream); crm/api/connector.py 3-way merged (v237 gateway-off guard kept onto 16.10's skip_authorization/continue_to_connector; defence in depth: skip_authorization 0 on create, migrate re-pins only the sign-in fields); NEW crm frontend/whatsapp-ui.js edit overlay (no build-time git clone) + 181 new-path rows vendoring frappe/whatsapp v1.9.0 (6b4ff497) ui/ = git tree d3c80280 at frontend/.cache/whatsapp/v1.9.0/ui; gameplan data/changelog.ts 3-way merged clean (+ public-spaces hidden) and NEW gameplan/www/robots.py edit overlay (hq /robots.txt = frappe's while public access is off); crm index.html, nexum-pulse-client-noop.js, DashboardItem.vue, appMenu.js and gameplan offline.ts, offlineDownloads.ts, OfflineSettingsPanel.vue unchanged (upstream before bytes identical)",
+    "v238 gameplan 0.1.64 public access UI hidden while off (br): NEW edit overlays on frontend/src/utils/visibility.ts (no Public tier offered while gameplan_public_access_enabled is off) and components/Settings/GeneralSettings.vue (Public reading row only when on); the public-spaces What's-new entry is hidden in w3's data/changelog.ts row",
+    "v238 totals: 60 v237 entries + 185 new = 245 (crm: frontend/whatsapp-ui.js edit + 181 vendored frappe/whatsapp v1.9.0 6b4ff497 ui/ new-path rows (git tree d3c80280); gameplan: www/robots.py, frontend/src/utils/visibility.ts, components/Settings/GeneralSettings.vue); 10 existing entries re-written (w1: system_settings.json, flow/knowledge/ingest.py, flow/lib/model.py, utils/print_format.py; w2: 2 guard re-hashes + drive/install.py replace -> verify-only guard; w3: crm/hooks.py, crm/api/connector.py, gameplan data/changelog.ts); crm add_insights_roles NOT overlaid (owner option B 2026-12-20: the grant runs as crm 16.10.0 ships it)",
+    "v238 newest rebase 2026-12-28 (frappe v16.68.0 1e59ebb8, erpnext v16.64.1 3eb2a943, hrms v16.62.0 e1cfb4c1, helpdesk v16.4.0 251c77ee, insights v3.52.2 92b117a0, gameplan v0.1.68 fe40ff73; base = the rc2 pins, ours = the rc2 after-bytes): 6 frappe entries by git merge-file, all clean with the NexumAir change identical: cache_manager.py (untagged doctypes/pages stay in the domain caches; upstream de-duplicates the deferred doctype cache clears), system_settings.json (enable_mcp default \"0\"; upstream description + modified 2026-12-09 14:00), flow/lib/model.py (enable_flow opt-in in is_enabled; upstream drops LiteLLM: ping_model, supported providers), patches.txt (enable_mcp 0; + 4 upstream lines), utils/user.py (Flow/Studio doctypes hidden; upstream user email lookups), pyproject.toml (pypdf 7.4.2, meteorjson, exact GitPython/Pillow; upstream drops litellm, frappe-flow 0.1.31); 3 erpnext verify-only guards re-hashed (asset_capitalization.py, request_for_quotation.py, get_item_details.py; the guarded fixes re-read, security manifest appended); every other entry of these apps keeps its upstream bytes",
+    "v238 newest frontend locks: frappe/ui/package.json (@framework/ui) gains jsbarcode ^3.11.0 and every consumer links it (yarn v1 link:); yarn --frozen-lockfile checks only top-level patterns, so a transitive dependency of a link: package that the lock lacks is resolved live from the registry (measured: jsbarcode 3.12.3 instead of the 3.11.6 frappe/ui's lock pins; hrms/islands also resolved cropperjs, leaflet*, @vue-flow/* live). The jsbarcode 3.11.6 entry (upstream's own frappe/ui entry, byte for byte) joins the 3 existing closure locks (frappe/ui, helpdesk/desk re-based onto 16.4.0's frappe-ui 1.3.0 lock, erpnext/islands) and 4 NEW lock entries (frappe flow, island-toolchain, studio/frontend, insights/frontend); NEW hrms/islands/yarn.lock takes the whole 32-entry closure of the erpnext/islands overlay. Proof: with yarn 1.22.22 a non-frozen install leaves all 8 locks byte-identical",
+    "v238 newest Helpdesk 16.4.0 builds its WhatsApp screens from @whatsapp/ui like CRM and git-cloned frappe/whatsapp v1.9.0 at build time: NEW desk/whatsapp-ui.js edit (refuses instead of cloning) + 181 NEW new-path rows desk/.cache/whatsapp/v1.9.0/ui/* = the CRM-vendored tree byte for byte (6b4ff497 ui, git tree d3c80280, MIT); the whatsapp app is not installed, so the screens stay dark",
+    "v238 newest print formats: Frappe 16.68.0 gives a new builder Print Format the PlutoPrint renderer (desk form and PrintFormat.before_save). my_branding.pdf_guard hides that option, refuses a save with it and refuses to print such a format, so nobody could create a print format from the desk: NEW print_format.py and print_format.js edits keep Chrome, as 16.67.1 did (tests/test_v238_print_format_renderer_overlay.py)",
+    "v238 newest totals: 245 + 189 new (helpdesk 182, frappe 5, insights 1, hrms 1) = 434",
+    "v239 pdf fix: Frappe cfbf70dc5 (develop, 2026-12-29) ported onto 16.68.0 for pypdf 7.4.2: NEW utils/pdf_generator/pdf_merge.py and tests/test_pdf.py edits, utils/print_format.py (v238 overlay) names the outline arguments. Not ported: its print_format_generator.py hunk - on develop the background page is edited (PDFTransformer._transform), on 16.68.0 it is only merged from, which pypdf 7 still allows for a reader page (tests/test_v239_pdf_letterhead.py)",
+    "v239 licence: the vendored frappe/whatsapp v1.9.0 ui/ trees (CRM, Helpdesk) get their upstream license.txt (MIT, blob 8aa26455 of 6b4ff497) beside ui/: 2 NEW created rows; 436 -> 438 rows"
+  ],
+  "files": [
+    {
+      "after_sha256": "c5f96b7e71c20170826f52249446b47fb2b9d82b058c7dde28e030f7b0b1f48f",
+      "assert_old_gone": true,
+      "before_sha256": "682981b01050fd6e49b6e430ecea241f220cf739d80a6aa1840300515220b9e3",
+      "path": "apps/crm/crm/api/connector.py"
+    },
+    {
+      "after_sha256": "e7fe6a337ddd2e2d150b053c9b1f33c14fb564c6f9b79654bc883debad97002e",
+      "assert_old_gone": true,
+      "before_sha256": "24e2d3529771ca16becbd6328c2cbaf2c20bde748187fc2a80e538a7daa126c6",
+      "path": "apps/crm/crm/hooks.py"
+    },
+    {
+      "after_sha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/license.txt"
+    },
+    {
+      "after_sha256": "796c760e443bb2df0e7b3ba06758ece33553c7b118c77c711ee8923cdf20e10f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/CONTEXT.md"
+    },
+    {
+      "after_sha256": "7d2df675db936f1d69f62e516600bd1b94f83c267abb99f7f52f0b0d4d0eda92",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/README.md"
+    },
+    {
+      "after_sha256": "0fadcfab29f294651eba3463a42c7a6c0ba97b2e16763a0e5d04923f17bdba84",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/package.json"
+    },
+    {
+      "after_sha256": "fe09902ed5825be88cde7edb70c52e4dcc87a272c5060fdb4af78b1f37893df6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/.tokens-v2-ink-shift"
+    },
+    {
+      "after_sha256": "9efc37c3b802825bf4eb541c766e99ccc35e5baf0c173e002a437c6461901437",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountEnabledSwitch.vue"
+    },
+    {
+      "after_sha256": "7da9421a3da3ddfd21fa1f30edc698d054d8c03e41497f14bc6035173296226f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountForm.vue"
+    },
+    {
+      "after_sha256": "f941cd50e805a5b488587df24162e42d3a74645f65fc49eb6fcb2022fa617b8c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountList.vue"
+    },
+    {
+      "after_sha256": "aa7393c87ea265678ea1a58e3ab311d6da2f7538895490b45402a715f3a66d60",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountMenu.vue"
+    },
+    {
+      "after_sha256": "727160daee1b4ece24349a67f3d1e6e1a6c5e314fef9250b9ce5a7f9670e6267",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/DisableAccountDialog.vue"
+    },
+    {
+      "after_sha256": "514532dd2ffca6950f9bbe34f58580dfec0acdca7a0e2a2558268f1756eec316",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/accountLayout.ts"
+    },
+    {
+      "after_sha256": "05fad796f70519b1b501fb2fd299156964e7461be732efbac178b490ec473405",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/index.ts"
+    },
+    {
+      "after_sha256": "533f3fd5b90440179b2fd54d60fbb65e6228ba6905db5b54acac4474371d8e16",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/listApi.ts"
+    },
+    {
+      "after_sha256": "463508d137b1c6354e791b54eca5cd792502cc631d379f0462e919db8f2fdce9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/listSession.ts"
+    },
+    {
+      "after_sha256": "262e965343781a2b1741f5502e321a6e9751c2bdef76f5b8f84a9a8a7a46d86c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/types.ts"
+    },
+    {
+      "after_sha256": "c208fe5262d0229e444e968f78ace15f6ea7bf07c265fa3a76cebdb66760468d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/useAccount.ts"
+    },
+    {
+      "after_sha256": "a87a48d4d63608766aa6bad6ca9f784fa049dcf3c3ed5888b745778b612724d7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/useAccountList.ts"
+    },
+    {
+      "after_sha256": "2583bbb7a1ae9bfb6593383988ac98469d2581cf7435baf7e25478d7b06e8037",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Account/webhook.ts"
+    },
+    {
+      "after_sha256": "b06c70aba57991ae887470a4ba82aa3283e91f4d002dc604f2f73a8d27c5b373",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowBuilder.vue"
+    },
+    {
+      "after_sha256": "72cc390eef9736752807eb2fab2cf4e85419090d179d5032a0ca9ed8601bc281",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowList.vue"
+    },
+    {
+      "after_sha256": "5d35f8758dd452433cb31fbff8fa7973dcdf66be5d5d4445a60b184f6c1716f2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowListFilter.vue"
+    },
+    {
+      "after_sha256": "4ff2fdc01f76812fd60a68f8a142d1913100b45c39276c547d7c0d502312ee4d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/NewFlowDialog.vue"
+    },
+    {
+      "after_sha256": "aea67cb49a74ba8858a00e60d935b28022162169b87e21303ae8ae30b2b5979e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/api.ts"
+    },
+    {
+      "after_sha256": "075f48d60dd25821899fe95fab30f6cc3e5c9a171b7d24e99a4bcec514aa2881",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/AddContent.vue"
+    },
+    {
+      "after_sha256": "fafd352649570d86911aafe274c1d2490be9d6834cbda92bb433d6033872396c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/AddScreen.vue"
+    },
+    {
+      "after_sha256": "be1dea6595f189e8d9ed3a4d55a8eeacf22230954c79620eea7c74bb6f8c1282",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/BuilderHeader.vue"
+    },
+    {
+      "after_sha256": "70d5c3389fa1477ac31d8490ed0f90e6105f02f6d266c5ce942e1a2aeb05f8d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/BuilderSkeleton.vue"
+    },
+    {
+      "after_sha256": "fc26c12489fdd9e48eeb875d198fd5e2ff779b83108fe9b86db19bfd25823ccc",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ContentList.vue"
+    },
+    {
+      "after_sha256": "860d244812167f0cdb76ba8da0737179926ddc6e7182ee1f519690ae869cd027",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ContentRow.vue"
+    },
+    {
+      "after_sha256": "6c5e061f524886fededef56a13442dbdac73c2aa4b17a8a1eccae48d783c5d5c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/CountedInput.vue"
+    },
+    {
+      "after_sha256": "da1009810df79c05a4be79facda0413c765b961d33d97ed13f38dfe5dde781a3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/JsonTab.vue"
+    },
+    {
+      "after_sha256": "00ab28170f3536f8911c377a6ff8e6c7583817e38f3acd4607e98e069289fa0b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/PreviewColumn.vue"
+    },
+    {
+      "after_sha256": "34b6321d2071e9eaabf4eec693ad9c17d1b9a23193c9523aa3e8ef92b084f8fd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/RowMessages.vue"
+    },
+    {
+      "after_sha256": "b70709420e395ad6e4f84333b4514eec6cc6d7e39cbde50ff923695a0749f1c3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ScreensList.vue"
+    },
+    {
+      "after_sha256": "7479f3f43847e39f56ec264bc359300cccd766dd460757e325af5dd588f0b8b7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/actions.ts"
+    },
+    {
+      "after_sha256": "9143b9540cc58a4057d8095e05671823c4585be24a1b5004782f1d773a9aa97d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/collapse.ts"
+    },
+    {
+      "after_sha256": "ee5e6eb4b55e87d91631cc7a14fe2023504db088bcee8629123872b549a84233",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/describe.ts"
+    },
+    {
+      "after_sha256": "1c2e9d341dd771a73c1abfcf662a43bb64375fdc91c245147010a4c0d923f73a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/BlockEditor.vue"
+    },
+    {
+      "after_sha256": "bb8f07eb6f6bdfb4bd00f09176fb623fed787acd867765b0bb89baa462fe11c8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/ImageEditor.vue"
+    },
+    {
+      "after_sha256": "7add2c8a894c8dd68d55921eec44ca419e27b392615a4caf3eeaf0249ef7f3a7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/LinkEditor.vue"
+    },
+    {
+      "after_sha256": "d4293e6c05071323c304a116ee3816437d574902db86ac5e340debc12eee72e6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/MoreSection.vue"
+    },
+    {
+      "after_sha256": "8d78f27896a9db30996c31ee04370e4e42088e3df4d1098ff9125523e0049caf",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/OptInEditor.vue"
+    },
+    {
+      "after_sha256": "dcb34cc0592312af1306381484835e5cd00ff94a56f246ea1f57f6ec7acf9bff",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/OptionsEditor.vue"
+    },
+    {
+      "after_sha256": "afc8f17c727f76a9321d22a1050e4bcf6607eeb238e2f7270fc428e321b3527f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/QuestionEditor.vue"
+    },
+    {
+      "after_sha256": "1f1a58e91eac516913a61c9961939f437e4f72d3771d1072c1c61781a4f98764",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/TextEditor.vue"
+    },
+    {
+      "after_sha256": "4a855166fcbf916546bcb0303382eddac91e7b7194159ffe7c3ac43a0002625a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/useBlock.ts"
+    },
+    {
+      "after_sha256": "b1646d6889d678d038df7df3f4d5e9b1217b73ec4344cb82a68bb6ff702bcbe7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/problems.ts"
+    },
+    {
+      "after_sha256": "70eb19275619bf11497bea4f5624a7577583996b5219d03644a1455354c5daa9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/rows.ts"
+    },
+    {
+      "after_sha256": "fa347272699b6840b9f523a2e555e06011a5d7756b28384edd70525228c2d0af",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/sortable.ts"
+    },
+    {
+      "after_sha256": "69ef53bacaeb782239b08e0a25b027bd1f15621d7e6e0e699a86d736f49611ab",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/chrome.ts"
+    },
+    {
+      "after_sha256": "e0856069790f1ae970d85e3b9bcfaf09e8fa44a151b006532c55ebaa56279484",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/context.ts"
+    },
+    {
+      "after_sha256": "04ceb23812483b3c5ef8750f7a59f0084dc7ec4926a305ae76e37a51d369222e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/index.ts"
+    },
+    {
+      "after_sha256": "62cebc85a4bea8e6199b8f2297e153c67091fcba8a8bf644f904324911886aed",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/jsonText.ts"
+    },
+    {
+      "after_sha256": "019cc6bbdcdf79cc68c06a5aae478bf94cae246e8be885e10d4b12f6aa0c64a0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/listSession.ts"
+    },
+    {
+      "after_sha256": "c528511dc9c88abf0033b0fc7f3ece631d9c0fa6ea593373657afaee59b92592",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/answers.ts"
+    },
+    {
+      "after_sha256": "85cbc8f31ead07c50b8338c39b8a13810c1af92d7ddb79b06bfc8489737b2f5b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/blocks.ts"
+    },
+    {
+      "after_sha256": "1b32eae7f9d6cc8abb1608f1ea2efb6679b278b24303e4c83a9e923001b4a1bf",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/catalogue.ts"
+    },
+    {
+      "after_sha256": "383ee5bc29f991c37179c4a40ca97edacee036f485a0b99b01ba350a51696b10",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/edit.ts"
+    },
+    {
+      "after_sha256": "2fce6f97d41957ea83f36f6b7f12c6c4a7a0f8106b6ec19b1bb53af767248d3d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/endings.ts"
+    },
+    {
+      "after_sha256": "1429f9354693fce66a1722d6b99831bb22446e43945ef8e32e062bcb4291938d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/index.ts"
+    },
+    {
+      "after_sha256": "1b648a16f4ce446a30790e5df77b4346daf0c300bf549cdb442e9d4bc395e229",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/journey.ts"
+    },
+    {
+      "after_sha256": "3a281ae683c79b3ab91aba023a6d25f9de4a4a37daecd7682a5ddac2ab606af0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/limits.ts"
+    },
+    {
+      "after_sha256": "19db6363308727fb9658c61e88543c458e5025c84f9a7a3907b4c2e50f271285",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/metaErrors.ts"
+    },
+    {
+      "after_sha256": "475f427d8021344aebe881fae0726f0974a7d0094935464dc16e0f070f12cd2e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/parse.ts"
+    },
+    {
+      "after_sha256": "8057e8d10a5c688b978b189d034cd91b3da2f5ac11edf61c4dbdb21a7bc00428",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/rules.ts"
+    },
+    {
+      "after_sha256": "42db5f6a76ba290f826b65861ccdf9aa5d2f720b17772ecfd66330992e1aa705",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/screens.ts"
+    },
+    {
+      "after_sha256": "144b8c1d581add94c6d50c3e88feec52df1a0a419e604a4cd591acee2549b50f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/serialize.ts"
+    },
+    {
+      "after_sha256": "32e1f7a03690bd5653c4e4859741cb697c11f1da5f3e6b54140a4ba0c5e0ae7a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/types.ts"
+    },
+    {
+      "after_sha256": "549da177522a2b6fa77612519cdb212f4f490a0642dd1b498d75ac7df5a459e2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/DropdownSheet.vue"
+    },
+    {
+      "after_sha256": "d3138b02295c1c2cf35f816dcf99aa5b7ee56dd4a831011d3885f84ee84b40a9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/FlowPreviewDialog.vue"
+    },
+    {
+      "after_sha256": "8f5a198eaeee5b2a7ad03918bac643230c9ac2e464caca55c0834314bc409fbd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/JsonDialog.vue"
+    },
+    {
+      "after_sha256": "ccb794b567d7000cb2dc1edf8ddaa46758b37c92eae50d2b025ffdf920cd0986",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneBlock.vue"
+    },
+    {
+      "after_sha256": "9408e73eaded6622fc93ae991c78989bac3d942765486905d7d64b6ef04b1f00",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneFrame.vue"
+    },
+    {
+      "after_sha256": "0f57034befe15e0640d7023773cf9f36878aec43379316f5a2cec67e74d9c250",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneHeader.vue"
+    },
+    {
+      "after_sha256": "7bd0abcf1be43250b3506cb8dc32d7f902841cb69002a28b8b837e2db1995c1f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneSheet.vue"
+    },
+    {
+      "after_sha256": "cf96092c389dee0e0802e7a0266dfa3f101e982ab860abd9e74801c2e6506ed2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PreviewToolbar.vue"
+    },
+    {
+      "after_sha256": "f0bb4ae1c4c697b298f4bd77e20837c7fc8eb37dba55f7a597bb6d4ff3652c4d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/SentChat.vue"
+    },
+    {
+      "after_sha256": "44a1bc2a982537ee35ab45511904656d4c24c32739bae192f1f57b9eb3ccf542",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/ChipsBlock.vue"
+    },
+    {
+      "after_sha256": "37cf64f7f4f41707c4efd7a42beb40a9a2a1128ffb740d1cd219977a59fc102b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/ChoiceBlock.vue"
+    },
+    {
+      "after_sha256": "52cb1d267fd4d955571f9895ef0d7f4b077b83317fa086da4dd3a0cf3a36be9d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/DateBlock.vue"
+    },
+    {
+      "after_sha256": "5753653934a7af50f5cee348595930998f33a1ba535fd1fee4685b5a5bee3eba",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/DropdownBlock.vue"
+    },
+    {
+      "after_sha256": "0a746e0099636846b3cd05f19195f3d5b84f7c108f6ed62c3835dea54284c930",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/InputBlock.vue"
+    },
+    {
+      "after_sha256": "415c079ccd361e9a78ba7cd5f7db2bf307c1b2383831dc821ffd4743d352d4b4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/MediaBlock.vue"
+    },
+    {
+      "after_sha256": "b0048ef388201047e5d44337d1d47ca6462d7a7730bc990adc41a4147d41a737",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/OptInBlock.vue"
+    },
+    {
+      "after_sha256": "31eee4c1de79c499fc0f7fb61e8566a4766741e8fc0a8773511209eb85f7274c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/PhoneCheck.vue"
+    },
+    {
+      "after_sha256": "b0dd64889798fe28d364a6070e00c1da56ec6fcaf1792452a524d4425973a37d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/PhoneField.vue"
+    },
+    {
+      "after_sha256": "e667fdf07ec4509a0747090ea2828a716f58df0aa2839bbc90c0b8502445cb21",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/TextBlock.vue"
+    },
+    {
+      "after_sha256": "ec293a0ef1757299c8b24a79c8984eba1d4821e6d00bc052e201fc63d592ad43",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/interactive.ts"
+    },
+    {
+      "after_sha256": "dade21fb1ceb5f0b3797108308919bd38ba60c2a2555dac8691304d154b7e096",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/phone.ts"
+    },
+    {
+      "after_sha256": "1052a6d548f61504256afbbe67150019b2bb4c6b0abc6e4d337e6398ee4e30ab",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/phoneTokens.ts"
+    },
+    {
+      "after_sha256": "9e89aa7e17fe892725af8b717d61b7aec0af8db4c76b3105a3191be9cc31880a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/sample.ts"
+    },
+    {
+      "after_sha256": "6fa5eb6dc016a649a4aef52078068bbfdfdffec9c4d465fdb222fcb563fa6477",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/usePreview.ts"
+    },
+    {
+      "after_sha256": "480e5f674aa4d4dc2e9dbdcd4cac2205e741c498231468933c5c41939238a30e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/session.ts"
+    },
+    {
+      "after_sha256": "f4e4cf0acffea891099cad9c6a7c71110bdbda4f443ecaf78488419bd26fb90c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/status.ts"
+    },
+    {
+      "after_sha256": "370c750ca0990ee376e91b4e083a80009ad0846d7b39abebef37bc8a4e5c6cc8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/types.ts"
+    },
+    {
+      "after_sha256": "1dd0cc07f378f311421e730420d5eb806ea651adf0804c6ad691b5a1ccb87840",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/useFlowBuilder.ts"
+    },
+    {
+      "after_sha256": "894cc477eb76242d313b7faf62a0711b25a02696104ce1f999b7b805ebe02831",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/AccountChooser.vue"
+    },
+    {
+      "after_sha256": "d69562954e29b832e3aa0bd788b196a9364b20b474f0d395da1eaa110aaf38e1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/FlowAnswers.vue"
+    },
+    {
+      "after_sha256": "265f127fcc065fff1d75f9b40bff6d5c9037c5233b50f853b50920ef14945fb0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageBubble.vue"
+    },
+    {
+      "after_sha256": "32d321420ea718eede4dd3ff89b064380ac27286d7dd0f8d8b756eb8bafe4de0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageInput.vue"
+    },
+    {
+      "after_sha256": "ba8dfcc069829f2642f7fad6960d3ca6c34d26fbf5572c45af7f5cd49e1949cb",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageList.vue"
+    },
+    {
+      "after_sha256": "a12947c83734cb272517b60a652b493917180fa436088be6f958b05c38106bb9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/TemplateButtons.vue"
+    },
+    {
+      "after_sha256": "d5ff54b0a525631b5d99926f5719b204eaba49756afdbe341e93011d276a11dd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/TemplateContent.vue"
+    },
+    {
+      "after_sha256": "18e8653b4c65c9ddf92fd4b23345dc3c1a5afaf80045c0c95c0b29797371489b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/flowIcons.ts"
+    },
+    {
+      "after_sha256": "7bd069e80e98044b6a49e534ea72e22ad1160e5b3f46d9f59bb2cbafdf30e7f9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/index.ts"
+    },
+    {
+      "after_sha256": "dd731b3d62eff88c02142ded5f45b251c36076e7268d7387eedb02705e7085af",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/types.ts"
+    },
+    {
+      "after_sha256": "6c61319a69f900f644889d8439d03ff34141aae9358bc2d96cd17e78bd659b8e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/useMessages.ts"
+    },
+    {
+      "after_sha256": "669d7a9db7645c1ff82af30759845a57eb0b042f54c1a8f37101de240cd4c4b2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Messages/useTemplates.ts"
+    },
+    {
+      "after_sha256": "0a8be4566d841f8137eb587df6996a3a2a36cbe4bfbac21e1ab203e79e23ec96",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/AccountPage.vue"
+    },
+    {
+      "after_sha256": "d53065acee3afc6ca5a9d332bcae4327695c78e7f243c09fc83bee8cf0cf7ade",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/FlowBuilderDialog.vue"
+    },
+    {
+      "after_sha256": "868a2649373bea9c3f26ca7e9d538d14690f738d65d2c510a931552d2c5ca536",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SettingsForm.vue"
+    },
+    {
+      "after_sha256": "044845c77edef44252c34cf3cf885dcd91c94583a6e3c5a9841a2a4fd2eb0505",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SetupSteps.vue"
+    },
+    {
+      "after_sha256": "8d8bc426dfd94302569dafa94fd0c4281137fc104996087f2a049c7e885bf588",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SubpageHeader.vue"
+    },
+    {
+      "after_sha256": "d18ea279bb874e470f8d6fc827d2b7e1248eb17946157968b6648a64102ae8f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/TemplatePage.vue"
+    },
+    {
+      "after_sha256": "3ced1d04236f6519b9e866f2f8bfeb21bbb05e56d12cb21f5d50c94f6253ec3b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/WebhookSetup.vue"
+    },
+    {
+      "after_sha256": "2313e536574465d24310375f4cae948d16bbe65bb72b89e3e38fbf176099df0b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/WhatsAppSettings.vue"
+    },
+    {
+      "after_sha256": "1db2acf86a0721e3635b11f12d83043c8f74cc2ef216d03d93f554700b96bbe5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/chromeTranslations.js"
+    },
+    {
+      "after_sha256": "8f85822bbb241ae60b31cf76ba50d00f6733637967c18571fad90806ca3025a4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/flowAccounts.ts"
+    },
+    {
+      "after_sha256": "6d0ba9e5d527039f68f8682ff6ef2e8db6356487b7d47b1700914ea67362b4c9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/homeScreen.ts"
+    },
+    {
+      "after_sha256": "ea68148965a7cad97b78b81cd4a262e1d5b5183a9970c54dc02c04b83d83b9d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/index.ts"
+    },
+    {
+      "after_sha256": "51e4667109853a8db134b808f4430285349726183bed760dc363bc3f2c478f34",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/types.ts"
+    },
+    {
+      "after_sha256": "dba49190dd951d44cc8d6410a93f13d67bb730a5f6317ca9dcc506b583ee7f5b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Settings/useWhatsAppSettings.ts"
+    },
+    {
+      "after_sha256": "ca4c0332eae8cf214f387d8d4c20d4899f1447ce92e5ffe88ca404ec29dfb348",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/ConditionEditor.vue"
+    },
+    {
+      "after_sha256": "4f16d6fd165b9cbd31ed6a9ce58bbf5929b140d0a0755ac9bee1d60756d074a7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/FieldPicker.vue"
+    },
+    {
+      "after_sha256": "e3d138f237abc687a06857f6c809c9003ed78dea12d3adcf43e0ab097787c7d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowButtonEditor.vue"
+    },
+    {
+      "after_sha256": "658647eee17cc37d5c928936f2d378ce2369fc5e4a8db65d0693cb73b4ba342f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowIconField.vue"
+    },
+    {
+      "after_sha256": "4d8e3254bf019d2d990f93de32ca10efb9a399f8b69defcd9583ef9972b56772",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowInputsEditor.vue"
+    },
+    {
+      "after_sha256": "f2260ce16d6578662d6c9b021189c6f515d4105c11fa80aad626c0ba1ea2ec4e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseActionRow.vue"
+    },
+    {
+      "after_sha256": "742656113011b0b03c17c4bae74d7e51b66a2441b802d6a075f3ea62130351f9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseActionsEditor.vue"
+    },
+    {
+      "after_sha256": "017daadb292dfc338f2a2360bdb2eaaf4c8c4c6561e8938ed2edfed1fc1f20c3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseMappings.vue"
+    },
+    {
+      "after_sha256": "ac384e7a357749bc2862179b3f817b51cf808933693f7bca84cf76154571e2f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateBodyEditor.vue"
+    },
+    {
+      "after_sha256": "ef9ec4bd9036a4a5151a0967bec012a69235232fd5a94942fa46e68f2ebe5288",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateForm.vue"
+    },
+    {
+      "after_sha256": "467c51cd74faabb4dd821a15ff1973b0a90ff6a2b471bb87e87760a568824986",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateList.vue"
+    },
+    {
+      "after_sha256": "baa255337783d7d7f0ace13cedc0a53c536d60513305663cda5985ab2b56ed6a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplatePreview.vue"
+    },
+    {
+      "after_sha256": "5101bc5d27eecc045b5899939b18aaa4816b7b378adb2a5b985760e38ac617b7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateSelector.vue"
+    },
+    {
+      "after_sha256": "489ba13f8176b5f8442e24d4aab32da9536c52f016c32d62113260667c7ed459",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateVariablesField.vue"
+    },
+    {
+      "after_sha256": "76212cef3eb72f1b668e52a2066920d2b6152bb8a6e62fb7f40fb895d90822e5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/VariableSuggestionList.vue"
+    },
+    {
+      "after_sha256": "ccd14cf473e32200448629d08d4706bea3036eba90ab45fed60e3a6d836df980",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/flowButton.ts"
+    },
+    {
+      "after_sha256": "dde010bf41e4fdd588bcab812682a28de2458c1647ace4a9eb54d2376a4048b1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/flowChrome.ts"
+    },
+    {
+      "after_sha256": "7aa947e00c55addce731e3e167bd2a2c45fcaffee98bbfaa09231087a24e60f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/index.ts"
+    },
+    {
+      "after_sha256": "1523a22d67164b25d6a41ba6d2f654994c1b001d1182f371692e9fdeb3e7ffb3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/listApi.ts"
+    },
+    {
+      "after_sha256": "2ca0f48a6222cddd09b57830f4929de145e76740332e59c8e5c1127a80581169",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/listSession.ts"
+    },
+    {
+      "after_sha256": "3351d732c9f2fb2ba85d7a43910cdc14ec1a23757b929bb57513a231b16e10e1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/loadCache.ts"
+    },
+    {
+      "after_sha256": "773454afc64a4a2d42e66b960d3b2a9122b697b8b91e1fcc9429c3ae1ca399f0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/status.ts"
+    },
+    {
+      "after_sha256": "dcfc6883ac2557c7ef616ad4494ba8a77377b70def5a4ec8d21b882ef01f6bb9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/templateLayout.ts"
+    },
+    {
+      "after_sha256": "3fbcffb85f6e65bd97163544ef48e51bac402885dfb52d20df7a7e683c2dc3be",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/types.ts"
+    },
+    {
+      "after_sha256": "b806119f276a01485aa74fe446df8d6ad544eceb283c1191af77f994de6f5702",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/useFlowOptions.ts"
+    },
+    {
+      "after_sha256": "a55a4517452a4bea1ed1584f12d1a9dc548aecd7771e5d6899e77bd839f86c8f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/useTemplate.ts"
+    },
+    {
+      "after_sha256": "b734d061bdd02924b503f80218a21ad8db6d5ba9e65666333102578398c1a629",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/useTemplateList.ts"
+    },
+    {
+      "after_sha256": "32383a2ff4f15eafcda7a61664775a49f0883e8e21c47808317a27ad4c9f9fd1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/variables.ts"
+    },
+    {
+      "after_sha256": "134e433ef2daa13e4803769541e0ad9d987db78567649cc555184a0509be20c4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/Template/whatsappText.ts"
+    },
+    {
+      "after_sha256": "6c553ef506c4a7572de860e1588c8c1009595e85199eaa8f4461f5cc73e6a858",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/ConfirmDeleteButton.vue"
+    },
+    {
+      "after_sha256": "44d1fc02749d6e653bfcaaac745eeb770c4a7f7dbe665d6f37e1c792f08c4ee0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/CopyField.vue"
+    },
+    {
+      "after_sha256": "7632a52a298c80320db7a0c48a3be99829e27197b49faab1083681309934bc8e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/ListEmptyState.vue"
+    },
+    {
+      "after_sha256": "750f43de7f2ae8c3d5d245e1bb192a70b71966920e259ae31b8dbee93729ea98",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/MediaPreviewDialog.vue"
+    },
+    {
+      "after_sha256": "2bd576b7e6da3fb99b6efa33cbd785eec90e5b797a52efeb096f0a698100f09b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/ReactionPicker.vue"
+    },
+    {
+      "after_sha256": "b4ed8fa3da06fe57c28478bbda53523815cd02a3f32c97f8e63884eb381c8840",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/WhatsAppIcon.vue"
+    },
+    {
+      "after_sha256": "58917b00872d0519c0bea706e9dfefe456ccc6ae8e139e7a43fe1a8023347c96",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/index.ts"
+    },
+    {
+      "after_sha256": "ef76f57f6889a1b26f1cc7e542c8f8be3cf795f42f8d12f563f08320b647286e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/components/common/types.ts"
+    },
+    {
+      "after_sha256": "267a04a26f531d8b3686fa6381aa2d083feb2dcff08bbd5fd493cd6dff51ceb8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/index.ts"
+    },
+    {
+      "after_sha256": "bdf42cefbb2fd4d557363a3d6556d12ac1b63eeeadd116badc0b63be14f7e55c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/shims-icons.d.ts"
+    },
+    {
+      "after_sha256": "5326f9d0618e76ba7385fe25514ad75abd76563aebc2e5c5e393aa50b8e8b210",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/types.ts"
+    },
+    {
+      "after_sha256": "c798d60918375b0cd87147a0c27ee2c5f9798dec7fbc57b4ac66ee2c8ac3bb16",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/formatMessage.ts"
+    },
+    {
+      "after_sha256": "791afd81f19af8e44f660b4a820a8f11f7e2910d35de65a56ea7e89e9731ec10",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/index.ts"
+    },
+    {
+      "after_sha256": "8a781b1e3c3ada990f1d515cd7617b6900993ac2ee0d51088d27aef12bcd9aae",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/media.ts"
+    },
+    {
+      "after_sha256": "62dc66f2d964e45d2eb22a9f3d820dcf696575e57b191fc547488e9d198dcba7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/sanitize.ts"
+    },
+    {
+      "after_sha256": "eb43ca16693ad7917cef1a258c9adf6439c9decba5619edef65a4f4d3856ea65",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/savedDoc.ts"
+    },
+    {
+      "after_sha256": "6eecd84b4fa4367a54a3b35f8032970453e1dc35af87c6ed4b0f897f4966abc4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/src/utils/serverError.ts"
+    },
+    {
+      "after_sha256": "e4854894723b4ff6129c5012b3f6b59230bfa7ec3807274b26b1c0cd1e1b9e28",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/accounts/listSession.test.ts"
+    },
+    {
+      "after_sha256": "b5400e78abc03739bbe0b0bc9921f9c26d3babecdd30f125e9419250496dea54",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/accounts/useAccount.test.ts"
+    },
+    {
+      "after_sha256": "1815843d497121d23f1470cf148b36e18cb8be67ed73aaa8f37cf31ae7713546",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/accounts/webhook.test.ts"
+    },
+    {
+      "after_sha256": "b06f95be887655b82839b921103f3cc2f9fa4a8e00c6c930f163b7a55f32aba8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/messages/useMessages.test.ts"
+    },
+    {
+      "after_sha256": "73e20f7717d57cd9268a18f9d2c139d2ccad5eea33bd3f120f31ab0d944922b6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/messages/useTemplates.test.ts"
+    },
+    {
+      "after_sha256": "d80b19a94fdec332263676c0e211200cf3a5481df5c136ed00d233e92897c910",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/settings/chromeTranslations.test.ts"
+    },
+    {
+      "after_sha256": "2c140e805b0f80cbe45624552237790dba81f5acac3b8bc53d766622976e9bef",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/settings/flowAccounts.test.ts"
+    },
+    {
+      "after_sha256": "cf03d80a8f8825df9d66fb35da3a152afbc8d13b70382ae78f62643b797de5d5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/settings/homeScreen.test.ts"
+    },
+    {
+      "after_sha256": "f6e100fbf496a1e1b0878168eeabfd97f45b571f1964d85619521612780b2a65",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/stubs/frappe-ui.ts"
+    },
+    {
+      "after_sha256": "d622a98c9bf97994e4d5e381e0953f936fcd7ad8ed94d79f0c197c015d0363f4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/templates/listSession.test.ts"
+    },
+    {
+      "after_sha256": "a841a583b8273f986980695b6ee5417f50b2f2fea56879b3ab08184ad1ad2197",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/tests/templates/useTemplate.test.ts"
+    },
+    {
+      "after_sha256": "c5e35a7e90da94a0ab346f5f119466a4321cc9870b310e92be7896aba1735bea",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/vite/index.js"
+    },
+    {
+      "after_sha256": "723007ed0cc28bfb98a5fed9b146d037497dad8d45d3d82eba97ab372242bde0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/vitest.config.ts"
+    },
+    {
+      "after_sha256": "0da715096799dc3383b75fe9a65b5de72f810741d7fb19845aa80fc3661e7a21",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/.cache/whatsapp/v1.9.0/ui/yarn.lock"
+    },
+    {
+      "after_sha256": "a8eb2b906903321a648de5d1e023af5726df8fb42ace4f8450ff9f4ee9d73920",
+      "assert_old_gone": true,
+      "before_sha256": "6bb6dd5f737d7070264ed49e0fff78a049cc61c73b0c171d63419e0b866cd190",
+      "path": "apps/crm/frontend/index.html"
+    },
+    {
+      "after_sha256": "ea7fd1f4d72aee3a4d94dc544bebad525723f0a769d9c3369b9c1a919fe5deb3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/crm/frontend/public/nexum-pulse-client-noop.js"
+    },
+    {
+      "after_sha256": "cb61ba2728e66f9b0427620fd22e8a469302156ab9d724f9e3581fbb2a34d1cf",
+      "assert_old_gone": true,
+      "before_sha256": "2364779beaa8f283418deefc1cce7b6539f026d90e19a58bb54276cf73d9d3e8",
+      "path": "apps/crm/frontend/src/components/Dashboard/DashboardItem.vue"
+    },
+    {
+      "after_sha256": "d4b986777880618865f886956f5d6594b5caa21f61406fc4dad20add3e158bd5",
+      "assert_old_gone": true,
+      "before_sha256": "31a864489edb9338e6850f487550df2fb2b7f0d36f080fb1b94f38333b938be3",
+      "path": "apps/crm/frontend/src/composables/appMenu.js"
+    },
+    {
+      "after_sha256": "b6aa8784264ea9c08745d118204fa3dfc465a9f2e38267a01a1bddb0050687b8",
+      "assert_old_gone": true,
+      "before_sha256": "742fba5deef52c53f15cf2b22607291b1052c075b2ce40653d478d2f1f3780a6",
+      "path": "apps/crm/frontend/whatsapp-ui.js"
+    },
+    {
+      "after_sha256": "4fdd3bc5a9a4a93d36afbd0156962e9c1c03a9561d0b5f1a7ab567d5da8ba5df",
+      "assert_old_gone": false,
+      "before_sha256": "4fdd3bc5a9a4a93d36afbd0156962e9c1c03a9561d0b5f1a7ab567d5da8ba5df",
+      "path": "apps/drive/drive/install.py"
+    },
+    {
+      "after_sha256": "89b910c12c79395a971a0e1f7775b4ee5b91b9f86b7c59b57d1d3f2be8087cfd",
+      "assert_old_gone": true,
+      "before_sha256": "90211896989946bdd47ef7622caeadfce4cc0b93121b279e425cfac07c383e24",
+      "path": "apps/drive/frontend/src/resources/permissions.js"
+    },
+    {
+      "after_sha256": "79659dffe18ec997b305aee9031806b100d014298e710ea0bbeca843f9665718",
+      "assert_old_gone": true,
+      "before_sha256": "88b678294690255a8f77d3c505b7cafc158b7aff8c11bd0dffce06342828e114",
+      "path": "apps/drive/package.json"
+    },
+    {
+      "after_sha256": "94ab255d5cd8eb34615811666318da698a4fc5a68c69b7534d87b06413f537da",
+      "assert_old_gone": false,
+      "before_sha256": "94ab255d5cd8eb34615811666318da698a4fc5a68c69b7534d87b06413f537da",
+      "path": "apps/erpnext/erpnext/accounts/custom/address.py"
+    },
+    {
+      "after_sha256": "5c2b87310653a3a9125736bf4da5e6a642d6bb0fd3726784e9db64e96bcb8cb5",
+      "assert_old_gone": false,
+      "before_sha256": "5c2b87310653a3a9125736bf4da5e6a642d6bb0fd3726784e9db64e96bcb8cb5",
+      "path": "apps/erpnext/erpnext/accounts/doctype/payment_request/payment_request.py"
+    },
+    {
+      "after_sha256": "472fa443d89f453e58e51d6c628ff3a5cb483782a467a5ec67b4e2e4d33fcb4f",
+      "assert_old_gone": false,
+      "before_sha256": "472fa443d89f453e58e51d6c628ff3a5cb483782a467a5ec67b4e2e4d33fcb4f",
+      "path": "apps/erpnext/erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.py"
+    },
+    {
+      "after_sha256": "8e846e2f3e9581330e6d0eb9b2644b9d59491adfc41a2d4eeab221990b98be85",
+      "assert_old_gone": false,
+      "before_sha256": "8e846e2f3e9581330e6d0eb9b2644b9d59491adfc41a2d4eeab221990b98be85",
+      "path": "apps/erpnext/erpnext/assets/doctype/asset_capitalization/asset_capitalization.py"
+    },
+    {
+      "after_sha256": "a5f96d4fccd60bf9c1bf6cf95c30ff930b8eb518e961e6f234f819b18dfa1349",
+      "assert_old_gone": false,
+      "before_sha256": "a5f96d4fccd60bf9c1bf6cf95c30ff930b8eb518e961e6f234f819b18dfa1349",
+      "path": "apps/erpnext/erpnext/buying/doctype/request_for_quotation/request_for_quotation.py"
+    },
+    {
+      "after_sha256": "f72d86bc003feb8249a749f6c170bdc2b1fe6affbecf4f86b87b40c9bdd9f14c",
+      "assert_old_gone": false,
+      "before_sha256": "f72d86bc003feb8249a749f6c170bdc2b1fe6affbecf4f86b87b40c9bdd9f14c",
+      "path": "apps/erpnext/erpnext/controllers/item_variant.py"
+    },
+    {
+      "after_sha256": "c51bd508bfd33cc71c0d01f971366ab839f1b1d768f4adc0596cef483699bc78",
+      "assert_old_gone": false,
+      "before_sha256": "c51bd508bfd33cc71c0d01f971366ab839f1b1d768f4adc0596cef483699bc78",
+      "path": "apps/erpnext/erpnext/crm/doctype/contract_template/contract_template.py"
+    },
+    {
+      "after_sha256": "c84dc18d6a086ee8757db7add7b58e55110ff2d07647d15df9e1d53b149710ef",
+      "assert_old_gone": false,
+      "before_sha256": "c84dc18d6a086ee8757db7add7b58e55110ff2d07647d15df9e1d53b149710ef",
+      "path": "apps/erpnext/erpnext/crm/doctype/email_campaign/email_campaign.py"
+    },
+    {
+      "after_sha256": "55f2e8937670674ad1b82d99bdc921609c049aa8a30e1a1f5874f76ef4718350",
+      "assert_old_gone": false,
+      "before_sha256": "55f2e8937670674ad1b82d99bdc921609c049aa8a30e1a1f5874f76ef4718350",
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/plant_floor/plant_floor.py"
+    },
+    {
+      "after_sha256": "b3c9cf84e680cd5d73d99f13b8e4c40ad09ae9a4c47a01bb8e4a18e98799daf1",
+      "assert_old_gone": true,
+      "before_sha256": "2dc800e5323249dc474699c972f27e491b531ab8e7a6b34118a269f22949509f",
+      "path": "apps/erpnext/erpnext/stock/doctype/delivery_trip/delivery_trip.py"
+    },
+    {
+      "after_sha256": "742e66f63b30354f1e705c0d60db6842f0e8b912a9ff68f3e1032e1224d8d3ba",
+      "assert_old_gone": false,
+      "before_sha256": "742e66f63b30354f1e705c0d60db6842f0e8b912a9ff68f3e1032e1224d8d3ba",
+      "path": "apps/erpnext/erpnext/stock/get_item_details.py"
+    },
+    {
+      "after_sha256": "74ae288e7333cfde9e681b571b4482101320e04bbde00bb6e4ad0be4ee6117e5",
+      "assert_old_gone": true,
+      "before_sha256": "62fdee98a7796d954e6408d27be3771335adbee8182472a6f79caee1a571d8c5",
+      "path": "apps/erpnext/islands/yarn.lock"
+    },
+    {
+      "after_sha256": "13b69494375bf6b3910a663dae9a3052c22be5f008637d85f1c6e785fe03a361",
+      "assert_old_gone": true,
+      "before_sha256": "11ac5d6964c862d7ab66ec9b4d8a99ba026a4d5d18c97bf8b4522509134a63ac",
+      "path": "apps/frappe/flow/yarn.lock"
+    },
+    {
+      "after_sha256": "f7f735d9ce55da4182abccce3e6f9b651122f54a761f1930202090b8df7d7ac8",
+      "assert_old_gone": true,
+      "before_sha256": "bff017bd63d1da177ab8e9e66f6f13b90a0633c91c757a70827d1acd73b649d2",
+      "path": "apps/frappe/frappe/app.py"
+    },
+    {
+      "after_sha256": "b4a662bce08f2447ed669f8f05d303126a0d30c1fb97e9016cbcdc0c65f32ec9",
+      "assert_old_gone": true,
+      "before_sha256": "5f359087bfb08f7e467b276cd90d42c08114227989a7a716242b4c5cc40c6c1d",
+      "path": "apps/frappe/frappe/cache_manager.py"
+    },
+    {
+      "after_sha256": "101cc2b0bddc03eadde8e57fc23ff7c4e1612240a41ad995c0acd6b7e04f497d",
+      "assert_old_gone": true,
+      "before_sha256": "25896aeb8f02f484f9ea043452eaf9a9363e03ed54b23ebf9d9599a78f627ad6",
+      "path": "apps/frappe/frappe/client.py"
+    },
+    {
+      "after_sha256": "e5f5330caec53d40604748effd4e810c3518197eea725211636fc7b4d58faa05",
+      "assert_old_gone": true,
+      "before_sha256": "15c1c4c4e101c6515d40f3218168e84445844769f940aac64c5b5c711a90c28e",
+      "path": "apps/frappe/frappe/core/doctype/system_settings/system_settings.json"
+    },
+    {
+      "after_sha256": "53c3443a38a5e6302b05123d591b446fe5839031ced5f6efac2f2ec91c633225",
+      "assert_old_gone": true,
+      "before_sha256": "8a72077d828b88e4887e079c90a7c279a5c8645ec78e3b71700468e3338d8832",
+      "path": "apps/frappe/frappe/desk/doctype/sidebar/sidebar.py"
+    },
+    {
+      "after_sha256": "0f041cf7b377bec85f799678dbf2b6f78372f1336ec0c3d9fc179c8a58c136a6",
+      "assert_old_gone": true,
+      "before_sha256": "291f2c836af6c6fda4afe41e4fd2b58d57657315db00ff08272bbeaf966830fc",
+      "path": "apps/frappe/frappe/flow/api/guest.py"
+    },
+    {
+      "after_sha256": "29e499b69344f4a7d9d0de32e9f2587d36aa9dd02b9e0cfb6d5ed07ce2bb087c",
+      "assert_old_gone": true,
+      "before_sha256": "c4d0d96426ad8791a6af57bfa56e70e884fc6cb5b6283a4b351edc440b50954e",
+      "path": "apps/frappe/frappe/flow/daemon/lifecycle.py"
+    },
+    {
+      "after_sha256": "d7e1c10cbb8fee2c6c462d638196ff9bbf259b3a38cfefa3b08a98e0d46948a4",
+      "assert_old_gone": true,
+      "before_sha256": "6e7113bace87792478b76ae0c1b20903c0ec2716f60364765f7b94d166cc6b90",
+      "path": "apps/frappe/frappe/flow/knowledge/ingest.py"
+    },
+    {
+      "after_sha256": "3eefa63d45c428d24f29f224ae38b4740c149dea5361e3df0af9811e922dd07e",
+      "assert_old_gone": true,
+      "before_sha256": "bbdf0be4d66d5ed9ecb7a42180d8d5432b8f0295ca1456679953ab78c2c28f3e",
+      "path": "apps/frappe/frappe/flow/launcher.py"
+    },
+    {
+      "after_sha256": "c64a9d4d0caad081ba80536a90b48a6d6a0369a48aaecab91d37c2debe4bad5f",
+      "assert_old_gone": true,
+      "before_sha256": "2ddc6c7e1eac7f4d8f27b614f94b617048c50ccb0ffd84df03da3854869e07d8",
+      "path": "apps/frappe/frappe/flow/lib/model.py"
+    },
+    {
+      "after_sha256": "b42195a5ec5e4fc9f38754b86cb380377b1b6fc7e22c7835f039d369dd7c2f13",
+      "assert_old_gone": false,
+      "before_sha256": "b42195a5ec5e4fc9f38754b86cb380377b1b6fc7e22c7835f039d369dd7c2f13",
+      "path": "apps/frappe/frappe/integrations/oauth2.py"
+    },
+    {
+      "after_sha256": "e533b13b3163a4b2bf1a7fe018189fe63da16e3dac3c904188f6a458cf1d0095",
+      "assert_old_gone": false,
+      "before_sha256": "e533b13b3163a4b2bf1a7fe018189fe63da16e3dac3c904188f6a458cf1d0095",
+      "path": "apps/frappe/frappe/migrate.py"
+    },
+    {
+      "after_sha256": "62768bd0b3d406394301301a843af8aa837d1336a1dc960218aeb3b979cf7141",
+      "assert_old_gone": true,
+      "before_sha256": "64d5159dabcca38ee119e2fac5c3d0359217e20c3a3a2f5005622ec22f67780b",
+      "path": "apps/frappe/frappe/patches.txt"
+    },
+    {
+      "after_sha256": "9f31a6807a77ac2b8e287f5380e17d4f84bb9703c343162c6547876cfc6fd392",
+      "assert_old_gone": true,
+      "before_sha256": "daf873be88c13e591bbabdfebef9050a26d913ca73b303f961621fa645e5c243",
+      "path": "apps/frappe/frappe/printing/doctype/print_format/print_format.js"
+    },
+    {
+      "after_sha256": "54e91ae2e0ec4bcb4ad61919b349b21de4c47dc96af1608f4c3893c6ccbec8b2",
+      "assert_old_gone": true,
+      "before_sha256": "0ad9bccb018446373f78397e0f7d5ee8308b7ecafbc8aa52915ddec59d9031fb",
+      "path": "apps/frappe/frappe/printing/doctype/print_format/print_format.py"
+    },
+    {
+      "after_sha256": "11c2995fba57a5ab56a5e81ad309fc071d7733d62d4a644bed7fcaa5b8835da9",
+      "assert_old_gone": true,
+      "before_sha256": "55ad00d80551be4463392cb489325a6683bdaf813a4f27dcf4a58a165643649d",
+      "path": "apps/frappe/frappe/public/js/frappe/widgets/chart_widget.js"
+    },
+    {
+      "after_sha256": "f59250b40212e35d28ffbf2c1599c67c342beff19868058f6a6f786f92e8e2af",
+      "assert_old_gone": false,
+      "before_sha256": "f59250b40212e35d28ffbf2c1599c67c342beff19868058f6a6f786f92e8e2af",
+      "path": "apps/frappe/frappe/templates/includes/oauth_confirmation.html"
+    },
+    {
+      "after_sha256": "9a5656a8c91914c585f352fe5fdb69383f75a1fe9716f8f6e2ac3e010e40adf0",
+      "assert_old_gone": true,
+      "before_sha256": "cc72a38f83ae6e9d571bb1d9eee06834e34ad6cf6f9d0e9510e573aa6b33d660",
+      "path": "apps/frappe/frappe/tests/test_bulk_pdf_limits.py"
+    },
+    {
+      "after_sha256": "298375524a1cf6d317ce3a65d731528ed0674391faa491837d74e1ef0c157b69",
+      "assert_old_gone": true,
+      "before_sha256": "e09af541f0558600ce584474887045c56e4c540b30846d87d9160ba1445c61df",
+      "path": "apps/frappe/frappe/tests/test_pdf.py"
+    },
+    {
+      "after_sha256": "db2ce771c9ee552680fce9e46ab30f78bc0d665c9d7b79020a6d1e8adf0f2bbc",
+      "assert_old_gone": true,
+      "before_sha256": "220a4810a4527532a5086085c656ac8c84a272a113322fdf24dd9f3d5be7d12f",
+      "path": "apps/frappe/frappe/utils/modules.py"
+    },
+    {
+      "after_sha256": "ed7cf335b04799f1ac2d6ea7be381a50c37c246cf421e87b3a93a3786e33a45c",
+      "assert_old_gone": true,
+      "before_sha256": "5177d79f48873d92add8e5c579ca6859ca100437a8e9f3b5bfa08e939812341f",
+      "path": "apps/frappe/frappe/utils/pdf_generator/pdf_merge.py"
+    },
+    {
+      "after_sha256": "e58f0dfbdee10b140fe3f4b4223dcf4c0543f9af87efe7cd72afbae5f95e500f",
+      "assert_old_gone": true,
+      "before_sha256": "48f740877ec4223f39236a9c14277ec8e0ba4f6e021e36d4a119a55ebea176d3",
+      "path": "apps/frappe/frappe/utils/print_format.py"
+    },
+    {
+      "after_sha256": "88b9077a5daec49723e283cc1f5455b44788835d6deeb74cb4821c2e160ddc7a",
+      "assert_old_gone": true,
+      "before_sha256": "f6fad5896898a30a64bc4940078d70d65d08dda0627db3bea840531e4b0b7000",
+      "path": "apps/frappe/frappe/utils/user.py"
+    },
+    {
+      "after_sha256": "6ffc699d14ac911f529361e74e9c5ce5335aebdbba357de14df6e531b3f2a20b",
+      "assert_old_gone": true,
+      "before_sha256": "6e11a1dd15ccf6ad0dee1a01ad32dc22c1d1947d03e40a4894ef540221464c8b",
+      "path": "apps/frappe/frappe/website/doctype/web_form/web_form.py"
+    },
+    {
+      "after_sha256": "649cef123de918bd4d375f1461f3965a7a27328bfb7cce8d56d961de62b7a084",
+      "assert_old_gone": false,
+      "before_sha256": "649cef123de918bd4d375f1461f3965a7a27328bfb7cce8d56d961de62b7a084",
+      "path": "apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py"
+    },
+    {
+      "after_sha256": "b64ccfc723cd105fd13d486f154a340322c86f7a9318a2c42e53320931149463",
+      "assert_old_gone": false,
+      "before_sha256": "b64ccfc723cd105fd13d486f154a340322c86f7a9318a2c42e53320931149463",
+      "path": "apps/frappe/frappe/www/confirm_workflow_action.html"
+    },
+    {
+      "after_sha256": "dbf6bf74d52d4825d052c155e8491c6f81803efad6facf5cd7c558af4c06c90f",
+      "assert_old_gone": true,
+      "before_sha256": "ecbdfcb189c41e4ccccae3c4a6685746e88d6969c24874ff3de950c41f975c84",
+      "path": "apps/frappe/frappe/www/flow/index.py"
+    },
+    {
+      "after_sha256": "bb53d0e6945b4a64b6788b6af3baff798ac327b94ea98195acb0cd1146095c0c",
+      "assert_old_gone": true,
+      "before_sha256": "5d87ebb3c7dfc060becb624b8bc38c31fb1314072cafa0349238640a911bb27a",
+      "path": "apps/frappe/frappe/www/studio.py"
+    },
+    {
+      "after_sha256": "e68f1ba8daaa4f730b6e375d0583560d4ef5c4de689990e2b44f9b2d94bf26f4",
+      "assert_old_gone": true,
+      "before_sha256": "0a7ab26666c7ab01800b8c6bf36d0eaf8b1a5fcc7c9dd494fde2ad4a5537960c",
+      "path": "apps/frappe/island-toolchain/yarn.lock"
+    },
+    {
+      "after_sha256": "d33f285436d1f840408378edbbb5e120724711ed64b4c66e9f40a9b4a4f29485",
+      "assert_old_gone": true,
+      "before_sha256": "f6368fc24b26532448a47b26e59025282ce7f904260d2c2f168377f4314ab980",
+      "path": "apps/frappe/pyproject.toml"
+    },
+    {
+      "after_sha256": "80f088b4a3c26052b6f6008522a61ec820ce7f02b8fc6a7eec2e1d7afa826368",
+      "assert_old_gone": true,
+      "before_sha256": "747779b389e45bf4d84bdd18307d32066347a78c2271cdc749107c66180198a3",
+      "path": "apps/frappe/studio/frontend/yarn.lock"
+    },
+    {
+      "after_sha256": "5795a0683c92a3bcdbf1b2b3cc56224f5a2ffdb895d2e841f95ba443363d6032",
+      "assert_old_gone": true,
+      "before_sha256": "b121653881770429b63fcc9fe929ed376909d09a431da826f2523222d69c8047",
+      "path": "apps/frappe/ui/yarn.lock"
+    },
+    {
+      "after_sha256": "01f1d230c51a50d4dc92df43a1d3cb69d92ef0eab8ca4e24f6f49382b1732ead",
+      "assert_old_gone": true,
+      "before_sha256": "c0db5c6c27669736fcef1551c9b39ba53baeba9a000026b1f815a9a23922c6b4",
+      "path": "apps/gameplan/frontend/src/components/Settings/GeneralSettings.vue"
+    },
+    {
+      "after_sha256": "981906d7c37dcffd6920e8fbc1cae28237e498c16408eb49fa438e90101fe3cc",
+      "assert_old_gone": true,
+      "before_sha256": "019be036ea0ab94232d3c0a006313e67151c03b34859d03704fb70c58b3d1151",
+      "path": "apps/gameplan/frontend/src/components/Settings/OfflineSettingsPanel.vue"
+    },
+    {
+      "after_sha256": "861e75c1cd0775c218203568bd58121d52beb3769a3759ad6c238f54bc1db1c0",
+      "assert_old_gone": true,
+      "before_sha256": "e860e228b3b0158f2c24278c3602fa4df9c83bbb980f2f98e7896f22e4d365de",
+      "path": "apps/gameplan/frontend/src/data/changelog.ts"
+    },
+    {
+      "after_sha256": "c9e7b62dfbf015c1227db4f58dee489187ea5eadb743bf06055b96904067445a",
+      "assert_old_gone": true,
+      "before_sha256": "ae1348d15a4143dc8de084551dc651697a38f4cac1cddbb34f113860dcd42b6b",
+      "path": "apps/gameplan/frontend/src/data/offlineDownloads.ts"
+    },
+    {
+      "after_sha256": "0ca39c6a737902632f6457cc1b27bd04f4a601c5daa6c66a0d49c92b0cf726b8",
+      "assert_old_gone": true,
+      "before_sha256": "9887b7f3f5cca53b2575aae0c7c335c7e1893b9dfbc2210b053d719a154e3c93",
+      "path": "apps/gameplan/frontend/src/offline.ts"
+    },
+    {
+      "after_sha256": "d34a65e5072ce05670ba725f87f2f1ef675d555e9a818ea8e4ad141deeda081c",
+      "assert_old_gone": true,
+      "before_sha256": "27577cc5779117036bea1cb403d8dd10ea5f59ba9a0130d15294673fb28329c2",
+      "path": "apps/gameplan/frontend/src/utils/visibility.ts"
+    },
+    {
+      "after_sha256": "6346ed6a25044d27df10e8ee26d81d239c3f45945233bbe4f47d2c4cb01dae1c",
+      "assert_old_gone": true,
+      "before_sha256": "0bba362773ea2e2030a0828687124499c2d1ccfe38bd0f93063216601624800d",
+      "path": "apps/gameplan/gameplan/www/robots.py"
+    },
+    {
+      "after_sha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/license.txt"
+    },
+    {
+      "after_sha256": "796c760e443bb2df0e7b3ba06758ece33553c7b118c77c711ee8923cdf20e10f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/CONTEXT.md"
+    },
+    {
+      "after_sha256": "7d2df675db936f1d69f62e516600bd1b94f83c267abb99f7f52f0b0d4d0eda92",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/README.md"
+    },
+    {
+      "after_sha256": "0fadcfab29f294651eba3463a42c7a6c0ba97b2e16763a0e5d04923f17bdba84",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/package.json"
+    },
+    {
+      "after_sha256": "fe09902ed5825be88cde7edb70c52e4dcc87a272c5060fdb4af78b1f37893df6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/.tokens-v2-ink-shift"
+    },
+    {
+      "after_sha256": "9efc37c3b802825bf4eb541c766e99ccc35e5baf0c173e002a437c6461901437",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountEnabledSwitch.vue"
+    },
+    {
+      "after_sha256": "7da9421a3da3ddfd21fa1f30edc698d054d8c03e41497f14bc6035173296226f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountForm.vue"
+    },
+    {
+      "after_sha256": "f941cd50e805a5b488587df24162e42d3a74645f65fc49eb6fcb2022fa617b8c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountList.vue"
+    },
+    {
+      "after_sha256": "aa7393c87ea265678ea1a58e3ab311d6da2f7538895490b45402a715f3a66d60",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/AccountMenu.vue"
+    },
+    {
+      "after_sha256": "727160daee1b4ece24349a67f3d1e6e1a6c5e314fef9250b9ce5a7f9670e6267",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/DisableAccountDialog.vue"
+    },
+    {
+      "after_sha256": "514532dd2ffca6950f9bbe34f58580dfec0acdca7a0e2a2558268f1756eec316",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/accountLayout.ts"
+    },
+    {
+      "after_sha256": "05fad796f70519b1b501fb2fd299156964e7461be732efbac178b490ec473405",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/index.ts"
+    },
+    {
+      "after_sha256": "533f3fd5b90440179b2fd54d60fbb65e6228ba6905db5b54acac4474371d8e16",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/listApi.ts"
+    },
+    {
+      "after_sha256": "463508d137b1c6354e791b54eca5cd792502cc631d379f0462e919db8f2fdce9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/listSession.ts"
+    },
+    {
+      "after_sha256": "262e965343781a2b1741f5502e321a6e9751c2bdef76f5b8f84a9a8a7a46d86c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/types.ts"
+    },
+    {
+      "after_sha256": "c208fe5262d0229e444e968f78ace15f6ea7bf07c265fa3a76cebdb66760468d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/useAccount.ts"
+    },
+    {
+      "after_sha256": "a87a48d4d63608766aa6bad6ca9f784fa049dcf3c3ed5888b745778b612724d7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/useAccountList.ts"
+    },
+    {
+      "after_sha256": "2583bbb7a1ae9bfb6593383988ac98469d2581cf7435baf7e25478d7b06e8037",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Account/webhook.ts"
+    },
+    {
+      "after_sha256": "b06c70aba57991ae887470a4ba82aa3283e91f4d002dc604f2f73a8d27c5b373",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowBuilder.vue"
+    },
+    {
+      "after_sha256": "72cc390eef9736752807eb2fab2cf4e85419090d179d5032a0ca9ed8601bc281",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowList.vue"
+    },
+    {
+      "after_sha256": "5d35f8758dd452433cb31fbff8fa7973dcdf66be5d5d4445a60b184f6c1716f2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/FlowListFilter.vue"
+    },
+    {
+      "after_sha256": "4ff2fdc01f76812fd60a68f8a142d1913100b45c39276c547d7c0d502312ee4d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/NewFlowDialog.vue"
+    },
+    {
+      "after_sha256": "aea67cb49a74ba8858a00e60d935b28022162169b87e21303ae8ae30b2b5979e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/api.ts"
+    },
+    {
+      "after_sha256": "075f48d60dd25821899fe95fab30f6cc3e5c9a171b7d24e99a4bcec514aa2881",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/AddContent.vue"
+    },
+    {
+      "after_sha256": "fafd352649570d86911aafe274c1d2490be9d6834cbda92bb433d6033872396c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/AddScreen.vue"
+    },
+    {
+      "after_sha256": "be1dea6595f189e8d9ed3a4d55a8eeacf22230954c79620eea7c74bb6f8c1282",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/BuilderHeader.vue"
+    },
+    {
+      "after_sha256": "70d5c3389fa1477ac31d8490ed0f90e6105f02f6d266c5ce942e1a2aeb05f8d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/BuilderSkeleton.vue"
+    },
+    {
+      "after_sha256": "fc26c12489fdd9e48eeb875d198fd5e2ff779b83108fe9b86db19bfd25823ccc",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ContentList.vue"
+    },
+    {
+      "after_sha256": "860d244812167f0cdb76ba8da0737179926ddc6e7182ee1f519690ae869cd027",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ContentRow.vue"
+    },
+    {
+      "after_sha256": "6c5e061f524886fededef56a13442dbdac73c2aa4b17a8a1eccae48d783c5d5c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/CountedInput.vue"
+    },
+    {
+      "after_sha256": "da1009810df79c05a4be79facda0413c765b961d33d97ed13f38dfe5dde781a3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/JsonTab.vue"
+    },
+    {
+      "after_sha256": "00ab28170f3536f8911c377a6ff8e6c7583817e38f3acd4607e98e069289fa0b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/PreviewColumn.vue"
+    },
+    {
+      "after_sha256": "34b6321d2071e9eaabf4eec693ad9c17d1b9a23193c9523aa3e8ef92b084f8fd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/RowMessages.vue"
+    },
+    {
+      "after_sha256": "b70709420e395ad6e4f84333b4514eec6cc6d7e39cbde50ff923695a0749f1c3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/ScreensList.vue"
+    },
+    {
+      "after_sha256": "7479f3f43847e39f56ec264bc359300cccd766dd460757e325af5dd588f0b8b7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/actions.ts"
+    },
+    {
+      "after_sha256": "9143b9540cc58a4057d8095e05671823c4585be24a1b5004782f1d773a9aa97d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/collapse.ts"
+    },
+    {
+      "after_sha256": "ee5e6eb4b55e87d91631cc7a14fe2023504db088bcee8629123872b549a84233",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/describe.ts"
+    },
+    {
+      "after_sha256": "1c2e9d341dd771a73c1abfcf662a43bb64375fdc91c245147010a4c0d923f73a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/BlockEditor.vue"
+    },
+    {
+      "after_sha256": "bb8f07eb6f6bdfb4bd00f09176fb623fed787acd867765b0bb89baa462fe11c8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/ImageEditor.vue"
+    },
+    {
+      "after_sha256": "7add2c8a894c8dd68d55921eec44ca419e27b392615a4caf3eeaf0249ef7f3a7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/LinkEditor.vue"
+    },
+    {
+      "after_sha256": "d4293e6c05071323c304a116ee3816437d574902db86ac5e340debc12eee72e6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/MoreSection.vue"
+    },
+    {
+      "after_sha256": "8d78f27896a9db30996c31ee04370e4e42088e3df4d1098ff9125523e0049caf",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/OptInEditor.vue"
+    },
+    {
+      "after_sha256": "dcb34cc0592312af1306381484835e5cd00ff94a56f246ea1f57f6ec7acf9bff",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/OptionsEditor.vue"
+    },
+    {
+      "after_sha256": "afc8f17c727f76a9321d22a1050e4bcf6607eeb238e2f7270fc428e321b3527f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/QuestionEditor.vue"
+    },
+    {
+      "after_sha256": "1f1a58e91eac516913a61c9961939f437e4f72d3771d1072c1c61781a4f98764",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/TextEditor.vue"
+    },
+    {
+      "after_sha256": "4a855166fcbf916546bcb0303382eddac91e7b7194159ffe7c3ac43a0002625a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/editors/useBlock.ts"
+    },
+    {
+      "after_sha256": "b1646d6889d678d038df7df3f4d5e9b1217b73ec4344cb82a68bb6ff702bcbe7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/problems.ts"
+    },
+    {
+      "after_sha256": "70eb19275619bf11497bea4f5624a7577583996b5219d03644a1455354c5daa9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/rows.ts"
+    },
+    {
+      "after_sha256": "fa347272699b6840b9f523a2e555e06011a5d7756b28384edd70525228c2d0af",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/builder/sortable.ts"
+    },
+    {
+      "after_sha256": "69ef53bacaeb782239b08e0a25b027bd1f15621d7e6e0e699a86d736f49611ab",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/chrome.ts"
+    },
+    {
+      "after_sha256": "e0856069790f1ae970d85e3b9bcfaf09e8fa44a151b006532c55ebaa56279484",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/context.ts"
+    },
+    {
+      "after_sha256": "04ceb23812483b3c5ef8750f7a59f0084dc7ec4926a305ae76e37a51d369222e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/index.ts"
+    },
+    {
+      "after_sha256": "62cebc85a4bea8e6199b8f2297e153c67091fcba8a8bf644f904324911886aed",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/jsonText.ts"
+    },
+    {
+      "after_sha256": "019cc6bbdcdf79cc68c06a5aae478bf94cae246e8be885e10d4b12f6aa0c64a0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/listSession.ts"
+    },
+    {
+      "after_sha256": "c528511dc9c88abf0033b0fc7f3ece631d9c0fa6ea593373657afaee59b92592",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/answers.ts"
+    },
+    {
+      "after_sha256": "85cbc8f31ead07c50b8338c39b8a13810c1af92d7ddb79b06bfc8489737b2f5b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/blocks.ts"
+    },
+    {
+      "after_sha256": "1b32eae7f9d6cc8abb1608f1ea2efb6679b278b24303e4c83a9e923001b4a1bf",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/catalogue.ts"
+    },
+    {
+      "after_sha256": "383ee5bc29f991c37179c4a40ca97edacee036f485a0b99b01ba350a51696b10",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/edit.ts"
+    },
+    {
+      "after_sha256": "2fce6f97d41957ea83f36f6b7f12c6c4a7a0f8106b6ec19b1bb53af767248d3d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/endings.ts"
+    },
+    {
+      "after_sha256": "1429f9354693fce66a1722d6b99831bb22446e43945ef8e32e062bcb4291938d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/index.ts"
+    },
+    {
+      "after_sha256": "1b648a16f4ce446a30790e5df77b4346daf0c300bf549cdb442e9d4bc395e229",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/journey.ts"
+    },
+    {
+      "after_sha256": "3a281ae683c79b3ab91aba023a6d25f9de4a4a37daecd7682a5ddac2ab606af0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/limits.ts"
+    },
+    {
+      "after_sha256": "19db6363308727fb9658c61e88543c458e5025c84f9a7a3907b4c2e50f271285",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/metaErrors.ts"
+    },
+    {
+      "after_sha256": "475f427d8021344aebe881fae0726f0974a7d0094935464dc16e0f070f12cd2e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/parse.ts"
+    },
+    {
+      "after_sha256": "8057e8d10a5c688b978b189d034cd91b3da2f5ac11edf61c4dbdb21a7bc00428",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/rules.ts"
+    },
+    {
+      "after_sha256": "42db5f6a76ba290f826b65861ccdf9aa5d2f720b17772ecfd66330992e1aa705",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/screens.ts"
+    },
+    {
+      "after_sha256": "144b8c1d581add94c6d50c3e88feec52df1a0a419e604a4cd591acee2549b50f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/serialize.ts"
+    },
+    {
+      "after_sha256": "32e1f7a03690bd5653c4e4859741cb697c11f1da5f3e6b54140a4ba0c5e0ae7a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/model/types.ts"
+    },
+    {
+      "after_sha256": "549da177522a2b6fa77612519cdb212f4f490a0642dd1b498d75ac7df5a459e2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/DropdownSheet.vue"
+    },
+    {
+      "after_sha256": "d3138b02295c1c2cf35f816dcf99aa5b7ee56dd4a831011d3885f84ee84b40a9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/FlowPreviewDialog.vue"
+    },
+    {
+      "after_sha256": "8f5a198eaeee5b2a7ad03918bac643230c9ac2e464caca55c0834314bc409fbd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/JsonDialog.vue"
+    },
+    {
+      "after_sha256": "ccb794b567d7000cb2dc1edf8ddaa46758b37c92eae50d2b025ffdf920cd0986",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneBlock.vue"
+    },
+    {
+      "after_sha256": "9408e73eaded6622fc93ae991c78989bac3d942765486905d7d64b6ef04b1f00",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneFrame.vue"
+    },
+    {
+      "after_sha256": "0f57034befe15e0640d7023773cf9f36878aec43379316f5a2cec67e74d9c250",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneHeader.vue"
+    },
+    {
+      "after_sha256": "7bd0abcf1be43250b3506cb8dc32d7f902841cb69002a28b8b837e2db1995c1f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PhoneSheet.vue"
+    },
+    {
+      "after_sha256": "cf96092c389dee0e0802e7a0266dfa3f101e982ab860abd9e74801c2e6506ed2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/PreviewToolbar.vue"
+    },
+    {
+      "after_sha256": "f0bb4ae1c4c697b298f4bd77e20837c7fc8eb37dba55f7a597bb6d4ff3652c4d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/SentChat.vue"
+    },
+    {
+      "after_sha256": "44a1bc2a982537ee35ab45511904656d4c24c32739bae192f1f57b9eb3ccf542",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/ChipsBlock.vue"
+    },
+    {
+      "after_sha256": "37cf64f7f4f41707c4efd7a42beb40a9a2a1128ffb740d1cd219977a59fc102b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/ChoiceBlock.vue"
+    },
+    {
+      "after_sha256": "52cb1d267fd4d955571f9895ef0d7f4b077b83317fa086da4dd3a0cf3a36be9d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/DateBlock.vue"
+    },
+    {
+      "after_sha256": "5753653934a7af50f5cee348595930998f33a1ba535fd1fee4685b5a5bee3eba",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/DropdownBlock.vue"
+    },
+    {
+      "after_sha256": "0a746e0099636846b3cd05f19195f3d5b84f7c108f6ed62c3835dea54284c930",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/InputBlock.vue"
+    },
+    {
+      "after_sha256": "415c079ccd361e9a78ba7cd5f7db2bf307c1b2383831dc821ffd4743d352d4b4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/MediaBlock.vue"
+    },
+    {
+      "after_sha256": "b0048ef388201047e5d44337d1d47ca6462d7a7730bc990adc41a4147d41a737",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/OptInBlock.vue"
+    },
+    {
+      "after_sha256": "31eee4c1de79c499fc0f7fb61e8566a4766741e8fc0a8773511209eb85f7274c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/PhoneCheck.vue"
+    },
+    {
+      "after_sha256": "b0dd64889798fe28d364a6070e00c1da56ec6fcaf1792452a524d4425973a37d",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/PhoneField.vue"
+    },
+    {
+      "after_sha256": "e667fdf07ec4509a0747090ea2828a716f58df0aa2839bbc90c0b8502445cb21",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/blocks/TextBlock.vue"
+    },
+    {
+      "after_sha256": "ec293a0ef1757299c8b24a79c8984eba1d4821e6d00bc052e201fc63d592ad43",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/interactive.ts"
+    },
+    {
+      "after_sha256": "dade21fb1ceb5f0b3797108308919bd38ba60c2a2555dac8691304d154b7e096",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/phone.ts"
+    },
+    {
+      "after_sha256": "1052a6d548f61504256afbbe67150019b2bb4c6b0abc6e4d337e6398ee4e30ab",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/phoneTokens.ts"
+    },
+    {
+      "after_sha256": "9e89aa7e17fe892725af8b717d61b7aec0af8db4c76b3105a3191be9cc31880a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/sample.ts"
+    },
+    {
+      "after_sha256": "6fa5eb6dc016a649a4aef52078068bbfdfdffec9c4d465fdb222fcb563fa6477",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/preview/usePreview.ts"
+    },
+    {
+      "after_sha256": "480e5f674aa4d4dc2e9dbdcd4cac2205e741c498231468933c5c41939238a30e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/session.ts"
+    },
+    {
+      "after_sha256": "f4e4cf0acffea891099cad9c6a7c71110bdbda4f443ecaf78488419bd26fb90c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/status.ts"
+    },
+    {
+      "after_sha256": "370c750ca0990ee376e91b4e083a80009ad0846d7b39abebef37bc8a4e5c6cc8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/types.ts"
+    },
+    {
+      "after_sha256": "1dd0cc07f378f311421e730420d5eb806ea651adf0804c6ad691b5a1ccb87840",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/FlowBuilder/useFlowBuilder.ts"
+    },
+    {
+      "after_sha256": "894cc477eb76242d313b7faf62a0711b25a02696104ce1f999b7b805ebe02831",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/AccountChooser.vue"
+    },
+    {
+      "after_sha256": "d69562954e29b832e3aa0bd788b196a9364b20b474f0d395da1eaa110aaf38e1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/FlowAnswers.vue"
+    },
+    {
+      "after_sha256": "265f127fcc065fff1d75f9b40bff6d5c9037c5233b50f853b50920ef14945fb0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageBubble.vue"
+    },
+    {
+      "after_sha256": "32d321420ea718eede4dd3ff89b064380ac27286d7dd0f8d8b756eb8bafe4de0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageInput.vue"
+    },
+    {
+      "after_sha256": "ba8dfcc069829f2642f7fad6960d3ca6c34d26fbf5572c45af7f5cd49e1949cb",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/MessageList.vue"
+    },
+    {
+      "after_sha256": "a12947c83734cb272517b60a652b493917180fa436088be6f958b05c38106bb9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/TemplateButtons.vue"
+    },
+    {
+      "after_sha256": "d5ff54b0a525631b5d99926f5719b204eaba49756afdbe341e93011d276a11dd",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/TemplateContent.vue"
+    },
+    {
+      "after_sha256": "18e8653b4c65c9ddf92fd4b23345dc3c1a5afaf80045c0c95c0b29797371489b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/flowIcons.ts"
+    },
+    {
+      "after_sha256": "7bd069e80e98044b6a49e534ea72e22ad1160e5b3f46d9f59bb2cbafdf30e7f9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/index.ts"
+    },
+    {
+      "after_sha256": "dd731b3d62eff88c02142ded5f45b251c36076e7268d7387eedb02705e7085af",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/types.ts"
+    },
+    {
+      "after_sha256": "6c61319a69f900f644889d8439d03ff34141aae9358bc2d96cd17e78bd659b8e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/useMessages.ts"
+    },
+    {
+      "after_sha256": "669d7a9db7645c1ff82af30759845a57eb0b042f54c1a8f37101de240cd4c4b2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Messages/useTemplates.ts"
+    },
+    {
+      "after_sha256": "0a8be4566d841f8137eb587df6996a3a2a36cbe4bfbac21e1ab203e79e23ec96",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/AccountPage.vue"
+    },
+    {
+      "after_sha256": "d53065acee3afc6ca5a9d332bcae4327695c78e7f243c09fc83bee8cf0cf7ade",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/FlowBuilderDialog.vue"
+    },
+    {
+      "after_sha256": "868a2649373bea9c3f26ca7e9d538d14690f738d65d2c510a931552d2c5ca536",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SettingsForm.vue"
+    },
+    {
+      "after_sha256": "044845c77edef44252c34cf3cf885dcd91c94583a6e3c5a9841a2a4fd2eb0505",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SetupSteps.vue"
+    },
+    {
+      "after_sha256": "8d8bc426dfd94302569dafa94fd0c4281137fc104996087f2a049c7e885bf588",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/SubpageHeader.vue"
+    },
+    {
+      "after_sha256": "d18ea279bb874e470f8d6fc827d2b7e1248eb17946157968b6648a64102ae8f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/TemplatePage.vue"
+    },
+    {
+      "after_sha256": "3ced1d04236f6519b9e866f2f8bfeb21bbb05e56d12cb21f5d50c94f6253ec3b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/WebhookSetup.vue"
+    },
+    {
+      "after_sha256": "2313e536574465d24310375f4cae948d16bbe65bb72b89e3e38fbf176099df0b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/WhatsAppSettings.vue"
+    },
+    {
+      "after_sha256": "1db2acf86a0721e3635b11f12d83043c8f74cc2ef216d03d93f554700b96bbe5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/chromeTranslations.js"
+    },
+    {
+      "after_sha256": "8f85822bbb241ae60b31cf76ba50d00f6733637967c18571fad90806ca3025a4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/flowAccounts.ts"
+    },
+    {
+      "after_sha256": "6d0ba9e5d527039f68f8682ff6ef2e8db6356487b7d47b1700914ea67362b4c9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/homeScreen.ts"
+    },
+    {
+      "after_sha256": "ea68148965a7cad97b78b81cd4a262e1d5b5183a9970c54dc02c04b83d83b9d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/index.ts"
+    },
+    {
+      "after_sha256": "51e4667109853a8db134b808f4430285349726183bed760dc363bc3f2c478f34",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/types.ts"
+    },
+    {
+      "after_sha256": "dba49190dd951d44cc8d6410a93f13d67bb730a5f6317ca9dcc506b583ee7f5b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Settings/useWhatsAppSettings.ts"
+    },
+    {
+      "after_sha256": "ca4c0332eae8cf214f387d8d4c20d4899f1447ce92e5ffe88ca404ec29dfb348",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/ConditionEditor.vue"
+    },
+    {
+      "after_sha256": "4f16d6fd165b9cbd31ed6a9ce58bbf5929b140d0a0755ac9bee1d60756d074a7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/FieldPicker.vue"
+    },
+    {
+      "after_sha256": "e3d138f237abc687a06857f6c809c9003ed78dea12d3adcf43e0ab097787c7d2",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowButtonEditor.vue"
+    },
+    {
+      "after_sha256": "658647eee17cc37d5c928936f2d378ce2369fc5e4a8db65d0693cb73b4ba342f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowIconField.vue"
+    },
+    {
+      "after_sha256": "4d8e3254bf019d2d990f93de32ca10efb9a399f8b69defcd9583ef9972b56772",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/FlowInputsEditor.vue"
+    },
+    {
+      "after_sha256": "f2260ce16d6578662d6c9b021189c6f515d4105c11fa80aad626c0ba1ea2ec4e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseActionRow.vue"
+    },
+    {
+      "after_sha256": "742656113011b0b03c17c4bae74d7e51b66a2441b802d6a075f3ea62130351f9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseActionsEditor.vue"
+    },
+    {
+      "after_sha256": "017daadb292dfc338f2a2360bdb2eaaf4c8c4c6561e8938ed2edfed1fc1f20c3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/ResponseMappings.vue"
+    },
+    {
+      "after_sha256": "ac384e7a357749bc2862179b3f817b51cf808933693f7bca84cf76154571e2f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateBodyEditor.vue"
+    },
+    {
+      "after_sha256": "ef9ec4bd9036a4a5151a0967bec012a69235232fd5a94942fa46e68f2ebe5288",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateForm.vue"
+    },
+    {
+      "after_sha256": "467c51cd74faabb4dd821a15ff1973b0a90ff6a2b471bb87e87760a568824986",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateList.vue"
+    },
+    {
+      "after_sha256": "baa255337783d7d7f0ace13cedc0a53c536d60513305663cda5985ab2b56ed6a",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplatePreview.vue"
+    },
+    {
+      "after_sha256": "5101bc5d27eecc045b5899939b18aaa4816b7b378adb2a5b985760e38ac617b7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateSelector.vue"
+    },
+    {
+      "after_sha256": "489ba13f8176b5f8442e24d4aab32da9536c52f016c32d62113260667c7ed459",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/TemplateVariablesField.vue"
+    },
+    {
+      "after_sha256": "76212cef3eb72f1b668e52a2066920d2b6152bb8a6e62fb7f40fb895d90822e5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/VariableSuggestionList.vue"
+    },
+    {
+      "after_sha256": "ccd14cf473e32200448629d08d4706bea3036eba90ab45fed60e3a6d836df980",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/flowButton.ts"
+    },
+    {
+      "after_sha256": "dde010bf41e4fdd588bcab812682a28de2458c1647ace4a9eb54d2376a4048b1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/flowChrome.ts"
+    },
+    {
+      "after_sha256": "7aa947e00c55addce731e3e167bd2a2c45fcaffee98bbfaa09231087a24e60f6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/index.ts"
+    },
+    {
+      "after_sha256": "1523a22d67164b25d6a41ba6d2f654994c1b001d1182f371692e9fdeb3e7ffb3",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/listApi.ts"
+    },
+    {
+      "after_sha256": "2ca0f48a6222cddd09b57830f4929de145e76740332e59c8e5c1127a80581169",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/listSession.ts"
+    },
+    {
+      "after_sha256": "3351d732c9f2fb2ba85d7a43910cdc14ec1a23757b929bb57513a231b16e10e1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/loadCache.ts"
+    },
+    {
+      "after_sha256": "773454afc64a4a2d42e66b960d3b2a9122b697b8b91e1fcc9429c3ae1ca399f0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/status.ts"
+    },
+    {
+      "after_sha256": "dcfc6883ac2557c7ef616ad4494ba8a77377b70def5a4ec8d21b882ef01f6bb9",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/templateLayout.ts"
+    },
+    {
+      "after_sha256": "3fbcffb85f6e65bd97163544ef48e51bac402885dfb52d20df7a7e683c2dc3be",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/types.ts"
+    },
+    {
+      "after_sha256": "b806119f276a01485aa74fe446df8d6ad544eceb283c1191af77f994de6f5702",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/useFlowOptions.ts"
+    },
+    {
+      "after_sha256": "a55a4517452a4bea1ed1584f12d1a9dc548aecd7771e5d6899e77bd839f86c8f",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/useTemplate.ts"
+    },
+    {
+      "after_sha256": "b734d061bdd02924b503f80218a21ad8db6d5ba9e65666333102578398c1a629",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/useTemplateList.ts"
+    },
+    {
+      "after_sha256": "32383a2ff4f15eafcda7a61664775a49f0883e8e21c47808317a27ad4c9f9fd1",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/variables.ts"
+    },
+    {
+      "after_sha256": "134e433ef2daa13e4803769541e0ad9d987db78567649cc555184a0509be20c4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/Template/whatsappText.ts"
+    },
+    {
+      "after_sha256": "6c553ef506c4a7572de860e1588c8c1009595e85199eaa8f4461f5cc73e6a858",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/ConfirmDeleteButton.vue"
+    },
+    {
+      "after_sha256": "44d1fc02749d6e653bfcaaac745eeb770c4a7f7dbe665d6f37e1c792f08c4ee0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/CopyField.vue"
+    },
+    {
+      "after_sha256": "7632a52a298c80320db7a0c48a3be99829e27197b49faab1083681309934bc8e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/ListEmptyState.vue"
+    },
+    {
+      "after_sha256": "750f43de7f2ae8c3d5d245e1bb192a70b71966920e259ae31b8dbee93729ea98",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/MediaPreviewDialog.vue"
+    },
+    {
+      "after_sha256": "2bd576b7e6da3fb99b6efa33cbd785eec90e5b797a52efeb096f0a698100f09b",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/ReactionPicker.vue"
+    },
+    {
+      "after_sha256": "b4ed8fa3da06fe57c28478bbda53523815cd02a3f32c97f8e63884eb381c8840",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/WhatsAppIcon.vue"
+    },
+    {
+      "after_sha256": "58917b00872d0519c0bea706e9dfefe456ccc6ae8e139e7a43fe1a8023347c96",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/index.ts"
+    },
+    {
+      "after_sha256": "ef76f57f6889a1b26f1cc7e542c8f8be3cf795f42f8d12f563f08320b647286e",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/components/common/types.ts"
+    },
+    {
+      "after_sha256": "267a04a26f531d8b3686fa6381aa2d083feb2dcff08bbd5fd493cd6dff51ceb8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/index.ts"
+    },
+    {
+      "after_sha256": "bdf42cefbb2fd4d557363a3d6556d12ac1b63eeeadd116badc0b63be14f7e55c",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/shims-icons.d.ts"
+    },
+    {
+      "after_sha256": "5326f9d0618e76ba7385fe25514ad75abd76563aebc2e5c5e393aa50b8e8b210",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/types.ts"
+    },
+    {
+      "after_sha256": "c798d60918375b0cd87147a0c27ee2c5f9798dec7fbc57b4ac66ee2c8ac3bb16",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/formatMessage.ts"
+    },
+    {
+      "after_sha256": "791afd81f19af8e44f660b4a820a8f11f7e2910d35de65a56ea7e89e9731ec10",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/index.ts"
+    },
+    {
+      "after_sha256": "8a781b1e3c3ada990f1d515cd7617b6900993ac2ee0d51088d27aef12bcd9aae",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/media.ts"
+    },
+    {
+      "after_sha256": "62dc66f2d964e45d2eb22a9f3d820dcf696575e57b191fc547488e9d198dcba7",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/sanitize.ts"
+    },
+    {
+      "after_sha256": "eb43ca16693ad7917cef1a258c9adf6439c9decba5619edef65a4f4d3856ea65",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/savedDoc.ts"
+    },
+    {
+      "after_sha256": "6eecd84b4fa4367a54a3b35f8032970453e1dc35af87c6ed4b0f897f4966abc4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/src/utils/serverError.ts"
+    },
+    {
+      "after_sha256": "e4854894723b4ff6129c5012b3f6b59230bfa7ec3807274b26b1c0cd1e1b9e28",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/accounts/listSession.test.ts"
+    },
+    {
+      "after_sha256": "b5400e78abc03739bbe0b0bc9921f9c26d3babecdd30f125e9419250496dea54",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/accounts/useAccount.test.ts"
+    },
+    {
+      "after_sha256": "1815843d497121d23f1470cf148b36e18cb8be67ed73aaa8f37cf31ae7713546",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/accounts/webhook.test.ts"
+    },
+    {
+      "after_sha256": "b06f95be887655b82839b921103f3cc2f9fa4a8e00c6c930f163b7a55f32aba8",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/messages/useMessages.test.ts"
+    },
+    {
+      "after_sha256": "73e20f7717d57cd9268a18f9d2c139d2ccad5eea33bd3f120f31ab0d944922b6",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/messages/useTemplates.test.ts"
+    },
+    {
+      "after_sha256": "d80b19a94fdec332263676c0e211200cf3a5481df5c136ed00d233e92897c910",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/settings/chromeTranslations.test.ts"
+    },
+    {
+      "after_sha256": "2c140e805b0f80cbe45624552237790dba81f5acac3b8bc53d766622976e9bef",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/settings/flowAccounts.test.ts"
+    },
+    {
+      "after_sha256": "cf03d80a8f8825df9d66fb35da3a152afbc8d13b70382ae78f62643b797de5d5",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/settings/homeScreen.test.ts"
+    },
+    {
+      "after_sha256": "f6e100fbf496a1e1b0878168eeabfd97f45b571f1964d85619521612780b2a65",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/stubs/frappe-ui.ts"
+    },
+    {
+      "after_sha256": "d622a98c9bf97994e4d5e381e0953f936fcd7ad8ed94d79f0c197c015d0363f4",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/templates/listSession.test.ts"
+    },
+    {
+      "after_sha256": "a841a583b8273f986980695b6ee5417f50b2f2fea56879b3ab08184ad1ad2197",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/tests/templates/useTemplate.test.ts"
+    },
+    {
+      "after_sha256": "c5e35a7e90da94a0ab346f5f119466a4321cc9870b310e92be7896aba1735bea",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/vite/index.js"
+    },
+    {
+      "after_sha256": "723007ed0cc28bfb98a5fed9b146d037497dad8d45d3d82eba97ab372242bde0",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/vitest.config.ts"
+    },
+    {
+      "after_sha256": "0da715096799dc3383b75fe9a65b5de72f810741d7fb19845aa80fc3661e7a21",
+      "assert_old_gone": true,
+      "before_sha256": null,
+      "path": "apps/helpdesk/desk/.cache/whatsapp/v1.9.0/ui/yarn.lock"
+    },
+    {
+      "after_sha256": "2d7598a8fd6d9b763f79428d30e732273a90998c57cb448f76264a74dc7a6a4c",
+      "assert_old_gone": true,
+      "before_sha256": "06eccc92e7c6df8f21699c92c6421c6b23ad108f4e78b77d022b03f252150ebc",
+      "path": "apps/helpdesk/desk/src/components/ChartCardBase.vue"
+    },
+    {
+      "after_sha256": "c818a2690c121c98f3d36f9cfefd0456d756ea3212988ab7c74d81bb144232d4",
+      "assert_old_gone": true,
+      "before_sha256": "54d3da7fa892484e8f5d4e693809e7116b63dad80b15f72f68938a8ddcf1fa58",
+      "path": "apps/helpdesk/desk/src/composables/useApps.ts"
+    },
+    {
+      "after_sha256": "18b1b099cc49609c7f1fb9579340af59bb6e0ff23bd3cad68a94d2e75ae43b8c",
+      "assert_old_gone": true,
+      "before_sha256": "071ebf15315b3ad246cbf4c186cfb05dfde0451bf133dd3328adc631251632c5",
+      "path": "apps/helpdesk/desk/whatsapp-ui.js"
+    },
+    {
+      "after_sha256": "0f30944369a15fd78065e0b64051c9b6d0645d3c88b3d82ed595ac5063120c8d",
+      "assert_old_gone": true,
+      "before_sha256": "eb1347b26e8db74e3933888bba5b54c9e293ddf3bbdc75f46679f526cf8c95a2",
+      "path": "apps/helpdesk/desk/yarn.lock"
+    },
+    {
+      "after_sha256": "c07b7f1767b68c1de650e6a70a0d8f2c3b2bb1793278f04e83a0d9597e365a98",
+      "assert_old_gone": false,
+      "before_sha256": "c07b7f1767b68c1de650e6a70a0d8f2c3b2bb1793278f04e83a0d9597e365a98",
+      "path": "apps/hrms/hrms/payroll/doctype/salary_structure/salary_structure.py"
+    },
+    {
+      "after_sha256": "0f5c53b7c7f23da540572dca9a7eb72310451d0bbae16f307622af6bc5c59343",
+      "assert_old_gone": true,
+      "before_sha256": "1410a45cafdf28f1245d0314f6995d706bd5c210ca1eb34f5a2605ec0008ef1f",
+      "path": "apps/hrms/islands/yarn.lock"
+    },
+    {
+      "after_sha256": "631fa3a016cd360f6b83381751b70b5d22035eb8fee1bf9ca3ce3e2efdb9e5c3",
+      "assert_old_gone": true,
+      "before_sha256": "c89240635c0a732704e00ea233f4f4e282600c6f0cedb6c9d38a96e7444b6c1f",
+      "path": "apps/hrms/roster/src/components/NavBar.vue"
+    },
+    {
+      "after_sha256": "dadd149dab2704b4c266310a1207cf8a7f18e04bd495eaa307b35f698bf856e6",
+      "assert_old_gone": true,
+      "before_sha256": "b1cb33cb984dabb8a4fa926f516c47ad41cb3503fb38303275f4ccf24b4678f6",
+      "path": "apps/insights/frontend/src2/charts/components/ChartChrome.vue"
+    },
+    {
+      "after_sha256": "95a437b2aebd57da2e1ba50eb23ec6d39d0463da494f1a1620e005bd6725d64e",
+      "assert_old_gone": true,
+      "before_sha256": "2215a046aca851d9bd972c053e346f70942dc200ea3f94a6ec5ffb778afff5a6",
+      "path": "apps/insights/frontend/src2/components/UserDropdown.vue"
+    },
+    {
+      "after_sha256": "cca8ddee0d582f5f41e0999602e44b8141b3d97f5f8c2a549967c6ac9fcce19c",
+      "assert_old_gone": true,
+      "before_sha256": "dbe98d4ffafa11d0c4a93ffd3b963d08e9833645a92a359150fef77161026515",
+      "path": "apps/insights/frontend/src2/components/user_menu.ts"
+    },
+    {
+      "after_sha256": "4cf0807c88fdd2016cbc8849e85d3fa6b242c4075559ecc1b8ef7c33d857bf20",
+      "assert_old_gone": true,
+      "before_sha256": "bebe3b3bd0623da42ad27c61fa60f34267910c272da617059f33bc74a06ca2ec",
+      "path": "apps/insights/frontend/yarn.lock"
+    },
+    {
+      "after_sha256": "7dafcd2d5cccf0bd7e397906c9c09ba73d7bfadf601d1972d545afd505f88a5c",
+      "assert_old_gone": true,
+      "before_sha256": "82a0a808408ae4ce69109be621c5190c6a9c7ec094dd4516a533149fe3c7d78c",
+      "path": "apps/print_designer/print_designer/pdf_generator/pdf.py"
+    }
+  ],
+  "schema": 1
+}
