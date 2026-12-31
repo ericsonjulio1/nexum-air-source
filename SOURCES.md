@@ -24,7 +24,7 @@ upstream commit we run, and our modifications.
   **<https://github.com/ericsonjulio1/nexum-air-source>** (also available at no charge
   by emailing **hello@nexumair.com**; offer page: <https://nexumair.com/source.html>).
 
-## v238 applications, licenses, and pinned commits
+## v239 applications, licenses, and pinned commits
 
 | App | License | Upstream | Version | Pinned commit |
 |-----|---------|----------|---------|---------------|
@@ -32,23 +32,25 @@ upstream commit we run, and our modifications.
 | erpnext | GPLv3 | https://github.com/frappe/erpnext | 16.64.1 | `3eb2a9435466` |
 | hrms | GPLv3 | https://github.com/frappe/hrms | 16.62.0 | `e1cfb4c16c63` |
 | payments | MIT | https://github.com/frappe/payments | 16.0.2 | `b51f7a9887e1` |
-| **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | 1.6.5 (develop) | `70e40eae9d4c` |
+| **print_designer** | **AGPLv3** | https://github.com/frappe/print_designer | 1.6.5 (develop) | `0054c6f11c15` |
 | **insights** | **AGPLv3** | https://github.com/frappe/insights | 3.52.2 | `92b117a039cf` |
 | **helpdesk** | **AGPLv3** | https://github.com/frappe/helpdesk | 16.4.0 | `251c77ee432d` |
 | **crm** | **AGPLv3** | https://github.com/frappe/crm | 16.10.0 | `3f710ff8f656` |
-| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.68 | `fe40ff737aa1` |
+| **gameplan** | **AGPLv3** | https://github.com/frappe/gameplan | 0.1.69 | `f2ece7f8c983` |
 | **drive** | **AGPLv3** | https://github.com/frappe/drive | 0.4.6 | `08942ad069ce` |
-| **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `99c0c3b2cbd7` |
-| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `0435a29d34ad` |
+| **telephony** | **AGPLv3** | https://github.com/frappe/telephony | develop | `ce3eed5283b4` |
+| my_branding | MIT* | https://github.com/ericsonjulio1/nexum-air-source | | `314d6be42512` |
 
-The v238 build also vendors the `ui/` directory of https://github.com/frappe/whatsapp at tag v1.9.0
-(`6b4ff4975101`, MIT) inside CRM and Helpdesk (modification 26); the WhatsApp application itself is
-not installed.
+Like v238, the build also vendors the `ui/` directory of https://github.com/frappe/whatsapp at
+tag v1.9.0 (`6b4ff4975101`, MIT) inside CRM and Helpdesk (modification 26); the WhatsApp
+application itself is not installed.
 
-v16-prod-237 (16–28 December 2026) ran Frappe 16.65.0 (`314dec450f57`), ERPNext 16.63.0
+v16-prod-238 (28–31 December 2026) ran Gameplan 0.1.68 (`fe40ff737aa1`), Print Designer
+`70e40eae9d4c`, Telephony `99c0c3b2cbd7` and my_branding `0435a29d34ad`, with every other pin as
+above. v16-prod-237 (16–28 December 2026) ran Frappe 16.65.0 (`314dec450f57`), ERPNext 16.63.0
 (`316a03a7b660`), HRMS 16.60.3 (`5853ecbd9564`), CRM 16.8.0 (`b625726a5a02`), Helpdesk 16.3.0
 (`937f42f453c5`), Drive 0.4.5 (`e45c9aae2b48`), Insights 3.52.1 (`bae35a929378`), Gameplan
-0.1.56 (`a750d499c266`) and my_branding `6bfe56590d40`, with every other pin as above.
+0.1.56 (`a750d499c266`) and my_branding `6bfe56590d40`, with every other pin as in v238.
 v16-prod-236 (9–16 December 2026) ran Frappe 16.63.2 (`691443faab06`), ERPNext 16.62.0
 (`76df2a3f0770`), HRMS 16.60.2 (`81ab63c79fcb`), CRM 16.7.0 (`8daa5cab2363`), Insights
 3.51.0 (`4684507f5dcb`), Gameplan 0.1.52 (`49bb812a6525`) and my_branding `9790913b0fe8`,
@@ -60,15 +62,44 @@ every other pin as in v236. Each recipe holds its exact pins.
 modifies AGPLv3 apps at runtime, the deployed combination is governed by AGPLv3
 and `my_branding`'s source is offered accordingly.
 
-## Current production release: v16-prod-238
+## Current production release: v16-prod-239
+
+Deployed on 31 December 2026 (Pacific/Port_Moresby, 20:54; the cutover had committed by
+10:54:48 UTC); the deployment had finished by 10:57:03 UTC.
+The [v239 recipe](build/releases/v16-prod-239/README.md) is a small release on the exact v238
+image. Its main change is a repair: PDFs with a letterhead print again (modification 32 below).
+Gameplan moves from 0.1.68 to 0.1.69, and Print Designer and Telephony move to newer commits of
+their development branches. Frappe 16.68.0, ERPNext 16.64.1, HRMS 16.62.0, CRM 16.10.0, Helpdesk
+16.4.0, Drive 0.4.6, Insights 3.52.2 and Payments 16.0.2 keep their v238 pins and are
+re-extracted and re-verified unchanged (pinned commits in the table above). As in v231 to v238,
+every bundled upstream application is rebuilt from its pinned source; none is retained from the
+base image.
+
+No Python dependency changes: the 268 pinned PyPI distributions and their lock are byte-identical
+to v238, and the build installs no wheel.
+
+The recipe guards 438 files with upstream and patched SHA-256 (421 changed or added, 17
+verify-only guards). Compared with v238, 433 are unchanged byte for byte, one is rewritten and
+four are new: the letterhead repair (modification 32) and the upstream licence text beside each
+copy of the vendored WhatsApp files (modification 26). None is retired.
+
+Branding is `314d6be42512`: v238's `0435a29d34ad` with two comments reworded, no code change. The
+branding runtime package at the top of this mirror is that commit's, byte for byte; v238's
+published copy already had the present wording, so no sync commit was needed. Private EAM is
+`fcbed190c1a4`, unchanged; it is not part of this offer and cannot be rebuilt from this mirror.
+The build context still leaves out `my_branding`'s `docs/` and `ops/` directories, which the
+image never reads. The image is a single flat layer, proven identical in filesystem and
+configuration to the stacked build it was flattened from.
+
+## Previous release: v16-prod-238
 
 Deployed on 28 December 2026 (Pacific/Port_Moresby, 21:57; 11:57 UTC, when the cutover had
-committed); the deployment finished at 11:58:58 UTC.
+committed); replaced by v16-prod-239 on 31 December 2026.
 The [v238 recipe](build/releases/v16-prod-238/README.md) updates eight upstream applications on
 the exact v237 image: Frappe 16.68.0, ERPNext 16.64.1, HRMS 16.62.0, CRM 16.10.0, Helpdesk
 16.4.0, Drive 0.4.6, Insights 3.52.2 and Gameplan 0.1.68. Payments 16.0.2 and the Print Designer
 and Telephony development heads keep their v237 pins and are re-extracted and re-verified
-unchanged (pinned commits in the table above). As in v231 to v237, every bundled upstream
+unchanged (pinned commits in the v238 recipe manifest). As in v231 to v237, every bundled upstream
 application is rebuilt from its pinned source; none is retained from the base image.
 
 The Python environment keeps 268 pinned PyPI distributions; three move, installed offline from
@@ -86,8 +117,7 @@ byte for byte from v237, 19 were rebased onto the new upstream bytes or re-hashe
 installer row now only checks that upstream still carries the fix (modification 14).
 
 Branding is `0435a29d34ad` (v237's `6bfe56590d40` plus two runtime changes, modifications 29 and
-30 below); the branding runtime package at the top of this mirror is that commit (sync
-`6e23907`).
+30 below), published in this mirror by sync `6e23907`.
 The published copy differs from that commit in two comment lines only
 (`my_branding/owner_landing.py` and its test), where a customer's name is replaced by "a tenant".
 Private EAM is `fcbed190c1a4` (v237's `e69e037f0b3e` plus one test-only commit); it is not part
@@ -578,11 +608,13 @@ Its private repository is not copied into this public mirror.
 ## Modifications we make to bundled apps
 
 Items 1–8 describe modifications already present as of v227; each release recipe above
-identifies the retained and superseded patches. The current v238 recipe lists all 434 guarded
+identifies the retained and superseded patches. The current v239 recipe lists all 438 guarded
 files with upstream and patched SHA-256 in
-`build/releases/v16-prod-238/context/v238-tools/source-overlays.json`, and its README describes
-them (41 unchanged from v237, 19 rebased or re-hashed, 374 new, of which 362 are the vendored
-WhatsApp files of modification 26; none retired). The v237 recipe
+`build/releases/v16-prod-239/context/v239-tools/source-overlays.json`, and its README describes
+them (433 unchanged from v238, 1 rewritten, 4 new, none retired). The v238 recipe
+(`build/releases/v16-prod-238/context/v238-tools/source-overlays.json`) holds the 434 files that
+v238 applied (41 unchanged from v237, 19 rebased or re-hashed, 374 new, of which 362 are the
+vendored WhatsApp files of modification 26). The v237 recipe
 (`build/releases/v16-prod-237/context/v237-tools/source-overlays.json`) holds the 60 files that
 v237 applied (45 unchanged from v236, 9 rebased or re-hashed, 6 new). The v236 recipe
 (`build/releases/v16-prod-236/context/v236-tools/source-overlays.json`) holds the 54 files that
@@ -831,7 +863,8 @@ the 49 files that v229 and v230 applied.
     Technologies Pvt. Ltd.); the upstream licence text is in
     `build/releases/v16-prod-238/licenses/frappe-whatsapp-v1.9.0-license.txt`. The WhatsApp
     application is not installed, and both apps show these screens only where it is, so they stay
-    hidden. Added in v16-prod-238.
+    hidden. Added in v16-prod-238; from v16-prod-239 the licence text (`license.txt`) also stands
+    beside each copy, in the recipe and in the image.
 27. **gameplan** (AGPLv3) — public access stays out of sight while it is off. Gameplan 0.1.68 can
     make a space readable without signing in, once the server administrator sets
     `gameplan_public_access_enabled`; it is off on Nexum Air sites. While it is off,
@@ -861,8 +894,17 @@ the 49 files that v229 and v230 applied.
     and Helpdesk `desk/` (frozen locks we already carried), and, new in v16-prod-238, Frappe
     `flow/`, `island-toolchain/` and `studio/frontend/`, HRMS `islands/` and Insights `frontend/`.
     No application source changes.
+32. **frappe** (MIT) — PDFs with a letterhead print again. v16-prod-238 moved pypdf to 7.4.2, which
+    changes a page only when the page belongs to the document being written. Frappe 16.68.0 still
+    edited pages of the document it had just read, so a PDF made by the Chrome renderer with a
+    letterhead header or footer failed in v16-prod-238. `frappe/utils/pdf_generator/pdf_merge.py`
+    now merges copies of the header, body and footer, and `frappe/utils/print_format.py` creates
+    the bookmarks of a bulk PDF with named arguments, as pypdf 7 requires;
+    `frappe/tests/test_pdf.py` follows the new pypdf interface. This is a port of Frappe's own fix
+    on its development branch (`cfbf70dc5`). Print Designer has its own copy of the merge code,
+    and its new pin carries the same fix. Added in v16-prod-239.
 
-Modification 14 is retired in v16-prod-238; no other is.
+No modification is retired in v16-prod-239; modification 14 was retired in v16-prod-238.
 
 Earlier modifications that are now part of the pinned upstream versions (the patch
 scripts in `patches/` detect this and change nothing): the erpnext Growth-view fix for
@@ -871,25 +913,22 @@ and the other 2026-08-22 frappe/erpnext security backports.
 
 ## Reproducing the build
 
-The current release is v16-prod-238. Its recipe, `build/releases/v16-prod-238/manifest.json`,
-pins the exact v237 base, all eleven upstream archives, the three delta wheels (frappe-flow
-0.1.31, pypdf 7.4.2 and sqlparse 0.6.1, each by URL, size and SHA-256; not vendored), the
-vendored frappe/whatsapp files, the branding runtime commit and the private EAM
-commit. `context/Dockerfile` is the exact file that built the deployed image, and
-`flatten.Dockerfile` the step that flattened it. Its `prepare.py` downloads the pinned upstream
-sources from GitHub and the three wheels from PyPI (a wheel mismatch is fatal), applies the
-published overlays and verifies every file and permission of the build context against
-`context-files.json`. Run from a clean copy of this repository with fresh downloads, it
+The current release is v16-prod-239. Its recipe, `build/releases/v16-prod-239/manifest.json`,
+pins the exact v238 base, all eleven upstream archives, the vendored frappe/whatsapp files, the
+branding runtime commit and the private EAM commit; it has no wheel to fetch.
+`context/Dockerfile` is the exact file that built the deployed image, and `flatten.Dockerfile`
+the step that flattened it. Its `prepare.py` downloads the pinned upstream sources from GitHub,
+applies the published overlays and verifies every file and permission of the build context
+against `context-files.json`. Run from a clean copy of this repository with fresh downloads, it
 reproduced the context that built the deployed image byte for byte and mode for mode; so did the
-v237, v236 and v235 recipes' `prepare.py` for their images (the v235 one fetches the filelock 4.3.3
-wheel the same way). The base's dependency locks and system layers
-come from the v225 recipe (`build/releases/v16-prod-225/`) through the v226–v237 recipes: both
-Python interpreters use
-hashed package locks and complete installed-file inventories; intermediate layers are not
-claimed to be byte-for-byte reproducible.
+v238, v237, v236 and v235 recipes' `prepare.py` for their images (a recipe with wheels fetches
+them from PyPI by URL, size and SHA-256, and a mismatch is fatal). The base's dependency locks
+and system layers come from the v225 recipe (`build/releases/v16-prod-225/`) through the
+v226–v238 recipes: both Python interpreters use hashed package locks and complete installed-file
+inventories; intermediate layers are not claimed to be byte-for-byte reproducible.
 
 A public reader cannot rebuild the private EAM layer without repository access.
 The branding runtime and package metadata are published in this mirror. Follow
 the inherited v224 and earlier manifests for the retained base's provenance.
 Historical `build/Containerfile`, `saas/image/Containerfile` and old patchers alone
-do not reproduce v238; the v238 release capsule is the canonical recipe.
+do not reproduce v239; the v239 release capsule is the canonical recipe.
